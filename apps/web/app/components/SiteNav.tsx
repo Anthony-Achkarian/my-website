@@ -14,8 +14,6 @@ const PRODUCTS: NavItem[] = [
   { href: "/software", label: "ARK Studio", status: "soon" },
   { href: "/robotics", label: "Robotics", status: "live" },
   { href: "/photonics", label: "Photonic Chips", status: "research" },
-  { href: "/health", label: "Health", status: "soon" },
-  { href: "/housing", label: "Housing", status: "soon" },
 ];
 
 const SECONDARY: NavItem[] = [
