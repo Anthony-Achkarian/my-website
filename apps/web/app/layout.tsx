@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://arkindustriestech.com"),
   title: {
-    default: "Ark Industries — Compute | Robotics",
+    default: "Ark Industries",
     template: "%s — Ark Industries",
   },
   description:
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Ark Industries",
     // Previews show this line as-is, next to the site name.
-    title: "Compute | Robotics",
+    title: "Ark Industries",
     description:
       "Artificial intelligence, advanced robotics, and real estate development — engineered into the infrastructure of tomorrow.",
     url: "https://arkindustriestech.com",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ark Industries — Compute | Robotics",
+    title: "Ark Industries",
     description:
       "Artificial intelligence, advanced robotics, and real estate development — engineered into the infrastructure of tomorrow.",
   },
