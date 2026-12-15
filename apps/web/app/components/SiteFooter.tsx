@@ -6,12 +6,12 @@ const PRODUCTS = [
   { href: "/robotics", label: "Robotics" },
   { href: "/photonics", label: "Photonic Chips" },
   { href: "/photonics/simulator", label: "Photonic Simulator" },
+  { href: "/merch", label: "Merch" },
 ];
 
 const COMPANY = [
   { href: "/careers", label: "Careers" },
   { href: "/invest", label: "Invest" },
-  { href: "/merch", label: "Merch" },
   { href: "/contact", label: "Contact" },
 ];
 

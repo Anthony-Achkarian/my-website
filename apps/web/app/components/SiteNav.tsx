@@ -3,25 +3,39 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 type Status = "live" | "soon" | "research";
 type NavItem = { href: string; label: string; status?: Status };
+type MenuId = "products" | "company";
+type Menu = { id: MenuId; label: string; items: NavItem[] };
 
 const STATUS_TEXT: Record<Status, string> = { live: "Live", soon: "Soon", research: "Research" };
 
-const PRODUCTS: NavItem[] = [
-  { href: "/software", label: "ARK Studio", status: "soon" },
-  { href: "/robotics", label: "Robotics", status: "live" },
-  { href: "/photonics", label: "Photonic Chips", status: "research" },
-  { href: "/photonics/simulator", label: "Photonic Simulator", status: "live" },
+const MENUS: Menu[] = [
+  {
+    id: "products",
+    label: "Products",
+    items: [
+      { href: "/software", label: "ARK Studio", status: "soon" },
+      { href: "/robotics", label: "Robotics", status: "live" },
+      { href: "/photonics", label: "Photonic Chips", status: "research" },
+      { href: "/photonics/simulator", label: "Photonic Simulator", status: "live" },
+      { href: "/merch", label: "Merch" },
+    ],
+  },
+  {
+    id: "company",
+    label: "Company",
+    items: [
+      { href: "/careers", label: "Careers" },
+      { href: "/invest", label: "Invest" },
+      { href: "/contact", label: "Get in Touch" },
+    ],
+  },
 ];
 
-const SECONDARY: NavItem[] = [
-  { href: "/careers", label: "Careers" },
-  { href: "/merch", label: "Merch" },
-  { href: "/invest", label: "Invest" },
-];
+const CLOSED: Record<MenuId, boolean> = { products: false, company: false };
 
 function StatusBadge({ status }: { status: NavItem["status"] }) {
   if (!status) return null;
@@ -39,11 +53,12 @@ function Caret() {
 export default function SiteNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [productsOpen, setProductsOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  /** Which desktop dropdown is open, if any. */
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
+  /** Which groups are expanded in the mobile sheet. */
+  const [mobileOpen, setMobileOpen] = useState<Record<MenuId, boolean>>(CLOSED);
   const [scrolled, setScrolled] = useState(false);
   const [canHover, setCanHover] = useState(false);
-  const productsRef = useRef<HTMLDivElement>(null);
 
   // Hover-to-open only where hovering is a real input, so a tap on a
   // touch device doesn't open and immediately re-close the popover.
@@ -58,8 +73,8 @@ export default function SiteNav() {
   // Any navigation closes every open surface.
   useEffect(() => {
     setMenuOpen(false);
-    setProductsOpen(false);
-    setMobileProductsOpen(false);
+    setOpenMenu(null);
+    setMobileOpen(CLOSED);
   }, [pathname]);
 
   useEffect(() => {
@@ -72,11 +87,11 @@ export default function SiteNav() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setProductsOpen(false);
+      setOpenMenu(null);
       setMenuOpen(false);
     };
     const onPointerDown = (e: PointerEvent) => {
-      if (!productsRef.current?.contains(e.target as Node)) setProductsOpen(false);
+      if (!(e.target as Element | null)?.closest?.(".site-nav-products")) setOpenMenu(null);
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
@@ -97,7 +112,6 @@ export default function SiteNav() {
   }, [menuOpen]);
 
   const isActive = (href: string) => pathname === href;
-  const productsActive = PRODUCTS.some((p) => isActive(p.href));
 
   return (
     <header className={`site-nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
@@ -107,62 +121,53 @@ export default function SiteNav() {
         </Link>
 
         <nav className="site-nav-desktop" aria-label="Primary">
-          <div
-            className="site-nav-products"
-            ref={productsRef}
-            onMouseEnter={canHover ? () => setProductsOpen(true) : undefined}
-            onMouseLeave={canHover ? () => setProductsOpen(false) : undefined}
-          >
-            <button
-              type="button"
-              className={`site-nav-link site-nav-trigger${productsActive ? " is-active" : ""}`}
-              aria-expanded={productsOpen}
-              aria-controls="site-nav-products-menu"
-              // On a hover device the popover is already open by the time a
-              // click lands, so a toggle here would read as "clicking does
-              // nothing". Click only ever opens; Escape, outside-click and
-              // mouse-leave close it.
-              onClick={() => setProductsOpen((open) => (canHover ? true : !open))}
-            >
-              Products
-              <Caret />
-            </button>
-
-            <div
-              className="site-nav-popover"
-              id="site-nav-products-menu"
-              data-open={productsOpen ? "true" : "false"}
-            >
-              {PRODUCTS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`site-nav-popover-item${isActive(item.href) ? " is-active" : ""}`}
-                  onClick={() => setProductsOpen(false)}
+          {MENUS.map((menu, index) => {
+            const open = openMenu === menu.id;
+            const active = menu.items.some((item) => isActive(item.href));
+            const last = index === MENUS.length - 1;
+            const hasBadges = menu.items.some((item) => item.status);
+            return (
+              <div
+                key={menu.id}
+                className="site-nav-products"
+                onMouseEnter={canHover ? () => setOpenMenu(menu.id) : undefined}
+                onMouseLeave={canHover ? () => setOpenMenu(null) : undefined}
+              >
+                <button
+                  type="button"
+                  className={`site-nav-link site-nav-trigger${active ? " is-active" : ""}`}
+                  aria-expanded={open}
+                  aria-controls={`site-nav-${menu.id}-menu`}
+                  // On a hover device the popover is already open by the time a
+                  // click lands, so a toggle here would read as "clicking does
+                  // nothing". Click only ever opens; Escape, outside-click and
+                  // mouse-leave close it.
+                  onClick={() => setOpenMenu((current) => (canHover || current !== menu.id ? menu.id : null))}
                 >
-                  <span>{item.label}</span>
-                  <StatusBadge status={item.status} />
-                </Link>
-              ))}
-            </div>
-          </div>
+                  {menu.label}
+                  <Caret />
+                </button>
 
-          {SECONDARY.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`site-nav-link${isActive(item.href) ? " is-active" : ""}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-
-          <Link
-            href="/contact"
-            className={`site-nav-link${isActive("/contact") ? " is-active" : ""}`}
-          >
-            Get in Touch
-          </Link>
+                <div
+                  className={`site-nav-popover${last ? " site-nav-popover--end" : ""}${hasBadges ? "" : " site-nav-popover--compact"}`}
+                  id={`site-nav-${menu.id}-menu`}
+                  data-open={open ? "true" : "false"}
+                >
+                  {menu.items.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`site-nav-popover-item${isActive(item.href) ? " is-active" : ""}`}
+                      onClick={() => setOpenMenu(null)}
+                    >
+                      <span>{item.label}</span>
+                      <StatusBadge status={item.status} />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </nav>
 
         <button
@@ -183,55 +188,41 @@ export default function SiteNav() {
 
       <div className="site-nav-sheet" id="site-nav-sheet" data-open={menuOpen ? "true" : "false"}>
         <nav className="site-nav-sheet-inner" aria-label="Mobile">
-          <button
-            type="button"
-            className={`site-nav-sheet-disclosure${mobileProductsOpen ? " is-open" : ""}`}
-            aria-expanded={mobileProductsOpen}
-            aria-controls="site-nav-sheet-products"
-            onClick={() => setMobileProductsOpen((open) => !open)}
-          >
-            Products
-            <Caret />
-          </button>
-
-          <div
-            className="site-nav-sheet-products"
-            id="site-nav-sheet-products"
-            data-open={mobileProductsOpen ? "true" : "false"}
-          >
-            {/* Single child: the 0fr -> 1fr grid collapse needs one row to animate. */}
-            <div className="site-nav-sheet-products-list">
-              {PRODUCTS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`site-nav-sheet-sublink${isActive(item.href) ? " is-active" : ""}`}
-                  tabIndex={mobileProductsOpen ? undefined : -1}
-                  aria-hidden={mobileProductsOpen ? undefined : true}
+          {MENUS.map((menu) => {
+            const open = mobileOpen[menu.id];
+            return (
+              <div key={menu.id}>
+                <button
+                  type="button"
+                  className={`site-nav-sheet-disclosure${open ? " is-open" : ""}`}
+                  aria-expanded={open}
+                  aria-controls={`site-nav-sheet-${menu.id}`}
+                  onClick={() => setMobileOpen((state) => ({ ...state, [menu.id]: !state[menu.id] }))}
                 >
-                  <span>{item.label}</span>
-                  <StatusBadge status={item.status} />
-                </Link>
-              ))}
-            </div>
-          </div>
+                  {menu.label}
+                  <Caret />
+                </button>
 
-          {SECONDARY.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`site-nav-sheet-link${isActive(item.href) ? " is-active" : ""}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-
-          <Link
-            href="/contact"
-            className={`site-nav-sheet-link${isActive("/contact") ? " is-active" : ""}`}
-          >
-            Get in Touch
-          </Link>
+                <div className="site-nav-sheet-products" id={`site-nav-sheet-${menu.id}`} data-open={open ? "true" : "false"}>
+                  {/* Single child: the 0fr -> 1fr grid collapse needs one row to animate. */}
+                  <div className="site-nav-sheet-products-list">
+                    {menu.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={`site-nav-sheet-sublink${isActive(item.href) ? " is-active" : ""}`}
+                        tabIndex={open ? undefined : -1}
+                        aria-hidden={open ? undefined : true}
+                      >
+                        <span>{item.label}</span>
+                        <StatusBadge status={item.status} />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </nav>
       </div>
     </header>
