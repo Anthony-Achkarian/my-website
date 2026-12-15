@@ -17,8 +17,8 @@ const MENUS: Menu[] = [
     id: "products",
     label: "Products",
     items: [
-      { href: "/software", label: "ARK Studio", status: "soon" },
-      { href: "/robotics", label: "Robotics", status: "live" },
+      { href: "/software", label: "ARK Studio", status: "research" },
+      { href: "/robotics", label: "Robotics", status: "research" },
       { href: "/photonics", label: "Photonic Chips", status: "research" },
       { href: "/merch", label: "Merch" },
     ],
@@ -27,8 +27,8 @@ const MENUS: Menu[] = [
     id: "company",
     label: "Company",
     items: [
-      { href: "/careers", label: "Careers" },
       { href: "/invest", label: "Invest" },
+      { href: "/careers", label: "Careers" },
       { href: "/contact", label: "Get in Touch" },
     ],
   },
