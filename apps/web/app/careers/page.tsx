@@ -98,7 +98,6 @@ export default function CareersPage() {
 
       {/* HERO */}
       <section className="careers-hero">
-        <div className="careers-hero-grid" />
         <div className="careers-hero-glow" />
         <div className="careers-hero-content fade-up">
           <div className="hero-badge">We&apos;re Hiring</div>
@@ -267,15 +266,6 @@ export default function CareersPage() {
           position: relative; min-height: 80vh;
           display: flex; align-items: center;
           padding: calc(var(--nav-h) + 4.5rem) 6vw 6rem; overflow: hidden;
-        }
-        .careers-hero-grid {
-          position: absolute; inset: 0;
-          background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-          background-size: 60px 60px;
-          mask-image: radial-gradient(ellipse at 30% 50%, black 20%, transparent 70%);
-          -webkit-mask-image: radial-gradient(ellipse at 30% 50%, black 20%, transparent 70%);
-          pointer-events: none;
         }
         .careers-hero-glow {
           position: absolute; top: 10%; left: -10%;

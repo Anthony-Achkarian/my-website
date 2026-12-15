@@ -36,7 +36,6 @@ export default function RoboticsPage() {
 
       {/* ── Hero ── */}
       <section className="robotics-hero" ref={heroRef}>
-        <div className="robotics-hero-grid" />
         <div className="robotics-hero-glow" />
         <ParticleField />
 
@@ -366,16 +365,6 @@ export default function RoboticsPage() {
           gap: 3rem;
           padding: 6rem 6vw 4rem;
           overflow: hidden;
-        }
-        .robotics-hero-grid {
-          position: absolute; inset: 0;
-          background-image:
-            linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-          background-size: 60px 60px;
-          mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
-          -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
-          pointer-events: none;
         }
         .robotics-hero-glow {
           position: absolute;
