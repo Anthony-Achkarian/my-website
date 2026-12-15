@@ -5,6 +5,7 @@ const PRODUCTS = [
   { href: "/software", label: "ARK Studio" },
   { href: "/robotics", label: "Robotics" },
   { href: "/photonics", label: "Photonic Chips" },
+  { href: "/photonics/simulator", label: "Photonic Simulator" },
 ];
 
 const COMPANY = [

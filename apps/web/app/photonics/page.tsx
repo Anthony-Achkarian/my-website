@@ -213,6 +213,14 @@ export default function PhotonicsPage() {
                 </li>
               ))}
             </ol>
+            <Link href="/photonics/simulator" className="pc-sim-link fade-up">
+              <span className="pc-chip">Interactive</span>
+              <span className="pc-sim-text">
+                <strong>Try it: AI-Assisted Photonic Computing.</strong> A working 2×2 photonic matrix multiplier, simulated in
+                your browser, with its heaters trained by gradient-based optimization.
+              </span>
+              <ArrowRight />
+            </Link>
           </div>
         </section>
 
@@ -424,6 +432,17 @@ const CSS = `
   .pc-step--compute { --step: var(--accent-violet); }
   .pc-step--read { --step: var(--accent-light); }
 
+  .pc-sim-link {
+    display: flex; align-items: center; gap: 1.25rem; margin-top: 1.5rem; padding: 1.3rem 1.5rem;
+    background: var(--surface-card); border: 1px solid rgba(34, 211, 238, 0.28); border-radius: var(--r-lg);
+    color: var(--gray-300); transition: border-color 0.25s, transform 0.3s var(--ease);
+  }
+  .pc-sim-link:hover { border-color: var(--accent-cyan); transform: translateY(-2px); }
+  .pc-sim-link .pc-chip { margin-bottom: 0; flex-shrink: 0; }
+  .pc-sim-text { flex: 1; font-size: var(--fs-sm); line-height: 1.6; }
+  .pc-sim-text strong { color: var(--white); font-weight: 650; }
+  .pc-sim-link svg { flex-shrink: 0; color: var(--accent-cyan); }
+
   /* ── Data centers + quantum ── */
   .pc-frontier { padding: 2.1rem 2rem; }
   .pc-frontier h3 { font-size: 1.35rem; }
@@ -499,6 +518,7 @@ const CSS = `
     .pc-schematic .pc-lbl { display: none; }
   }
   @media (max-width: 720px) {
+    .pc-sim-link { flex-direction: column; align-items: flex-start; }
     .pc-grid-2, .pc-problems { grid-template-columns: 1fr; }
     .pc-problem:nth-child(odd) { border-right: none; }
     .pc-problem:nth-last-child(2) { border-bottom: 1px solid var(--border-subtle); }

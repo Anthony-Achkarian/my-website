@@ -14,6 +14,7 @@ const PRODUCTS: NavItem[] = [
   { href: "/software", label: "ARK Studio", status: "soon" },
   { href: "/robotics", label: "Robotics", status: "live" },
   { href: "/photonics", label: "Photonic Chips", status: "research" },
+  { href: "/photonics/simulator", label: "Photonic Simulator", status: "live" },
 ];
 
 const SECONDARY: NavItem[] = [
@@ -156,7 +157,10 @@ export default function SiteNav() {
             </Link>
           ))}
 
-          <Link href="/contact" className="site-nav-cta">
+          <Link
+            href="/contact"
+            className={`site-nav-link${isActive("/contact") ? " is-active" : ""}`}
+          >
             Get in Touch
           </Link>
         </nav>
@@ -222,7 +226,10 @@ export default function SiteNav() {
             </Link>
           ))}
 
-          <Link href="/contact" className="site-nav-cta site-nav-sheet-cta">
+          <Link
+            href="/contact"
+            className={`site-nav-sheet-link${isActive("/contact") ? " is-active" : ""}`}
+          >
             Get in Touch
           </Link>
         </nav>
