@@ -20,7 +20,7 @@ const MENUS: Menu[] = [
       { href: "/software", label: "ARK Studio", status: "research" },
       { href: "/robotics", label: "Robotics", status: "research" },
       { href: "/photonics", label: "Photonic Chips", status: "research" },
-      { href: "/merch", label: "Merch" },
+      { href: "/merch", label: "Merch", status: "live" },
     ],
   },
   {
