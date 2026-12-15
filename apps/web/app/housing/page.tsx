@@ -61,7 +61,7 @@ export default function HousingPage() {
       </section>
 
       {/* VISION */}
-      <section style={{ padding: "7rem 2rem", background: "var(--navy-light)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section style={{ padding: "7rem 2rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
           <div className="fade-up" style={{ textAlign: "center", marginBottom: "4rem" }}>
             <div className="section-label">The Vision</div>
@@ -155,7 +155,7 @@ export default function HousingPage() {
         }
         .cs-pillars { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
         .cs-pillar {
-          background: var(--navy); border: 1px solid rgba(255,255,255,0.06);
+          background: var(--navy-light); border: 1px solid rgba(255,255,255,0.06);
           border-radius: 18px; padding: 2rem 1.75rem;
           transition: all 0.3s;
         }

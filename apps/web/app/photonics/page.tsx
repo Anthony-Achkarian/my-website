@@ -160,7 +160,7 @@ export default function PhotonicsPage() {
                 How it works
                 <ArrowDown />
               </a>
-              <Link href="/#contact" className="btn-secondary">
+              <Link href="/contact" className="btn-secondary">
                 Collaborate with us
               </Link>
             </div>
@@ -307,7 +307,7 @@ export default function PhotonicsPage() {
               optical computing, or quantum optics, or want to, we&apos;d like to hear from you.
             </p>
             <div className="hero-buttons">
-              <Link href="/#contact" className="btn-primary">
+              <Link href="/contact" className="btn-primary">
                 Get in touch
                 <ArrowRight />
               </Link>
@@ -332,8 +332,8 @@ const CSS = `
   .pc-hero-veil {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
-      radial-gradient(ellipse 48% 46% at 50% 50%, rgba(7, 15, 28, 0.92) 0%, rgba(7, 15, 28, 0.62) 55%, rgba(7, 15, 28, 0) 100%),
-      linear-gradient(to bottom, rgba(7, 15, 28, 0.6) 0%, rgba(7, 15, 28, 0) 24%, rgba(7, 15, 28, 0) 70%, var(--surface-0) 100%);
+      radial-gradient(ellipse 48% 46% at 50% 50%, rgba(11, 37, 89, 0.92) 0%, rgba(11, 37, 89, 0.62) 55%, rgba(11, 37, 89, 0) 100%),
+      linear-gradient(to bottom, rgba(11, 37, 89, 0.6) 0%, rgba(11, 37, 89, 0) 24%, rgba(11, 37, 89, 0) 70%, var(--surface-0) 100%);
   }
   .pc-dot {
     width: 7px; height: 7px; border-radius: 50%;

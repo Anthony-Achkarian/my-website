@@ -156,7 +156,7 @@ export default function SiteNav() {
             </Link>
           ))}
 
-          <Link href="/#contact" className="site-nav-cta">
+          <Link href="/contact" className="site-nav-cta">
             Get in Touch
           </Link>
         </nav>
@@ -222,7 +222,7 @@ export default function SiteNav() {
             </Link>
           ))}
 
-          <Link href="/#contact" className="site-nav-cta site-nav-sheet-cta">
+          <Link href="/contact" className="site-nav-cta site-nav-sheet-cta">
             Get in Touch
           </Link>
         </nav>

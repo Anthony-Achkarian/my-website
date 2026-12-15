@@ -125,7 +125,7 @@ export default function SoftwarePage() {
       </section>
 
       {/* FORGE AI DOWNLOAD */}
-      <section style={{ padding: "4rem 2rem 3rem", background: "linear-gradient(135deg, rgba(59,130,246,0.08) 0%, rgba(99,102,241,0.08) 100%)", borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+      <section style={{ padding: "4rem 2rem 3rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="container" style={{ maxWidth: 780, margin: "0 auto" }}>
           <div className="fade-up" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 20, padding: "2.5rem 3rem", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
             {/* Badge */}
@@ -160,7 +160,7 @@ export default function SoftwarePage() {
       </section>
 
       {/* FEATURE TABS */}
-      <section style={{ padding: "7rem 2rem", background: "var(--navy-light)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section style={{ padding: "7rem 2rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
           <div className="fade-up" style={{ textAlign: "center", marginBottom: "4rem" }}>
             <div className="section-label">What It Does</div>
@@ -344,13 +344,13 @@ export default function SoftwarePage() {
 
       <style>{`
         .studio-hero {
-          position: relative; min-height: 100vh;
+          position: relative; min-height: 100vh; background: var(--navy);
           display: flex; align-items: center; justify-content: center;
           padding: calc(var(--nav-h) + 4.5rem) var(--gutter) 6rem; text-align: center; overflow: hidden;
         }
         .studio-hero-bg {
           position: absolute; inset: 0; background-size: cover; background-position: center;
-          filter: brightness(0.18) saturate(0.7);
+          filter: grayscale(1) brightness(0.55); mix-blend-mode: screen; opacity: 0.28;
         }
         .studio-hero-overlay {
           position: absolute; inset: 0;
@@ -422,7 +422,7 @@ export default function SoftwarePage() {
         .studio-tab-icon { flex-shrink: 0; color: var(--accent-light); }
         .studio-tab-label { font-size: 0.9rem; font-weight: 600; }
         .studio-feature-panel {
-          background: var(--navy); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; overflow: hidden;
+          background: var(--navy-light); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; overflow: hidden;
         }
         .studio-feature-panel-content { padding: 2rem 2rem 0; }
         .studio-feature-panel-content h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.75rem; }

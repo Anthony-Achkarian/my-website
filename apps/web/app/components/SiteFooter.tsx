@@ -11,7 +11,7 @@ const COMPANY = [
   { href: "/careers", label: "Careers" },
   { href: "/invest", label: "Invest" },
   { href: "/merch", label: "Merch" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function SiteFooter() {

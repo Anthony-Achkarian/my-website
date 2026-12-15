@@ -117,7 +117,7 @@ export default function CareersPage() {
       </section>
 
       {/* VALUES */}
-      <section style={{ padding: "6rem 2rem", background: "var(--navy-light)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section style={{ padding: "6rem 2rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
           <div className="fade-up" style={{ textAlign: "center", marginBottom: "4rem" }}>
             <div className="section-label">Why ARK</div>
@@ -180,7 +180,7 @@ export default function CareersPage() {
       </section>
 
       {/* APPLICATION FORM */}
-      <section id="apply" style={{ padding: "7rem 2rem", background: "var(--navy-light)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section id="apply" style={{ padding: "7rem 2rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
           <div className="careers-apply-grid">
             <div className="careers-apply-info fade-up">
@@ -296,7 +296,7 @@ export default function CareersPage() {
           display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
         }
         .careers-value-card {
-          background: var(--navy); border: 1px solid rgba(255,255,255,0.06);
+          background: var(--navy-light); border: 1px solid rgba(255,255,255,0.06);
           border-radius: 18px; padding: 2rem 1.75rem;
           transition: all 0.3s;
         }
@@ -333,7 +333,7 @@ export default function CareersPage() {
         .careers-perks { display: flex; flex-direction: column; gap: 0.85rem; }
         .careers-perk { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--gray-300); font-weight: 500; }
         .careers-form-wrap {
-          background: var(--navy); border: 1px solid rgba(255,255,255,0.07);
+          background: var(--navy-light); border: 1px solid rgba(255,255,255,0.07);
           border-radius: 20px; padding: 2.5rem;
         }
         .careers-form-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.75rem; letter-spacing: -0.01em; }
@@ -346,7 +346,7 @@ export default function CareersPage() {
           -webkit-appearance: none;
         }
         .careers-select:focus { border-color: var(--accent); background: rgba(59,130,246,0.05); }
-        .careers-select option { background: #111d33; color: white; }
+        .careers-select option { background: #163166; color: white; }
         .careers-success {
           text-align: center; padding: 3rem 2rem;
           background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.2);
