@@ -17,10 +17,10 @@ const MENUS: Menu[] = [
     id: "products",
     label: "Products",
     items: [
-      { href: "/software", label: "ARK Studio", status: "research" },
-      { href: "/robotics", label: "Robotics", status: "research" },
-      { href: "/photonics", label: "Photonic Chips", status: "research" },
-      { href: "/merch", label: "Merch", status: "live" },
+      { href: "/software", label: "ARK Studio" },
+      { href: "/robotics", label: "Robotics" },
+      { href: "/photonics", label: "Photonic Chips" },
+      { href: "/merch", label: "Merch" },
     ],
   },
   {
