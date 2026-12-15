@@ -574,8 +574,6 @@ section { padding: var(--section-y) var(--gutter); }
   padding: calc(var(--nav-h) + 1.5rem) var(--gutter) 2.5rem;
 }
 .home-content { max-width: 1000px; animation: homeRise 0.9s var(--ease) both; }
-/* No graph-paper grid behind the homepage (the shared .hero::after texture) */
-.home-hero::after { display: none; }
 /* "ARK INDUSTRIES" in wide aerospace capitals (Syncopate) */
 .home-hero .home-wordmark {
   font-family: var(--font-wordmark), "Helvetica Neue", Arial, sans-serif;
@@ -586,14 +584,6 @@ section { padding: var(--section-y) var(--gutter); }
   letter-spacing: 0;
   line-height: 1.15;
   margin-bottom: 0;
-}
-.home-hero .home-tagline {
-  font-size: clamp(1.15rem, 2vw, 1.5rem);
-  color: var(--gray-300);
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-  max-width: none;
-  margin: clamp(1rem, 2.5vh, 1.5rem) auto 0;
 }
 @keyframes homeRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
