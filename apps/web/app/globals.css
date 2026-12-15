@@ -226,7 +226,7 @@ section { padding: var(--section-y) var(--gutter); }
   border-radius: var(--r-sm);
   color: var(--gray-400);
   text-decoration: none;
-  font-size: var(--fs-sm);
+  font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   background: none;

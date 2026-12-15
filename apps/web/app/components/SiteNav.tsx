@@ -43,7 +43,7 @@ function StatusBadge({ status }: { status: NavItem["status"] }) {
 
 function Caret() {
   return (
-    <svg className="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+    <svg className="nav-caret" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
       <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
