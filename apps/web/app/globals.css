@@ -556,7 +556,9 @@ section { padding: var(--section-y) var(--gutter); }
 .home-hero {
   min-height: 100vh;
   min-height: 100svh;
-  padding: calc(var(--nav-h) + 1.5rem) var(--gutter) 2.5rem;
+  /* Extra bottom padding lifts the name a little above the middle of the screen,
+     where it reads as centered (the optical center sits slightly high). */
+  padding: var(--nav-h) var(--gutter) calc(var(--nav-h) + 4vh);
 }
 .home-content { max-width: 1000px; animation: homeRise 0.9s var(--ease) both; }
 /* "ARK INDUSTRIES" in wide aerospace capitals (Syncopate) */
