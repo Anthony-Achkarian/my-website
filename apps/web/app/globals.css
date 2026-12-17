@@ -263,7 +263,7 @@ section { padding: var(--section-y) var(--gutter); }
   top: calc(100% + 0.6rem);
   left: 50%;
   min-width: 268px;
-  padding: 0.45rem;
+  padding: 0.55rem;
   background: var(--surface-card);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
@@ -291,17 +291,17 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-popover--end { left: auto; right: 0; transform: translateY(-6px) scale(0.98); }
 .site-nav-popover--end[data-open="true"] { transform: translateY(0) scale(1); }
 /* Menus without status badges don't need the extra width */
-.site-nav-popover--compact { min-width: 190px; }
+.site-nav-popover--compact { min-width: 250px; }
 .site-nav-popover-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.6rem 0.85rem;
+  padding: 0.8rem 1.1rem;
   border-radius: var(--r-md);
   color: var(--gray-300);
   text-decoration: none;
-  font-size: var(--fs-sm);
+  font-size: 1.05rem;
   font-weight: 500;
   transition: background 0.15s, color 0.15s;
 }
