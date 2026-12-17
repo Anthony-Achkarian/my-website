@@ -1,6 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+/** Services in the nav link here as /contact?service=<key>; start the message with that topic. */
+const SERVICE_TOPICS: Record<string, string> = {
+  "circuit-board-design": "circuit board design",
+  "cad-simulation": "CAD and simulation",
+};
 
 function ArrowRight() {
   return (
@@ -15,6 +21,11 @@ export default function ContactForm() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    const topic = SERVICE_TOPICS[new URLSearchParams(window.location.search).get("service") ?? ""];
+    if (topic) setFormData((f) => (f.message ? f : { ...f, message: `I'm interested in ${topic}.\n\n` }));
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 type Status = "live" | "soon" | "research";
 type NavItem = { href: string; label: string; status?: Status };
-type MenuId = "products" | "company";
+type MenuId = "products" | "services" | "company";
 type Menu = { id: MenuId; label: string; items: NavItem[] };
 
 const STATUS_TEXT: Record<Status, string> = { live: "Live", soon: "Soon", research: "Research" };
@@ -24,6 +24,15 @@ const MENUS: Menu[] = [
     ],
   },
   {
+    id: "services",
+    label: "Services",
+    // Each service opens the contact form with that service filled in.
+    items: [
+      { href: "/contact?service=circuit-board-design", label: "Circuit Board Design" },
+      { href: "/contact?service=cad-simulation", label: "CAD & Simulation" },
+    ],
+  },
+  {
     id: "company",
     label: "Company",
     items: [
@@ -34,7 +43,7 @@ const MENUS: Menu[] = [
   },
 ];
 
-const CLOSED: Record<MenuId, boolean> = { products: false, company: false };
+const CLOSED: Record<MenuId, boolean> = { products: false, services: false, company: false };
 
 function StatusBadge({ status }: { status: NavItem["status"] }) {
   if (!status) return null;
