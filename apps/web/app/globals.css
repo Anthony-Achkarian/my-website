@@ -276,11 +276,12 @@ section { padding: var(--section-y) var(--gutter); }
   top: calc(100% + 0.6rem);
   left: 50%;
   min-width: 268px;
-  padding: 0.55rem;
-  background: var(--surface-card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-pop);
+  padding: 0.35rem 0;
+  /* A plain column of links, not a box: the page's own navy, no border or shadow */
+  background: var(--surface-0);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   opacity: 0;
   visibility: hidden;
   transform: translateX(-50%) translateY(-6px) scale(0.98);
@@ -304,22 +305,22 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-popover--end { left: auto; right: 0; transform: translateY(-6px) scale(0.98); }
 .site-nav-popover--end[data-open="true"] { transform: translateY(0) scale(1); }
 /* Menus without status badges don't need the extra width */
-.site-nav-popover--compact { min-width: 250px; }
+.site-nav-popover--compact { min-width: 220px; }
 .site-nav-popover-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
-  padding: 0.8rem 1.1rem;
-  border-radius: var(--r-md);
+  padding: 0.6rem 1rem;
+  border-radius: 0;
   color: var(--gray-300);
   text-decoration: none;
   font-size: 1.05rem;
   font-weight: 500;
-  transition: background 0.15s, color 0.15s;
+  transition: color 0.15s;
 }
-.site-nav-popover-item:hover { background: rgba(255, 255, 255, 0.06); color: var(--white); }
-.site-nav-popover-item.is-active { background: rgba(59, 130, 246, 0.12); color: var(--white); }
+.site-nav-popover-item:hover { color: var(--white); }
+.site-nav-popover-item.is-active { color: var(--white); }
 
 /* ── Status badges ── */
 .nav-badge {
