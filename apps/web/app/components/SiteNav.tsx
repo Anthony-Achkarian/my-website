@@ -7,28 +7,27 @@ import { useEffect, useState } from "react";
 
 type Status = "live" | "soon" | "research";
 type NavItem = { href: string; label: string; status?: Status };
-type MenuId = "products" | "services" | "company";
+type MenuId = "hardware" | "software" | "company";
 type Menu = { id: MenuId; label: string; items: NavItem[] };
 
 const STATUS_TEXT: Record<Status, string> = { live: "Live", soon: "Soon", research: "Research" };
 
 const MENUS: Menu[] = [
   {
-    id: "products",
-    label: "Products",
+    id: "hardware",
+    label: "Hardware",
     items: [
-      { href: "/software", label: "ARK Studio" },
       { href: "/robotics", label: "Robotics" },
       { href: "/photonics", label: "Photonic Chips" },
-      { href: "/merch", label: "Merch" },
+      // Services open the contact form with that service filled in.
+      { href: "/contact?service=circuit-board-design", label: "Circuit Board Design" },
     ],
   },
   {
-    id: "services",
-    label: "Services",
-    // Each service opens the contact form with that service filled in.
+    id: "software",
+    label: "Software",
     items: [
-      { href: "/contact?service=circuit-board-design", label: "Circuit Board Design" },
+      { href: "/software", label: "ARK Studio" },
       { href: "/contact?service=cad-simulation", label: "CAD & Simulation" },
     ],
   },
@@ -38,12 +37,13 @@ const MENUS: Menu[] = [
     items: [
       { href: "/invest", label: "Invest" },
       { href: "/careers", label: "Careers" },
+      { href: "/merch", label: "Merch" },
       { href: "/contact", label: "Get in Touch" },
     ],
   },
 ];
 
-const CLOSED: Record<MenuId, boolean> = { products: false, services: false, company: false };
+const CLOSED: Record<MenuId, boolean> = { hardware: false, software: false, company: false };
 
 function StatusBadge({ status }: { status: NavItem["status"] }) {
   if (!status) return null;
