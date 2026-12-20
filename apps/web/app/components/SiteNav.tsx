@@ -44,6 +44,8 @@ const MENUS: Menu[] = [
 ];
 
 const CLOSED: Record<MenuId, boolean> = { hardware: false, software: false, company: false };
+/** Shown as a menu icon at the right edge instead of a text tab. */
+const ICON_MENU: MenuId = "company";
 
 function StatusBadge({ status }: { status: NavItem["status"] }) {
   if (!status) return null;
@@ -121,6 +123,65 @@ export default function SiteNav() {
 
   const isActive = (href: string) => pathname === href;
 
+  /** One desktop dropdown: a text tab, or (for Company) a menu icon at the right edge. */
+  const renderMenu = (menu: Menu, asIcon = false) => {
+    const open = openMenu === menu.id;
+    const active = menu.items.some((item) => isActive(item.href));
+    const hasBadges = menu.items.some((item) => item.status);
+    return (
+      <div
+        key={menu.id}
+        className="site-nav-products"
+        onMouseEnter={canHover ? () => setOpenMenu(menu.id) : undefined}
+        onMouseLeave={canHover ? () => setOpenMenu(null) : undefined}
+      >
+        <button
+          type="button"
+          className={`site-nav-link site-nav-trigger${asIcon ? " site-nav-icon-trigger" : ""}${active ? " is-active" : ""}`}
+          aria-expanded={open}
+          aria-controls={`site-nav-${menu.id}-menu`}
+          aria-label={asIcon ? `${menu.label} menu` : undefined}
+          // On a hover device the popover is already open by the time a
+          // click lands, so a toggle here would read as "clicking does
+          // nothing". Click only ever opens; Escape, outside-click and
+          // mouse-leave close it.
+          onClick={() => setOpenMenu((current) => (canHover || current !== menu.id ? menu.id : null))}
+        >
+          {asIcon ? (
+            <span className="site-nav-toggle-bars" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          ) : (
+            <>
+              {menu.label}
+              <Caret />
+            </>
+          )}
+        </button>
+
+        <div
+          className={`site-nav-popover${asIcon ? " site-nav-popover--end" : ""}${hasBadges ? "" : " site-nav-popover--compact"}`}
+          id={`site-nav-${menu.id}-menu`}
+          data-open={open ? "true" : "false"}
+        >
+          {menu.items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`site-nav-popover-item${isActive(item.href) ? " is-active" : ""}`}
+              onClick={() => setOpenMenu(null)}
+            >
+              <span>{item.label}</span>
+              <StatusBadge status={item.status} />
+            </Link>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   return (
     <header className={`site-nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
       <div className="site-nav-bar">
@@ -129,53 +190,11 @@ export default function SiteNav() {
         </Link>
 
         <nav className="site-nav-desktop" aria-label="Primary">
-          {MENUS.map((menu) => {
-            const open = openMenu === menu.id;
-            const active = menu.items.some((item) => isActive(item.href));
-            const hasBadges = menu.items.some((item) => item.status);
-            return (
-              <div
-                key={menu.id}
-                className="site-nav-products"
-                onMouseEnter={canHover ? () => setOpenMenu(menu.id) : undefined}
-                onMouseLeave={canHover ? () => setOpenMenu(null) : undefined}
-              >
-                <button
-                  type="button"
-                  className={`site-nav-link site-nav-trigger${active ? " is-active" : ""}`}
-                  aria-expanded={open}
-                  aria-controls={`site-nav-${menu.id}-menu`}
-                  // On a hover device the popover is already open by the time a
-                  // click lands, so a toggle here would read as "clicking does
-                  // nothing". Click only ever opens; Escape, outside-click and
-                  // mouse-leave close it.
-                  onClick={() => setOpenMenu((current) => (canHover || current !== menu.id ? menu.id : null))}
-                >
-                  {menu.label}
-                  <Caret />
-                </button>
-
-                <div
-                  className={`site-nav-popover${hasBadges ? "" : " site-nav-popover--compact"}`}
-                  id={`site-nav-${menu.id}-menu`}
-                  data-open={open ? "true" : "false"}
-                >
-                  {menu.items.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`site-nav-popover-item${isActive(item.href) ? " is-active" : ""}`}
-                      onClick={() => setOpenMenu(null)}
-                    >
-                      <span>{item.label}</span>
-                      <StatusBadge status={item.status} />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+          {MENUS.filter((menu) => menu.id !== ICON_MENU).map((menu) => renderMenu(menu))}
         </nav>
+
+        {/* Company sits behind a menu icon at the right edge (desktop; phones use the sheet below). */}
+        <div className="site-nav-end">{renderMenu(MENUS.find((menu) => menu.id === ICON_MENU)!, true)}</div>
 
         <button
           type="button"

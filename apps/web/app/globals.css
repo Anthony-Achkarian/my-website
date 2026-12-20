@@ -231,6 +231,12 @@ section { padding: var(--section-y) var(--gutter); }
   gap: clamp(4.25rem, 8vw, 7.75rem);
 }
 
+/* Company: a menu icon at the right edge, desktop only (phones use the full sheet) */
+.site-nav-end { display: flex; align-items: center; margin-right: -0.7rem; }
+/* Same height as the text tabs, so its column starts level with theirs */
+.site-nav-link.site-nav-icon-trigger { padding: 0.65rem 0.7rem; }
+.site-nav-icon-trigger .site-nav-toggle-bars span { background: currentColor; }
+
 .site-nav-link {
   display: inline-flex;
   align-items: center;
@@ -304,6 +310,8 @@ section { padding: var(--section-y) var(--gutter); }
 /* The last menu sits near the screen edge, so it opens leftward from the right */
 .site-nav-popover--end { left: auto; right: 0; transform: translateY(-6px) scale(0.98); }
 .site-nav-popover--end[data-open="true"] { transform: translateY(0) scale(1); }
+/* The right-edge column lines its links up on the right, under the icon */
+.site-nav-popover--end .site-nav-popover-item { justify-content: flex-end; }
 /* Menus without status badges don't need the extra width */
 .site-nav-popover--compact { min-width: 220px; }
 .site-nav-popover-item {
@@ -453,6 +461,7 @@ section { padding: var(--section-y) var(--gutter); }
 
 @media (max-width: 880px) {
   .site-nav-desktop { display: none; }
+  .site-nav-end { display: none; }
   .site-nav-toggle { display: flex; }
   .site-nav-sheet { display: block; }
 }
