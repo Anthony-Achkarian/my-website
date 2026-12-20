@@ -129,10 +129,9 @@ export default function SiteNav() {
         </Link>
 
         <nav className="site-nav-desktop" aria-label="Primary">
-          {MENUS.map((menu, index) => {
+          {MENUS.map((menu) => {
             const open = openMenu === menu.id;
             const active = menu.items.some((item) => isActive(item.href));
-            const last = index === MENUS.length - 1;
             const hasBadges = menu.items.some((item) => item.status);
             return (
               <div
@@ -157,7 +156,7 @@ export default function SiteNav() {
                 </button>
 
                 <div
-                  className={`site-nav-popover${last ? " site-nav-popover--end" : ""}${hasBadges ? "" : " site-nav-popover--compact"}`}
+                  className={`site-nav-popover${hasBadges ? "" : " site-nav-popover--compact"}`}
                   id={`site-nav-${menu.id}-menu`}
                   data-open={open ? "true" : "false"}
                 >

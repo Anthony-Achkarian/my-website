@@ -204,6 +204,7 @@ section { padding: var(--section-y) var(--gutter); }
 
 /* Full width: the logo sits in the top-left corner, the links top-right. */
 .site-nav-bar {
+  position: relative;
   height: var(--nav-h);
   margin: 0 auto;
   padding: 0 var(--gutter);
@@ -216,9 +217,19 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; }
 .site-nav-logo img { height: 32px; width: auto; display: block; }
 
-/* Tabs are spread out so an open dropdown (250px wide) never sits under the
-   tab next to it, including the last one, which opens leftward. */
-.site-nav-desktop { display: flex; align-items: center; gap: 7.75rem; }
+/* Tabs sit in the middle of the bar, spread out so an open dropdown (250px wide,
+   centered under its tab) never sits under the tab next to it. */
+.site-nav-desktop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  /* Full spread on wide screens, a little tighter on small laptops so the tabs clear the logo */
+  gap: clamp(4.25rem, 8vw, 7.75rem);
+}
 
 .site-nav-link {
   display: inline-flex;
