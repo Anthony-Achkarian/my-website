@@ -216,7 +216,9 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; }
 .site-nav-logo img { height: 32px; width: auto; display: block; }
 
-.site-nav-desktop { display: flex; align-items: center; gap: 0.35rem; }
+/* Tabs are spread out so an open dropdown (250px wide) never sits under the
+   tab next to it, including the last one, which opens leftward. */
+.site-nav-desktop { display: flex; align-items: center; gap: 7.75rem; }
 
 .site-nav-link {
   display: inline-flex;
