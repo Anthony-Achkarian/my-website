@@ -234,9 +234,10 @@ export default function SiteNav() {
             >
               <span>Cart ({count})</span>
             </Link>
-          ) : (
+          ) : user ? (
+            // Signed-out visitors with an empty cart just see "Sign in".
             <span className="site-nav-popover-note">Your cart is empty</span>
-          )}
+          ) : null}
           {user ? (
             <>
               <Link
