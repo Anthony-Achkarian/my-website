@@ -39,16 +39,25 @@ export function printfulRefOf(item: {
 }
 
 /**
- * One unit of a product from our Printful store.
+ * A product from our Printful store, in the quantity ordered.
  *
  * Never send a store id as `variant_id`: Printful reads that field as a
  * *catalog* variant id, answers "Variant with id ... was not found", and the
  * order is rejected.
  */
-export function printfulOrderItem(ref: PrintfulRef) {
+export function printfulOrderItem(ref: PrintfulRef, quantity = 1) {
   return "externalVariantId" in ref
-    ? { external_variant_id: ref.externalVariantId, quantity: 1 }
-    : { sync_variant_id: ref.syncVariantId, quantity: 1 };
+    ? { external_variant_id: ref.externalVariantId, quantity }
+    : { sync_variant_id: ref.syncVariantId, quantity };
+}
+
+/** Reads the Printful id that the checkout stored in a Stripe product's (or session's) metadata. */
+export function printfulRefFromMetadata(metadata: Record<string, string> | null | undefined): PrintfulRef | null {
+  const externalVariantId = metadata?.printfulExternalVariantId || "";
+  const syncVariantId = Number(metadata?.printfulVariantId) || 0;
+  if (externalVariantId) return { externalVariantId };
+  if (syncVariantId) return { syncVariantId };
+  return null;
 }
 
 /**

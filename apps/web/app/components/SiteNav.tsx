@@ -4,11 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useStore } from "./StoreProvider";
 
 type Status = "live" | "soon" | "research";
 type NavItem = { href: string; label: string; status?: Status };
 type MenuId = "hardware" | "software" | "company";
 type Menu = { id: MenuId; label: string; items: NavItem[] };
+/** Every dropdown on the bar, including the account menu. */
+type OpenId = MenuId | "account";
 
 const STATUS_TEXT: Record<Status, string> = { live: "Live", soon: "Soon", research: "Research" };
 
@@ -52,6 +55,15 @@ function StatusBadge({ status }: { status: NavItem["status"] }) {
   return <span className={`nav-badge nav-badge--${status}`}>{STATUS_TEXT[status]}</span>;
 }
 
+function CartIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5.5 7.5h13l-1.1 12.5H6.6L5.5 7.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M9 7.5V6.5a3 3 0 0 1 6 0v1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Caret() {
   return (
     <svg className="nav-caret" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -64,7 +76,8 @@ export default function SiteNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   /** Which desktop dropdown is open, if any. */
-  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
+  const [openMenu, setOpenMenu] = useState<OpenId | null>(null);
+  const store = useStore();
   /** Which groups are expanded in the mobile sheet. */
   const [mobileOpen, setMobileOpen] = useState<Record<MenuId, boolean>>(CLOSED);
   const [scrolled, setScrolled] = useState(false);
@@ -182,6 +195,67 @@ export default function SiteNav() {
     );
   };
 
+  /** Desktop: "Sign in", or the signed-in person's picture with My Orders and Sign out. */
+  const renderAccount = () => {
+    if (!store.user) {
+      return (
+        <button type="button" className="site-nav-link site-nav-signin" onClick={() => store.signIn()}>
+          Sign in
+        </button>
+      );
+    }
+    const open = openMenu === "account";
+    const initial = (store.user.name ?? "").trim().charAt(0).toUpperCase() || "?";
+    return (
+      <div
+        className="site-nav-products"
+        onMouseEnter={canHover ? () => setOpenMenu("account") : undefined}
+        onMouseLeave={canHover ? () => setOpenMenu(null) : undefined}
+      >
+        <button
+          type="button"
+          className={`site-nav-link site-nav-trigger site-nav-avatar-btn${pathname.startsWith("/account") ? " is-active" : ""}`}
+          aria-expanded={open}
+          aria-controls="site-nav-account-menu"
+          aria-label={store.user.name ? `Account: ${store.user.name}` : "Account"}
+          onClick={() => setOpenMenu((current) => (canHover || current !== "account" ? "account" : null))}
+        >
+          {store.user.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="site-nav-avatar" src={store.user.image} alt="" referrerPolicy="no-referrer" />
+          ) : (
+            <span className="site-nav-avatar site-nav-avatar--initial" aria-hidden="true">
+              {initial}
+            </span>
+          )}
+        </button>
+        <div
+          className="site-nav-popover site-nav-popover--end"
+          id="site-nav-account-menu"
+          data-open={open ? "true" : "false"}
+        >
+          <Link
+            href="/account/orders"
+            className={`site-nav-popover-item${isActive("/account/orders") ? " is-active" : ""}`}
+            onClick={() => setOpenMenu(null)}
+          >
+            <span>My Orders</span>
+          </Link>
+          <button
+            type="button"
+            className="site-nav-popover-item"
+            onClick={() => {
+              setOpenMenu(null);
+              void store.signOut();
+            }}
+          >
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <header className={`site-nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
       <div className="site-nav-bar">
@@ -193,8 +267,23 @@ export default function SiteNav() {
           {MENUS.filter((menu) => menu.id !== ICON_MENU).map((menu) => renderMenu(menu))}
         </nav>
 
-        {/* Company sits behind a menu icon at the right edge (desktop; phones use the sheet below). */}
-        <div className="site-nav-end">{renderMenu(MENUS.find((menu) => menu.id === ICON_MENU)!, true)}</div>
+        {/* Right edge: account and Company (desktop; phones get them in the sheet below), and the cart everywhere. */}
+        <div className="site-nav-end">
+          {store.authEnabled && <div className="nav-desktop-only">{renderAccount()}</div>}
+          <Link
+            href="/cart"
+            className={`site-nav-link site-nav-cart${pathname === "/cart" ? " is-active" : ""}`}
+            aria-label={`Cart, ${store.count} item${store.count === 1 ? "" : "s"}`}
+          >
+            <CartIcon />
+            {store.count > 0 && (
+              <span className="site-nav-cart-count" aria-hidden="true">
+                {store.count}
+              </span>
+            )}
+          </Link>
+          <div className="nav-desktop-only">{renderMenu(MENUS.find((menu) => menu.id === ICON_MENU)!, true)}</div>
+        </div>
 
         <button
           type="button"
@@ -249,6 +338,22 @@ export default function SiteNav() {
               </div>
             );
           })}
+
+          {store.authEnabled &&
+            (store.user ? (
+              <>
+                <Link href="/account/orders" className="site-nav-sheet-disclosure">
+                  My Orders
+                </Link>
+                <button type="button" className="site-nav-sheet-disclosure" onClick={() => void store.signOut()}>
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <button type="button" className="site-nav-sheet-disclosure" onClick={() => store.signIn()}>
+                Sign in
+              </button>
+            ))}
         </nav>
       </div>
     </header>

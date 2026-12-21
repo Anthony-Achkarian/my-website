@@ -5,31 +5,48 @@ import {
   printfulExternalId,
   printfulHeaders,
   printfulOrderItem,
-  type PrintfulRef,
+  printfulRefFromMetadata,
 } from "../../../lib/printful";
 
-async function createPrintfulOrder(session: Stripe.Checkout.Session) {
+/**
+ * The Printful line items for a paid session. Cart checkouts keep each line's
+ * Printful id on its Stripe product (see app/api/checkout); one-item sessions
+ * from before the cart kept it on the session itself.
+ */
+async function printfulItems(stripe: Stripe, session: Stripe.Checkout.Session) {
+  const legacyRef = printfulRefFromMetadata(session.metadata);
+  if (legacyRef) return [printfulOrderItem(legacyRef, 1)];
+
+  const lineItems = await stripe.checkout.sessions.listLineItems(session.id, {
+    limit: 100,
+    expand: ["data.price.product"],
+  });
+  return lineItems.data.map((line) => {
+    const product = line.price?.product;
+    const ref = product && typeof product === "object" && !("deleted" in product && product.deleted)
+      ? printfulRefFromMetadata((product as Stripe.Product).metadata)
+      : null;
+    if (!ref) throw new Error(`Checkout ${session.id} line "${line.description}" has no Printful variant id`);
+    return printfulOrderItem(ref, line.quantity ?? 1);
+  });
+}
+
+async function createPrintfulOrder(stripe: Stripe, session: Stripe.Checkout.Session) {
   // Direct (non-Printful) products are fulfilled by hand.
   const isPrintful = session.metadata?.isPrintful !== "false";
   if (!isPrintful) return;
 
   const shipping = getShippingDetails(session);
-  // Sessions carry either a sync id or an external id (see app/api/checkout).
-  const externalVariantId = session.metadata?.printfulExternalVariantId || "";
-  const syncVariantId = Number(session.metadata?.printfulVariantId) || 0;
-  const ref: PrintfulRef | null = externalVariantId
-    ? { externalVariantId }
-    : syncVariantId
-      ? { syncVariantId }
-      : null;
 
   // A paid Printful order without an address or variant is a failure, not a
   // skip. Throwing makes the webhook return 500, so Stripe retries and flags
   // the failed delivery in the dashboard instead of the order vanishing.
-  if (!shipping?.address || !ref) {
-    throw new Error(
-      `Checkout ${session.id} has no ${!ref ? "Printful variant id" : "shipping address"}`
-    );
+  if (!shipping?.address) {
+    throw new Error(`Checkout ${session.id} has no shipping address`);
+  }
+  const items = await printfulItems(stripe, session);
+  if (items.length === 0) {
+    throw new Error(`Checkout ${session.id} has no items`);
   }
 
   const body = {
@@ -46,7 +63,7 @@ async function createPrintfulOrder(session: Stripe.Checkout.Session) {
       email: session.customer_details?.email || "",
       phone: session.customer_details?.phone || "",
     },
-    items: [printfulOrderItem(ref)],
+    items,
     retail_costs: {
       subtotal: ((session.amount_total ?? 0) / 100).toFixed(2),
       currency: "USD",
@@ -111,7 +128,7 @@ export async function POST(request: NextRequest) {
   if (stripeEvent.type === "checkout.session.completed") {
     const session = stripeEvent.data.object as Stripe.Checkout.Session;
     try {
-      await createPrintfulOrder(session);
+      await createPrintfulOrder(stripe, session);
     } catch (err) {
       console.error("Failed to create Printful order:", err);
       return NextResponse.json({ error: "Order creation failed" }, { status: 500 });

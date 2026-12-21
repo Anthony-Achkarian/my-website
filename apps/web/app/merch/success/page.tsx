@@ -1,6 +1,9 @@
+import ClearCart from "./ClearCart";
+
 export default function OrderSuccess() {
   return (
     <main className="merch-success-page">
+      <ClearCart />
       <div className="merch-success-inner">
         <div className="merch-success-icon">✓</div>
         <h1>Order Confirmed!</h1>

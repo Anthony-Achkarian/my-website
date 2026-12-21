@@ -1,35 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { products, Product, getVariant } from "../../lib/products";
+import { INQUIRY_ONLY } from "../../lib/cart";
 import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
+import { useStore } from "../components/StoreProvider";
 
 // ── Merch card (Apparel / Accessories) ──────────────────────────────────────
 function ProductCard({ product }: { product: Product }) {
   const [size, setSize] = useState(product.sizes?.[1] ?? product.variants?.[0]?.size ?? "");
   const color = product.variants?.[0]?.color ?? "";
-  const [loading, setLoading] = useState(false);
+  const { add, items } = useStore();
+  const [justAdded, setJustAdded] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const variant = product.variants ? getVariant(product, size, color) : null;
   const price = variant?.price ?? product.price ?? 0;
+  const inCart = items.some((item) => item.productId === product.id);
 
-  const handleBuy = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId: product.id, size, color }),
-      });
-      const { url, error } = await res.json();
-      if (url) window.location.href = url;
-      else console.error(error);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
+  const handleAdd = () => {
+    add({ productId: product.id, size, color });
+    setJustAdded(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setJustAdded(false), 1600);
   };
 
   return (
@@ -60,10 +56,15 @@ function ProductCard({ product }: { product: Product }) {
 
         <div className="merch-card-footer">
           <span className="merch-price">${(price / 100).toFixed(2)}</span>
-          <button className="btn-primary merch-buy-btn" onClick={handleBuy} disabled={loading}>
-            {loading ? "Loading..." : "Buy Now →"}
+          <button className="btn-primary merch-buy-btn" onClick={handleAdd}>
+            {justAdded ? "Added ✓" : "Add to Cart"}
           </button>
         </div>
+        {inCart && (
+          <Link href="/cart" className="merch-view-cart">
+            In your cart · View cart →
+          </Link>
+        )}
       </div>
     </div>
   );
@@ -71,7 +72,7 @@ function ProductCard({ product }: { product: Product }) {
 
 // ── Page ─────────────────────────────────────────────────────────────────────
 export default function MerchPage() {
-  const merchProducts = products.filter((p) => p.category !== "Robotics");
+  const merchProducts = products.filter((p) => p.category !== "Robotics" && !INQUIRY_ONLY.has(p.id));
 
   return (
     <main className="merch-page">

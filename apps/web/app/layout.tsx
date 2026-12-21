@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import ScrollProgress from "./components/ScrollProgress";
+import StoreProvider from "./components/StoreProvider";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={inter.className}>
         <ScrollProgress />
-        {children}
+        <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
   );
