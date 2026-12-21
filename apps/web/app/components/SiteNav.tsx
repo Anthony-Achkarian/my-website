@@ -10,8 +10,8 @@ type Status = "live" | "soon" | "research";
 type NavItem = { href: string; label: string; status?: Status };
 type MenuId = "hardware" | "software" | "company";
 type Menu = { id: MenuId; label: string; items: NavItem[] };
-/** Every dropdown on the bar, including the account menu. */
-type OpenId = MenuId | "account";
+/** Every dropdown on the bar, including the cart menu. */
+type OpenId = MenuId | "cart";
 
 const STATUS_TEXT: Record<Status, string> = { live: "Live", soon: "Soon", research: "Research" };
 
@@ -195,62 +195,89 @@ export default function SiteNav() {
     );
   };
 
-  /** Desktop: "Sign in", or the signed-in person's picture with My Orders and Sign out. */
-  const renderAccount = () => {
-    if (!store.user) {
-      return (
-        <button type="button" className="site-nav-link site-nav-signin" onClick={() => store.signIn()}>
-          Sign in
-        </button>
-      );
-    }
-    const open = openMenu === "account";
-    const initial = (store.user.name ?? "").trim().charAt(0).toUpperCase() || "?";
+  /**
+   * The bag icon opens a menu instead of going anywhere: the cart, then Sign in,
+   * or (signed in) My Orders and Sign out. Hover opens it; on phones a tap does.
+   */
+  const renderCartMenu = () => {
+    const open = openMenu === "cart";
+    const { count, user } = store;
+    const firstName = user?.name?.trim().split(" ")[0];
     return (
       <div
         className="site-nav-products"
-        onMouseEnter={canHover ? () => setOpenMenu("account") : undefined}
+        onMouseEnter={canHover ? () => setOpenMenu("cart") : undefined}
         onMouseLeave={canHover ? () => setOpenMenu(null) : undefined}
       >
         <button
           type="button"
-          className={`site-nav-link site-nav-trigger site-nav-avatar-btn${pathname.startsWith("/account") ? " is-active" : ""}`}
+          className={`site-nav-link site-nav-trigger site-nav-cart${pathname === "/cart" || pathname.startsWith("/account") ? " is-active" : ""}`}
           aria-expanded={open}
-          aria-controls="site-nav-account-menu"
-          aria-label={store.user.name ? `Account: ${store.user.name}` : "Account"}
-          onClick={() => setOpenMenu((current) => (canHover || current !== "account" ? "account" : null))}
+          aria-controls="site-nav-cart-menu"
+          aria-label={`Cart and account, ${count} item${count === 1 ? "" : "s"} in cart`}
+          onClick={() => setOpenMenu((current) => (canHover || current !== "cart" ? "cart" : null))}
         >
-          {store.user.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="site-nav-avatar" src={store.user.image} alt="" referrerPolicy="no-referrer" />
-          ) : (
-            <span className="site-nav-avatar site-nav-avatar--initial" aria-hidden="true">
-              {initial}
+          <CartIcon />
+          {count > 0 && (
+            <span className="site-nav-cart-count" aria-hidden="true">
+              {count}
             </span>
           )}
         </button>
-        <div
-          className="site-nav-popover site-nav-popover--end"
-          id="site-nav-account-menu"
-          data-open={open ? "true" : "false"}
-        >
-          <Link
-            href="/account/orders"
-            className={`site-nav-popover-item${isActive("/account/orders") ? " is-active" : ""}`}
-            onClick={() => setOpenMenu(null)}
-          >
-            <span>My Orders</span>
-          </Link>
-          <button
-            type="button"
-            className="site-nav-popover-item"
-            onClick={() => {
-              setOpenMenu(null);
-              void store.signOut();
-            }}
-          >
-            <span>Sign out</span>
-          </button>
+        <div className="site-nav-popover site-nav-popover--end" id="site-nav-cart-menu" data-open={open ? "true" : "false"}>
+          {firstName && <span className="site-nav-popover-note">Hi, {firstName}</span>}
+          {count > 0 ? (
+            <Link
+              href="/cart"
+              className={`site-nav-popover-item${isActive("/cart") ? " is-active" : ""}`}
+              onClick={() => setOpenMenu(null)}
+            >
+              <span>Cart ({count})</span>
+            </Link>
+          ) : (
+            <span className="site-nav-popover-note">Your cart is empty</span>
+          )}
+          {user ? (
+            <>
+              <Link
+                href="/account/orders"
+                className={`site-nav-popover-item${isActive("/account/orders") ? " is-active" : ""}`}
+                onClick={() => setOpenMenu(null)}
+              >
+                <span>My Orders</span>
+              </Link>
+              <button
+                type="button"
+                className="site-nav-popover-item"
+                onClick={() => {
+                  setOpenMenu(null);
+                  void store.signOut();
+                }}
+              >
+                <span>Sign out</span>
+              </button>
+            </>
+          ) : store.authEnabled ? (
+            <button
+              type="button"
+              className="site-nav-popover-item"
+              onClick={() => {
+                setOpenMenu(null);
+                store.signIn();
+              }}
+            >
+              <span>Sign in</span>
+            </button>
+          ) : (
+            // Before the Google keys are set, the sign-in page says accounts are coming soon.
+            <Link
+              href={`/signin?next=${encodeURIComponent(pathname)}`}
+              className="site-nav-popover-item"
+              onClick={() => setOpenMenu(null)}
+            >
+              <span>Sign in</span>
+            </Link>
+          )}
         </div>
       </div>
     );
@@ -267,21 +294,9 @@ export default function SiteNav() {
           {MENUS.filter((menu) => menu.id !== ICON_MENU).map((menu) => renderMenu(menu))}
         </nav>
 
-        {/* Right edge: account and Company (desktop; phones get them in the sheet below), and the cart everywhere. */}
+        {/* Right edge: the cart menu everywhere, Company on desktop (phones get it in the sheet below). */}
         <div className="site-nav-end">
-          {store.authEnabled && <div className="nav-desktop-only">{renderAccount()}</div>}
-          <Link
-            href="/cart"
-            className={`site-nav-link site-nav-cart${pathname === "/cart" ? " is-active" : ""}`}
-            aria-label={`Cart, ${store.count} item${store.count === 1 ? "" : "s"}`}
-          >
-            <CartIcon />
-            {store.count > 0 && (
-              <span className="site-nav-cart-count" aria-hidden="true">
-                {store.count}
-              </span>
-            )}
-          </Link>
+          {renderCartMenu()}
           <div className="nav-desktop-only">{renderMenu(MENUS.find((menu) => menu.id === ICON_MENU)!, true)}</div>
         </div>
 
@@ -338,22 +353,6 @@ export default function SiteNav() {
               </div>
             );
           })}
-
-          {store.authEnabled &&
-            (store.user ? (
-              <>
-                <Link href="/account/orders" className="site-nav-sheet-disclosure">
-                  My Orders
-                </Link>
-                <button type="button" className="site-nav-sheet-disclosure" onClick={() => void store.signOut()}>
-                  Sign out
-                </button>
-              </>
-            ) : (
-              <button type="button" className="site-nav-sheet-disclosure" onClick={() => store.signIn()}>
-                Sign in
-              </button>
-            ))}
         </nav>
       </div>
     </header>
