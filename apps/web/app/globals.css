@@ -254,7 +254,7 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-desktop .site-nav-link[aria-expanded="true"] .nav-caret { opacity: 1; }
 
 /* Company: a menu icon at the right edge, desktop only (phones use the full sheet) */
-.site-nav-end { display: flex; align-items: center; gap: 0.15rem; margin-right: -0.7rem; }
+.site-nav-end { display: flex; align-items: center; gap: 1.1rem; margin-right: -0.7rem; }
 /* Same height as the text tabs, so its column starts level with theirs */
 .site-nav-link.site-nav-icon-trigger { padding: 0.65rem 0.7rem; }
 .site-nav-icon-trigger .site-nav-toggle-bars span { background: currentColor; }
