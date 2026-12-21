@@ -280,8 +280,9 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-popover {
   position: absolute;
   top: calc(100% + 0.6rem);
-  left: 50%;
-  min-width: 268px;
+  /* Opens down from the tab's left edge, only as wide as its longest link */
+  left: 0;
+  width: max-content;
   padding: 0.35rem 0;
   /* A plain column of links, not a box: the page's own navy, no border or shadow */
   background: var(--surface-0);
@@ -290,13 +291,14 @@ section { padding: var(--section-y) var(--gutter); }
   box-shadow: none;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(-50%) translateY(-6px) scale(0.98);
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top left;
   transition: opacity 0.18s, transform 0.18s var(--ease), visibility 0.18s;
 }
 .site-nav-popover[data-open="true"] {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0) scale(1);
+  transform: translateY(0) scale(1);
 }
 /* Invisible bridge over the gap, so moving the mouse down to the menu keeps it open */
 .site-nav-popover::before {
@@ -307,19 +309,18 @@ section { padding: var(--section-y) var(--gutter); }
   top: -0.7rem;
   height: 0.7rem;
 }
-/* The last menu sits near the screen edge, so it opens leftward from the right */
-.site-nav-popover--end { left: auto; right: 0; transform: translateY(-6px) scale(0.98); }
+/* The icon menu sits at the screen edge, so its column hangs from the right */
+.site-nav-popover--end { left: auto; right: 0; transform: translateY(-6px) scale(0.98); transform-origin: top right; }
 .site-nav-popover--end[data-open="true"] { transform: translateY(0) scale(1); }
-/* The right-edge column lines its links up on the right, under the icon */
-.site-nav-popover--end .site-nav-popover-item { justify-content: flex-end; }
-/* Menus without status badges don't need the extra width */
-.site-nav-popover--compact { min-width: 220px; }
+/* Its longest link ends in line with the icon's right edge */
+.site-nav-popover--end .site-nav-popover-item { padding-right: 0.7rem; }
 .site-nav-popover-item {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1rem;
-  padding: 0.6rem 1rem;
+  /* Left padding matches the tab's, so the links line up with the tab's text */
+  padding: 0.6rem 1rem 0.6rem 0.85rem;
   border-radius: 0;
   color: var(--gray-300);
   text-decoration: none;
