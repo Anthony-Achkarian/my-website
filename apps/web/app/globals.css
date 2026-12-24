@@ -254,8 +254,18 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-desktop .site-nav-link[aria-expanded="true"] .nav-caret { opacity: 1; }
 
 /* Company: a menu icon at the right edge, desktop only (phones use the full sheet) */
-.site-nav-end { display: flex; align-items: center; gap: 1.1rem; margin-right: -0.7rem; }
+.site-nav-end { display: flex; align-items: center; gap: 2rem; margin-right: -0.7rem; }
 .site-nav-end .site-nav-link { color: rgba(255, 255, 255, 0.88); }
+/* The bag's and Company's menus both hang from the page's right margin (the
+   line the menu icon ends on), at the same height as the other menus. They
+   are measured from the whole bar, so their wrappers don't position them. */
+.site-nav-end .site-nav-products { position: static; }
+.site-nav-end .site-nav-popover {
+  top: calc(50% + 1.75rem);
+  right: var(--gutter);
+  /* Wide enough to reach back under the bag, so the pointer can move straight down into it */
+  min-width: 9rem;
+}
 /* Same height as the text tabs, so its column starts level with theirs */
 .site-nav-link.site-nav-icon-trigger { padding: 0.65rem 0.7rem; }
 .site-nav-icon-trigger .site-nav-toggle-bars span { background: currentColor; }
@@ -336,10 +346,10 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-popover--end { left: auto; right: 0; transform: translateY(-6px) scale(0.98); transform-origin: top right; }
 .site-nav-popover--end[data-open="true"] { transform: translateY(0) scale(1); }
 /* Its longest link ends in line with the icon's right edge */
-/* Right-hand menus (bag, Company) line up on the icon's right edge, in smaller type */
+/* Right-hand menus (bag, Company) end on the page's right margin, in smaller type */
 .site-nav-popover--end .site-nav-popover-item {
   justify-content: flex-end;
-  padding: 0.4rem 0.7rem 0.4rem 1.5rem;
+  padding: 0.4rem 0 0.4rem 1.5rem;
   font-size: 0.78rem;
   letter-spacing: 0.1em;
 }
@@ -1321,4 +1331,4 @@ button.site-nav-popover-item {
   text-transform: uppercase;
   white-space: nowrap;
 }
-.site-nav-popover--end .site-nav-popover-note { padding: 0.4rem 0.7rem 0.4rem 1.5rem; text-align: right; font-size: 0.7rem; }
+.site-nav-popover--end .site-nav-popover-note { padding: 0.4rem 0 0.4rem 1.5rem; text-align: right; font-size: 0.7rem; }
