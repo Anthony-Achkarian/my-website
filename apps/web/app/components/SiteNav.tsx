@@ -59,7 +59,8 @@ function StatusBadge({ status }: { status: NavItem["status"] }) {
 
 function CartIcon() {
   return (
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    // The viewBox is cropped to the drawing, so the bag itself ends on the page's right margin.
+    <svg width="18" height="21.4" viewBox="4 2 16 19" fill="none" aria-hidden="true">
       <path d="M5.5 7.5h13l-1.1 12.5H6.6L5.5 7.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M9 7.5V6.5a3 3 0 0 1 6 0v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
