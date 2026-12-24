@@ -189,7 +189,7 @@ export default function SiteNav() {
 
   /**
    * The bag icon opens a menu instead of going anywhere: the cart, then Sign in,
-   * or (signed in) My Orders and Sign out. Hover opens it; on phones a tap does.
+   * or (signed in) Account, My Orders and Sign out. Hover opens it; on phones a tap does.
    */
   const renderCartMenu = () => {
     const open = openMenu === "cart";
@@ -235,6 +235,13 @@ export default function SiteNav() {
           {user ? (
             <>
               <Link
+                href="/account"
+                className={`site-nav-popover-item${isActive("/account") ? " is-active" : ""}`}
+                onClick={() => setOpenMenu(null)}
+              >
+                <span>Account</span>
+              </Link>
+              <Link
                 href="/account/orders"
                 className={`site-nav-popover-item${isActive("/account/orders") ? " is-active" : ""}`}
                 onClick={() => setOpenMenu(null)}
@@ -252,19 +259,8 @@ export default function SiteNav() {
                 <span>Sign out</span>
               </button>
             </>
-          ) : store.authEnabled ? (
-            <button
-              type="button"
-              className="site-nav-popover-item"
-              onClick={() => {
-                setOpenMenu(null);
-                store.signIn();
-              }}
-            >
-              <span>Sign in</span>
-            </button>
           ) : (
-            // Before the Google keys are set, the sign-in page says accounts are coming soon.
+            // Until a way to sign in is set up, that page says accounts are coming soon.
             <Link
               href={`/signin?next=${encodeURIComponent(pathname)}`}
               className="site-nav-popover-item"

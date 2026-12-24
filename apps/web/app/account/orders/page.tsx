@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { auth, authEnabled } from "../../../auth";
-import { ordersFor, statusLabel, type Order } from "../../../lib/orders";
 import { formatPrice } from "../../../lib/cart";
+import { ordersFor, statusLabel, type Order } from "../../../lib/orders";
+import { currentAccount } from "../../../lib/session";
+import { authEnabled } from "../../../lib/signin-config";
 import SiteNav from "../../components/SiteNav";
 import SiteFooter from "../../components/SiteFooter";
 
@@ -19,14 +20,13 @@ const formatDate = (seconds: number) =>
 
 export default async function OrdersPage() {
   if (!authEnabled) notFound();
-  const session = await auth();
-  const email = session?.user?.email;
-  if (!email) redirect("/signin?next=/account/orders");
+  const account = await currentAccount();
+  if (!account) redirect("/signin?next=/account/orders");
 
   let orders: Order[] = [];
   let failed = false;
   try {
-    orders = await ordersFor(email);
+    orders = await ordersFor(account);
   } catch (err) {
     console.error("Couldn't load orders:", err);
     failed = true;
@@ -38,7 +38,11 @@ export default async function OrdersPage() {
       <main className="orders-page">
         <div className="container orders-inner">
           <h1>My Orders</h1>
-          <p className="orders-sub">Merch orders placed with {email}.</p>
+          <p className="orders-sub">
+            {account.email
+              ? `Merch orders from this account or placed with ${account.email}.`
+              : "Merch orders placed from this account."}
+          </p>
 
           {failed ? (
             <p className="orders-empty">Your orders couldn&apos;t be loaded right now. Please try again in a minute.</p>

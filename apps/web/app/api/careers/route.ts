@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "Ark Industries <onboarding@resend.dev>",
       to: "anthonyachkarian@gmail.com",
       replyTo: email,
@@ -77,9 +77,11 @@ export async function POST(request: NextRequest) {
         </div>
       `,
     });
+    // Resend answers with an error instead of throwing one.
+    if (error) throw error;
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Resend error:", err);
-    return NextResponse.json({ error: "Failed to submit your application. Please try again." }, { status: 500 });
+    return NextResponse.json({ error: "Your application couldn't be sent. Please email anthonyachkarian@gmail.com instead." }, { status: 500 });
   }
 }

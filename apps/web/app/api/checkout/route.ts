@@ -1,11 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
-import { auth, authEnabled } from "../../../auth";
+import { saveStripeCustomer, type Account } from "../../../lib/accounts";
 import { INQUIRY_ONLY, priceLine, sanitizeCart, type PricedLine } from "../../../lib/cart";
+import { currentAccount } from "../../../lib/session";
 
 const SHIPPING_COUNTRIES: Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[] = [
   "US", "CA", "GB", "AU", "DE", "FR", "NL", "SE", "NO", "DK",
 ];
+
+/** Apple's "Hide My Email" addresses reject mail from Stripe and Printful, so Checkout asks for another one. */
+const canGetOrderEmails = (email: string | null) => email !== null && !email.endsWith("@privaterelay.appleid.com");
+
+/**
+ * The account's customer in Stripe, made at the first checkout. It ties the
+ * order to the account and lets Stripe fill in the shipping address next time.
+ */
+async function stripeCustomer(stripe: Stripe, account: Account): Promise<string> {
+  if (account.stripeCustomerId) return account.stripeCustomerId;
+  const customer = await stripe.customers.create({
+    ...(canGetOrderEmails(account.email) ? { email: account.email! } : {}),
+    ...(account.name ? { name: account.name } : {}),
+    metadata: { accountId: account.id },
+  });
+  await saveStripeCustomer(account.id, customer.id);
+  return customer.id;
+}
 
 /**
  * Creates a Stripe Checkout session for everything in the cart.
@@ -56,18 +75,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Signed-in buyers check out under their Google email, so the order shows
-  // up on their My Orders page.
-  let customerEmail: string | undefined;
-  if (authEnabled) {
-    const session = await auth();
-    customerEmail = session?.user?.email ?? undefined;
-  }
-
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
   const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://arkindustriestech.com";
 
-  const session = await stripe.checkout.sessions.create({
+  const order: Stripe.Checkout.SessionCreateParams = {
     mode: "payment",
     line_items: lines.map((line) => ({
       price_data: {
@@ -89,7 +100,6 @@ export async function POST(request: NextRequest) {
       },
       quantity: line.quantity,
     })),
-    ...(customerEmail ? { customer_email: customerEmail } : {}),
     shipping_address_collection: { allowed_countries: SHIPPING_COUNTRIES },
     phone_number_collection: { enabled: true },
     metadata: {
@@ -98,6 +108,27 @@ export async function POST(request: NextRequest) {
     },
     success_url: `${origin}/merch/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/cart`,
+  };
+
+  // Trouble with an account never stops a sale: the buyer checks out as a guest instead.
+  const account = await currentAccount().catch((err) => {
+    console.error("Couldn't read the account at checkout:", err);
+    return null;
+  });
+  let session: Stripe.Checkout.Session | null = null;
+  if (account) {
+    try {
+      const customer = await stripeCustomer(stripe, account);
+      session = await stripe.checkout.sessions.create({ ...order, customer, customer_update: { shipping: "auto" } });
+    } catch (err) {
+      console.error("Couldn't check out with the account's Stripe customer:", err);
+      const gone = err instanceof Stripe.errors.StripeInvalidRequestError && err.code === "resource_missing";
+      if (gone) await saveStripeCustomer(account.id, null).catch(() => {});
+    }
+  }
+  session ??= await stripe.checkout.sessions.create({
+    ...order,
+    ...(account && canGetOrderEmails(account.email) ? { customer_email: account.email! } : {}),
   });
 
   return NextResponse.json({ url: session.url });

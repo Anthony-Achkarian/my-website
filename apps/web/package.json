@@ -11,6 +11,7 @@
     "bench:photonics": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON app/photonics/simulator/benchmark.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@stripe/stripe-js": "^9.0.0",
     "katex": "^0.16.47",
     "next": "^16.2.1",

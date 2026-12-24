@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { auth, authEnabled } from "../../auth";
+import { currentAccount } from "../../lib/session";
+import { safePath } from "../../lib/safe-path";
+import { authEnabled, signInOptions } from "../../lib/signin-config";
 import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
-import SignInButton from "./SignInButton";
+import SignInForm from "./SignInForm";
 
 export const metadata: Metadata = {
   title: "Sign in",
   robots: { index: false },
 };
 
-/** Only paths on this site, so a link can't send people somewhere else after signing in. */
-const safePath = (value: string | undefined) =>
-  value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
+export const dynamic = "force-dynamic";
 
 export default async function SignInPage({
   searchParams,
@@ -23,7 +23,9 @@ export default async function SignInPage({
   const { next, error } = await searchParams;
   const target = safePath(next);
 
-  if (authEnabled && (await auth())?.user) redirect(target);
+  // If the database can't be reached, still show the page rather than an error.
+  const account = await currentAccount().catch(() => null);
+  if (account) redirect(target);
 
   return (
     <>
@@ -33,17 +35,17 @@ export default async function SignInPage({
           <h1>Sign in</h1>
           {authEnabled ? (
             <>
-              <p>Sign in to keep your cart on every device and see your orders.</p>
               {error && (
                 <p className="signin-error" role="alert">
                   {error === "AccessDenied"
-                    ? "That Google account couldn't be used. Please use one with a confirmed email."
-                    : "Sign-in didn't work. Please try again."}
+                    ? "That Google account's email isn't confirmed yet. Please try another way to sign in."
+                    : "Sign-in was canceled or didn't work. Please try again."}
                 </p>
               )}
-              <SignInButton next={target} />
+              <SignInForm options={signInOptions} next={target} />
               <p className="signin-note">
-                We only use your name, email and Google photo, to save your cart and show your orders.
+                By continuing, you agree to our <Link href="/terms">Terms</Link> and{" "}
+                <Link href="/privacy">Privacy Policy</Link>.
               </p>
             </>
           ) : (

@@ -960,6 +960,7 @@ section { padding: var(--section-y) var(--gutter); }
 }
 .site-footer-base a { color: var(--gray-600); text-decoration: none; transition: color 0.18s; }
 .site-footer-base a:hover { color: var(--gray-400); }
+.site-footer-legal { display: flex; gap: 1.5rem; }
 
 @media (max-width: 760px) {
   .site-footer-inner { grid-template-columns: 1fr 1fr; gap: 2.25rem; }
@@ -1274,6 +1275,17 @@ button.site-nav-popover-item {
   .cart-summary { max-width: none; }
 }
 
+/* Read by screen readers, not shown */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Sign-in page */
 .signin-page {
   min-height: 78vh;
@@ -1291,24 +1303,175 @@ button.site-nav-popover-item {
   text-align: center;
 }
 .signin-card h1 { font-size: 1.9rem; font-weight: 700; margin: 0 0 0.6rem; }
-.signin-card p { margin: 0 0 1rem; color: var(--gray-400); font-size: var(--fs-sm); line-height: 1.6; }
-.signin-card .signin-error { color: #fca5a5; }
-.signin-card .signin-note { margin: 0; font-size: 0.8rem; }
-.signin-google {
+.signin-card p { margin: 0 0 1.25rem; color: var(--gray-400); font-size: var(--fs-sm); line-height: 1.6; }
+.signin-card p strong { color: var(--white); font-weight: 600; overflow-wrap: anywhere; }
+.signin-error, .signin-card .signin-error { color: #fca5a5; font-size: var(--fs-sm); }
+.signin-card .signin-note { margin: 1.5rem 0 0; font-size: 0.8rem; }
+.signin-note a { color: var(--gray-300); }
+.signin-note a:hover { color: var(--white); }
+
+/* Google, Apple and X: the same white button, as their own guidelines ask */
+.signin-providers { display: grid; gap: 0.7rem; }
+.signin-provider {
   width: 100%;
-  margin: 0.5rem 0 1.25rem;
-  padding: 0.85rem 1rem;
+  min-height: 48px;
+  padding: 0 1rem;
   background: var(--white);
-  color: #111827;
+  color: #1f1f1f;
   border: none;
   border-radius: var(--r-sm);
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s;
 }
-.signin-google:hover { background: #e5e7eb; }
-.signin-google:disabled { opacity: 0.7; cursor: default; }
+.signin-provider:hover { background: #e5e9f2; }
+.signin-provider:disabled { opacity: 0.75; cursor: default; }
+/* One width in every button, so the logos and the words line up */
+.signin-provider-inner {
+  display: grid;
+  grid-template-columns: 20px auto;
+  align-items: center;
+  gap: 0.8rem;
+  width: 12.6rem;
+  margin: 0 auto;
+  text-align: left;
+  white-space: nowrap;
+}
+.signin-provider-inner img { display: block; width: 20px; height: 20px; object-fit: contain; }
+
+.signin-or {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.15rem 0;
+  color: var(--gray-500);
+  font-size: 0.85rem;
+}
+.signin-or::before, .signin-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+.signin-email { display: grid; gap: 0.7rem; }
+.signin-email input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 1rem;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.signin-email input::placeholder { color: var(--gray-500); }
+.signin-email input:focus-visible { border-color: var(--accent-light); box-shadow: none; }
+.signin-email .btn-primary { width: 100%; min-height: 48px; font-size: 1rem; }
+.signin-email input.signin-code {
+  min-height: 60px;
+  padding: 0 0 0 0.4em; /* evens out the space after the last digit */
+  font-size: 1.75rem !important;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+.signin-email input.signin-code::placeholder { color: rgba(255, 255, 255, 0.16); }
+.signin-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 1rem; }
+.signin-links button, .account-link {
+  padding: 0.5rem 0;
+  background: none;
+  border: none;
+  color: var(--accent-light);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.signin-links button:hover, .account-link:hover { color: var(--white); }
+.signin-links button:disabled { color: var(--gray-500); cursor: default; }
+
+/* Account page */
+.account-inner { max-width: 640px; }
+.account-inner > * + * { margin-top: 1rem; }
+.account-inner h1 { margin-bottom: 1.75rem; }
+.account-card, .account-links a, .account-delete {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+}
+.account-card { padding: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.account-profile { display: flex; align-items: center; gap: 1.1rem; }
+.account-profile > div { min-width: 0; }
+.account-profile h2 { margin: 0 0 0.2rem; font-size: 1.2rem; font-weight: 600; overflow-wrap: anywhere; }
+.account-profile p { margin: 0; color: var(--gray-400); font-size: var(--fs-sm); line-height: 1.55; overflow-wrap: anywhere; }
+.account-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-name label { display: block; margin-bottom: 0.45rem; color: var(--gray-400); font-size: var(--fs-sm); }
+.account-name > div { display: flex; gap: 0.7rem; }
+.account-name input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 1rem;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+.account-name input::placeholder { color: var(--gray-500); }
+.account-name input:focus-visible { border-color: var(--accent-light); box-shadow: none; }
+.account-name .btn-secondary { flex: none; min-width: 6rem; justify-content: center; }
+.account-name .signin-error { margin-top: 0.6rem; }
+.account-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.account-links a {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.15rem 1.5rem;
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.account-links a:hover { background: var(--surface-card-hover); }
+.account-links span { color: var(--accent-light); }
+.account-exit { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.account-inner > .account-exit { margin-top: 1.75rem; }
+.account-exit > .account-link { color: var(--gray-400); }
+.account-exit > .account-link:hover { color: var(--white); }
+.account-delete { padding: 1.25rem 1.5rem; display: grid; gap: 1rem; }
+.account-delete p { margin: 0; color: var(--gray-300); font-size: var(--fs-sm); line-height: 1.6; }
+.account-delete .signin-error { color: #fca5a5; }
+.account-delete-yes { border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+/* Privacy and Terms */
+.legal-page { padding: calc(var(--nav-h) + 3rem) var(--gutter) 5rem; }
+.legal-inner { max-width: 720px; }
+.legal-page h1 { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.02em; }
+.legal-page h2 { margin: 2.25rem 0 0.6rem; font-size: 1.2rem; font-weight: 600; }
+.legal-page p, .legal-page li { color: var(--gray-300); line-height: 1.7; }
+.legal-page p + p, .legal-page p + ul, .legal-page ul + p { margin-top: 0.9rem; }
+.legal-page .legal-date { margin: 0.5rem 0 1.75rem; color: var(--gray-500); font-size: var(--fs-sm); }
+.legal-page ul { padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+.legal-page strong { color: var(--white); font-weight: 600; }
+.legal-page a { color: var(--accent-light); }
+.legal-page a:hover { color: var(--white); }
 
 /* My Orders */
 .orders-page { padding: calc(var(--nav-h) + 3rem) var(--gutter) 5rem; min-height: 72vh; }
@@ -1400,6 +1563,14 @@ button.site-nav-popover-item {
   .cart-lines { margin: 1.5rem 0; }
   .cart-qty button { width: 42px; height: 42px; }
   .cart-remove { padding: 0.6rem 0; }
+
+  /* Sign-in and account */
+  .signin-card { padding: 1.9rem 1.35rem; }
+  .signin-links { flex-direction: column; align-items: center; gap: 0; }
+  .account-links { grid-template-columns: 1fr; gap: 0.75rem; }
+  .account-card, .account-delete { padding: 1.25rem; }
+  .account-links a { padding: 1.15rem 1.25rem; }
+  .account-name .btn-secondary { min-width: 5rem; padding-left: 1rem; padding-right: 1rem; }
 }
 
 /* iPhones and iPads zoom the whole page in when a field's text is smaller than

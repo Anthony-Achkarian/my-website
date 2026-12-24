@@ -53,6 +53,10 @@ export default function SiteFooter() {
 
       <div className="site-footer-base">
         <span>&copy; {new Date().getFullYear()} Ark Industries. All rights reserved.</span>
+        <span className="site-footer-legal">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+        </span>
         <a href="mailto:anthonyachkarian@gmail.com">anthonyachkarian@gmail.com</a>
       </div>
     </footer>

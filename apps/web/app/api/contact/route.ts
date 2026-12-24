@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       // Using Resend's shared domain for free tier.
       // Once you verify arkindustriestech.com in Resend, change this to:
       // from: "Ark Industries <contact@arkindustriestech.com>"
@@ -71,12 +71,14 @@ export async function POST(request: NextRequest) {
         </div>
       `,
     });
+    // Resend answers with an error instead of throwing one.
+    if (error) throw error;
 
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Resend error:", err);
     return NextResponse.json(
-      { error: "Failed to send your message. Please try again." },
+      { error: "Your message couldn't be sent. Please email anthonyachkarian@gmail.com instead." },
       { status: 500 }
     );
   }

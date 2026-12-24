@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import type { Account } from "./accounts";
 import { printfulExternalId, printfulHeaders } from "./printful";
 
 export type OrderStatus = "processing" | "in-production" | "on-hold" | "partly-shipped" | "shipped" | "canceled";
@@ -55,13 +56,26 @@ async function fulfilment(externalId: string): Promise<{ status: OrderStatus; tr
 }
 
 /**
- * Paid merch orders for an email address, newest first: what was bought from
- * Stripe, and where it is from Printful.
+ * Paid merch orders for an account, newest first: what was bought from Stripe,
+ * and where it is from Printful. Orders placed while signed in are found by the
+ * account's Stripe customer; ones placed as a guest, by the confirmed email.
  */
-export async function ordersFor(email: string): Promise<Order[]> {
+export async function ordersFor(account: Pick<Account, "email" | "stripeCustomerId">): Promise<Order[]> {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
-  const sessions = await stripe.checkout.sessions.list({ customer_details: { email }, limit: 25 });
-  const paid = sessions.data.filter((s) => s.status === "complete" && s.payment_status === "paid");
+  const lists = await Promise.all([
+    account.stripeCustomerId
+      ? stripe.checkout.sessions.list({ customer: account.stripeCustomerId, limit: 25 }).catch((err) => {
+          // The customer was deleted in Stripe; the email still finds the orders.
+          if (err instanceof Stripe.errors.StripeInvalidRequestError && err.code === "resource_missing") return null;
+          throw err;
+        })
+      : null,
+    account.email ? stripe.checkout.sessions.list({ customer_details: { email: account.email }, limit: 25 }) : null,
+  ]);
+  const sessions = new Map(lists.flatMap((list) => list?.data ?? []).map((session) => [session.id, session]));
+  const paid = [...sessions.values()]
+    .filter((s) => s.status === "complete" && s.payment_status === "paid")
+    .sort((a, b) => b.created - a.created);
 
   return Promise.all(
     paid.map(async (session) => {

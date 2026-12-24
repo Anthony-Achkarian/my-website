@@ -116,7 +116,7 @@ export default function CartView() {
             <span>Subtotal</span>
             <strong>{formatPrice(subtotal)}</strong>
           </div>
-          <p className="cart-note">Shipping and tax are added at checkout.</p>
+          <p className="cart-note">You&apos;ll see the final total at checkout.</p>
           {error && (
             <p className="cart-error" role="alert">
               {error}
