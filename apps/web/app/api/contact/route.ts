@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
 export async function POST(request: NextRequest) {
-  const resend = new Resend(process.env.RESEND_API_KEY);
   let body: { name?: string; email?: string; message?: string };
   try {
     body = await request.json();
@@ -17,6 +16,8 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    // Throws when the key is missing, so it has to be inside the try.
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       // Using Resend's shared domain for free tier.
       // Once you verify arkindustriestech.com in Resend, change this to:
