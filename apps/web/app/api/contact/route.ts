@@ -19,10 +19,7 @@ export async function POST(request: NextRequest) {
     // Throws when the key is missing, so it has to be inside the try.
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
-      // Using Resend's shared domain for free tier.
-      // Once you verify arkindustriestech.com in Resend, change this to:
-      // from: "Ark Industries <contact@arkindustriestech.com>"
-      from: "Ark Industries <onboarding@resend.dev>",
+      from: "Ark Industries <contact@arkindustriestech.com>",
       to: "anthonyachkarian@gmail.com",
       replyTo: email,
       subject: `New message from ${name} — Ark Industries`,

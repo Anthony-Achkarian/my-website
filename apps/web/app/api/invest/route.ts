@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     // Throws when the key is missing, so it has to be inside the try.
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
-      from: "Ark Industries <onboarding@resend.dev>",
+      from: "Ark Industries <invest@arkindustriestech.com>",
       to: "anthonyachkarian@gmail.com",
       replyTo: email,
       subject: `New Investor Inquiry: ${name}${amount ? ` — ${amount}` : ""}`,

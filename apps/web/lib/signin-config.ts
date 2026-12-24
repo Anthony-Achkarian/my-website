@@ -16,11 +16,8 @@ export const AUTH_SECRET =
     ? Buffer.from(hkdfSync("sha256", env.STRIPE_SECRET_KEY, "", "ark-industries sign-in", 32)).toString("base64url")
     : "");
 
-/** Set to true once arkindustriestech.com is verified in Resend; until then it can't email customers. */
-const EMAIL_DOMAIN_VERIFIED = false;
-
-export const EMAIL_FROM =
-  env.SIGNIN_EMAIL_FROM || (EMAIL_DOMAIN_VERIFIED ? "Ark Industries <signin@arkindustriestech.com>" : "");
+/** Sign-in codes come from here. The domain has to be verified in Resend. */
+export const EMAIL_FROM = env.SIGNIN_EMAIL_FROM || "Ark Industries <signin@arkindustriestech.com>";
 
 export const APPLE_CLIENT_SECRET = appleClientSecret({
   clientId: env.AUTH_APPLE_ID,
@@ -36,7 +33,7 @@ export const signInOptions: Record<SignInMethod, boolean> = {
   google: ready && Boolean(env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET),
   apple: ready && Boolean(APPLE_CLIENT_SECRET),
   x: ready && Boolean(env.AUTH_X_ID && env.AUTH_X_SECRET),
-  email: ready && Boolean(env.RESEND_API_KEY && EMAIL_FROM),
+  email: ready && Boolean(env.RESEND_API_KEY),
 };
 
 export const authEnabled = Object.values(signInOptions).some(Boolean);
