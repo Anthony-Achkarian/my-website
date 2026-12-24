@@ -217,14 +217,16 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; }
 .site-nav-logo img { height: 32px; width: auto; display: block; }
 
-/* Hardware and Software sit on the left, next to the logo. The gap keeps an open
-   column (it hangs from its tab's left edge) clear of the next tab. */
+/* The tabs sit in the middle of the bar, between the logo and the bag. */
 .site-nav-desktop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 3.25rem;
-  margin-left: 2.25rem;
-  margin-right: auto;
 }
 /* The tabs read as a continuation of the logo: capitals with a little letter
    spacing and no hover box. The arrow sits just past the word and only shows on
@@ -253,40 +255,25 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-desktop .site-nav-link:focus-visible .nav-caret,
 .site-nav-desktop .site-nav-link[aria-expanded="true"] .nav-caret { opacity: 1; }
 
-/* Company: a menu icon at the right edge, desktop only (phones use the full sheet) */
-.site-nav-end { display: flex; align-items: center; gap: 2rem; margin-right: -0.7rem; }
+/* The bag sits at the right edge, its icon on the page's right margin */
+.site-nav-end { display: flex; align-items: center; margin-left: auto; margin-right: -0.7rem; }
 .site-nav-end .site-nav-link { color: rgba(255, 255, 255, 0.88); }
-/* The bag's and Company's menus both hang from the page's right margin (the
-   line the menu icon ends on), at the same height as the other menus. They
-   are measured from the whole bar, so their wrappers don't position them. */
-.site-nav-end .site-nav-products { position: static; }
-.site-nav-end .site-nav-popover {
-  top: calc(50% + 1.75rem);
-  right: var(--gutter);
-  /* Wide enough to reach back under the bag, so the pointer can move straight down into it */
-  min-width: 9rem;
-}
-/* Except the bag's menu, which sits centered right under the bag */
-.site-nav-end .site-nav-products[data-menu="cart"] { position: relative; }
+/* Its menu is centered right under it. The bag is close to the screen edge, so
+   the column stays narrow and longer lines wrap instead of running off screen. */
 .site-nav-end .site-nav-popover--cart {
-  top: calc(100% + 0.6rem);
   left: 50%;
-  right: auto;
-  min-width: 0;
+  min-width: 5.25rem;
   transform: translateX(-50%) translateY(-6px) scale(0.98);
   transform-origin: top center;
 }
 .site-nav-end .site-nav-popover--cart[data-open="true"] { transform: translateX(-50%) translateY(0) scale(1); }
 .site-nav-popover--cart .site-nav-popover-item {
   justify-content: center;
-  padding: 0.4rem 0.9rem;
+  padding: 0.4rem 0;
   font-size: 0.78rem;
   letter-spacing: 0.1em;
+  white-space: nowrap;
 }
-.site-nav-popover--cart .site-nav-popover-note { padding: 0.4rem 0.9rem; text-align: center; font-size: 0.7rem; }
-/* Same height as the text tabs, so its column starts level with theirs */
-.site-nav-link.site-nav-icon-trigger { padding: 0.65rem 0.7rem; }
-.site-nav-icon-trigger .site-nav-toggle-bars span { background: currentColor; }
 
 .site-nav-link {
   display: inline-flex;
@@ -359,17 +346,6 @@ section { padding: var(--section-y) var(--gutter); }
   right: 0;
   top: -0.7rem;
   height: 0.7rem;
-}
-/* The icon menu sits at the screen edge, so its column hangs from the right */
-.site-nav-popover--end { left: auto; right: 0; transform: translateY(-6px) scale(0.98); transform-origin: top right; }
-.site-nav-popover--end[data-open="true"] { transform: translateY(0) scale(1); }
-/* Its longest link ends in line with the icon's right edge */
-/* Right-hand menus (bag, Company) end on the page's right margin, in smaller type */
-.site-nav-popover--end .site-nav-popover-item {
-  justify-content: flex-end;
-  padding: 0.4rem 0 0.4rem 1.5rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
 }
 .site-nav-popover-item {
   display: flex;
@@ -521,9 +497,7 @@ section { padding: var(--section-y) var(--gutter); }
 
 @media (max-width: 880px) {
   .site-nav-desktop { display: none; }
-  /* Phones keep the bag next to the menu button; Company moves into the sheet */
-  .site-nav-end { margin-left: auto; }
-  .site-nav-end .nav-desktop-only { display: none; }
+  /* Phones keep the bag next to the menu button; the tabs move into the sheet */
   .site-nav-toggle { display: flex; }
   .site-nav-sheet { display: block; }
 }
@@ -1349,4 +1323,12 @@ button.site-nav-popover-item {
   text-transform: uppercase;
   white-space: nowrap;
 }
-.site-nav-popover--end .site-nav-popover-note { padding: 0.4rem 0 0.4rem 1.5rem; text-align: right; font-size: 0.7rem; }
+.site-nav-popover--cart .site-nav-popover-note {
+  max-width: 6rem;
+  margin: 0 auto;
+  padding: 0.4rem 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+}
