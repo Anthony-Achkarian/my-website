@@ -5,7 +5,7 @@ import { signOut as authSignOut } from "next-auth/react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { MAX_QUANTITY, type CartItem, lineKey, mergeCarts, sanitizeCart } from "../../lib/cart";
 
-type StoreAccount = { id: string; name: string | null };
+type StoreAccount = { id: string };
 
 type Store = {
   /** True once the cart in this browser has been read. */
@@ -24,8 +24,6 @@ type Store = {
   /** Opens the sign-in page; afterwards the person lands back where they were. */
   signIn: (returnTo?: string) => void;
   signOut: () => Promise<void>;
-  /** Shows a new name right away, after it was saved on the account page. */
-  setName: (name: string | null) => void;
 };
 
 const STORAGE_KEY = "ark-cart-v1";
@@ -193,10 +191,6 @@ export default function StoreProvider({ children }: { children: React.ReactNode 
     [router]
   );
 
-  const setName = useCallback((name: string | null) => {
-    setUser((current) => current && { ...current, name });
-  }, []);
-
   // The account keeps its saved cart; this browser forgets its copy, so the
   // next person on this computer doesn't see it.
   const signOut = useCallback(async () => {
@@ -224,9 +218,8 @@ export default function StoreProvider({ children }: { children: React.ReactNode 
       clear,
       signIn,
       signOut,
-      setName,
     }),
-    [ready, settled, authEnabled, user, items, add, setQuantity, remove, clear, signIn, signOut, setName]
+    [ready, settled, authEnabled, user, items, add, setQuantity, remove, clear, signIn, signOut]
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

@@ -284,14 +284,19 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-desktop .site-nav-link:focus-visible .nav-caret,
 .site-nav-desktop .site-nav-link[aria-expanded="true"] .nav-caret { opacity: 1; }
 
-/* The bag sits at the right edge, its icon on the page's right margin */
-.site-nav-end { display: flex; align-items: center; margin-left: auto; margin-right: -0.7rem; }
+/* The bag's menu is centered right under it. The bag sits in from the edge by
+   half the menu's width, so the menu ends on the page's right margin. */
+.site-nav-end {
+  --bag-menu: 5rem;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  margin-right: calc(var(--bag-menu) / 2 - 9px - 0.7rem); /* 9px is half the bag, 0.7rem its padding */
+}
 .site-nav-end .site-nav-link { color: rgba(255, 255, 255, 0.88); }
-/* Its menu is centered right under it. The bag is close to the screen edge, so
-   the column stays narrow and longer lines wrap instead of running off screen. */
 .site-nav-end .site-nav-popover--cart {
   left: 50%;
-  min-width: 5.25rem;
+  min-width: var(--bag-menu);
   transform: translateX(-50%) translateY(-6px) scale(0.98);
   transform-origin: top center;
 }
@@ -349,11 +354,12 @@ section { padding: var(--section-y) var(--gutter); }
   left: 0;
   width: max-content;
   padding: 0.35rem 0;
-  /* A plain column of links, not a box: the page's own navy, no border or shadow */
+  /* A plain column of links, not a box: the page's own navy, fading out at the
+     edges so no box shows where a page is a little lighter behind it */
   background: var(--surface-0);
   border: none;
   border-radius: 0;
-  box-shadow: none;
+  box-shadow: 0 0.5rem 1.5rem 1rem var(--surface-0);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px) scale(0.98);
@@ -533,8 +539,11 @@ section { padding: var(--section-y) var(--gutter); }
 @media (max-width: 880px) {
   .site-nav-desktop { display: none; }
   /* Phones keep the bag next to the menu button; the tabs move into the sheet */
+  .site-nav-end { margin-right: -0.7rem; }
   .site-nav-link.site-nav-cart { height: 44px; }
   .site-nav-popover--cart .site-nav-popover-item { padding: 0.8rem 0; }
+  /* The menu opens over the page's text here, so it clears a little more room */
+  .site-nav-end .site-nav-popover--cart { min-width: 7rem; }
   .site-nav-logo { min-height: 44px; }
   .site-nav-toggle { display: flex; }
   .site-nav-sheet { display: block; }
@@ -1161,9 +1170,14 @@ section { padding: var(--section-y) var(--gutter); }
 /* ═══ Cart, account and orders ═══════════════════════════════════ */
 
 /* Nav: the bag, with the number of items beside it in the tabs' type */
-.site-nav-link.site-nav-cart { padding: 0 0.7rem; gap: 0.5rem; }
+.site-nav-link.site-nav-cart { position: relative; padding: 0 0.7rem; }
 .site-nav-cart svg { display: block; }
+/* The number hangs off the bag's right side, so the bag stays centered over its menu */
 .site-nav-cart-count {
+  position: absolute;
+  top: 50%;
+  left: calc(100% - 0.2rem); /* half a rem past the bag */
+  transform: translateY(-50%);
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -1509,27 +1523,6 @@ button.site-nav-popover-item {
 /* Right side of the bar matches the tabs: capitals, no hover box */
 .site-nav-end .site-nav-link:hover,
 .site-nav-end .site-nav-link[aria-expanded="true"] { background: none; color: var(--white); }
-
-/* A line of plain text in a dropdown column (greeting, empty cart) */
-.site-nav-popover-note {
-  display: block;
-  padding: 0.45rem 1.25rem 0.45rem 0;
-  color: var(--gray-400);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.site-nav-popover--cart .site-nav-popover-note {
-  max-width: 6rem;
-  margin: 0 auto;
-  padding: 0.4rem 0;
-  font-size: 0.7rem;
-  line-height: 1.5;
-  text-align: center;
-  white-space: normal;
-}
 
 /* ═══ Phones ═════════════════════════════════════════════════════ */
 

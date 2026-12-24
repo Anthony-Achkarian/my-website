@@ -20,7 +20,6 @@ export function Avatar({ image, label }: { image: string | null; label: string }
 }
 
 export function NameForm({ name }: { name: string | null }) {
-  const store = useStore();
   const [value, setValue] = useState(name ?? "");
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "failed">("idle");
 
@@ -31,10 +30,7 @@ export function NameForm({ name }: { name: string | null }) {
         e.preventDefault();
         setStatus("saving");
         const saved = await saveName(value).catch(() => undefined);
-        if (saved) {
-          setValue(saved.name ?? "");
-          store.setName(saved.name);
-        }
+        if (saved) setValue(saved.name ?? "");
         setStatus(saved ? "saved" : "failed");
       }}
     >

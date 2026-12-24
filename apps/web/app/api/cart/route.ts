@@ -8,12 +8,12 @@ export const dynamic = "force-dynamic";
 
 /** Everything the page needs at load: whether sign-in is on, who is signed in, and their saved cart. */
 export async function GET() {
-  let user: { id: string; name: string | null } | null = null;
+  let user: { id: string } | null = null;
   let saved: CartItem[] | null = null;
   try {
     const account = await currentAccount();
     if (account) {
-      user = { id: account.id, name: account.name };
+      user = { id: account.id };
       saved = await getCart(account.id);
     }
   } catch (err) {

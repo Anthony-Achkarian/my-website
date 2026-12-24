@@ -59,7 +59,7 @@ function StatusBadge({ status }: { status: NavItem["status"] }) {
 
 function CartIcon() {
   return (
-    // The viewBox is cropped to the drawing, so the bag itself ends on the page's right margin.
+    // The viewBox is cropped to the drawing, so the menu centers under the bag itself.
     <svg width="18" height="21.4" viewBox="4 2 16 19" fill="none" aria-hidden="true">
       <path d="M5.5 7.5h13l-1.1 12.5H6.6L5.5 7.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M9 7.5V6.5a3 3 0 0 1 6 0v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -189,12 +189,11 @@ export default function SiteNav() {
 
   /**
    * The bag icon opens a menu instead of going anywhere: the cart, then Sign in,
-   * or (signed in) Account, My Orders and Sign out. Hover opens it; on phones a tap does.
+   * or (signed in) Cart, Orders, Account and Sign out. Hover opens it; on phones a tap does.
    */
   const renderCartMenu = () => {
     const open = openMenu === "cart";
     const { count, user } = store;
-    const firstName = user?.name?.trim().split(" ")[0];
     return (
       <div
         className="site-nav-products"
@@ -219,34 +218,31 @@ export default function SiteNav() {
           )}
         </button>
         <div className="site-nav-popover site-nav-popover--cart" id="site-nav-cart-menu" data-open={open ? "true" : "false"}>
-          {firstName && <span className="site-nav-popover-note">Hi, {firstName}</span>}
-          {count > 0 ? (
+          {/* Signed-out visitors with an empty cart just see "Sign in". */}
+          {(user || count > 0) && (
             <Link
               href="/cart"
               className={`site-nav-popover-item${isActive("/cart") ? " is-active" : ""}`}
               onClick={() => setOpenMenu(null)}
             >
-              <span>Cart ({count})</span>
+              <span>Cart</span>
             </Link>
-          ) : user ? (
-            // Signed-out visitors with an empty cart just see "Sign in".
-            <span className="site-nav-popover-note">Your cart is empty</span>
-          ) : null}
+          )}
           {user ? (
             <>
+              <Link
+                href="/account/orders"
+                className={`site-nav-popover-item${isActive("/account/orders") ? " is-active" : ""}`}
+                onClick={() => setOpenMenu(null)}
+              >
+                <span>Orders</span>
+              </Link>
               <Link
                 href="/account"
                 className={`site-nav-popover-item${isActive("/account") ? " is-active" : ""}`}
                 onClick={() => setOpenMenu(null)}
               >
                 <span>Account</span>
-              </Link>
-              <Link
-                href="/account/orders"
-                className={`site-nav-popover-item${isActive("/account/orders") ? " is-active" : ""}`}
-                onClick={() => setOpenMenu(null)}
-              >
-                <span>My Orders</span>
               </Link>
               <button
                 type="button"
