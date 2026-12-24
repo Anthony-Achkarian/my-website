@@ -8,7 +8,7 @@ import { useStore } from "./StoreProvider";
 
 type Status = "live" | "soon" | "research";
 type NavItem = { href: string; label: string; status?: Status };
-type MenuId = "hardware" | "software" | "company";
+type MenuId = "hardware" | "software" | "services" | "company";
 type Menu = { id: MenuId; label: string; items: NavItem[] };
 /** Every dropdown on the bar, including the cart menu. */
 type OpenId = MenuId | "cart";
@@ -22,15 +22,19 @@ const MENUS: Menu[] = [
     items: [
       { href: "/robotics", label: "Robotics" },
       { href: "/photonics", label: "Photonic Chips" },
-      // Services open the contact form with that service filled in.
-      { href: "/contact?service=circuit-board-design", label: "Circuit Board Design" },
     ],
   },
   {
     id: "software",
     label: "Software",
+    items: [{ href: "/software", label: "ARK Studio" }],
+  },
+  {
+    id: "services",
+    label: "Services",
+    // Each service opens the contact form with that service filled in.
     items: [
-      { href: "/software", label: "ARK Studio" },
+      { href: "/contact?service=circuit-board-design", label: "Circuit Board Design" },
       { href: "/contact?service=cad-simulation", label: "CAD & Simulation" },
     ],
   },
@@ -46,7 +50,7 @@ const MENUS: Menu[] = [
   },
 ];
 
-const CLOSED: Record<MenuId, boolean> = { hardware: false, software: false, company: false };
+const CLOSED: Record<MenuId, boolean> = { hardware: false, software: false, services: false, company: false };
 /** Shown as a menu icon at the right edge instead of a text tab. */
 const ICON_MENU: MenuId = "company";
 
@@ -208,6 +212,8 @@ export default function SiteNav() {
         className="site-nav-products"
         onMouseEnter={canHover ? () => setOpenMenu("cart") : undefined}
         onMouseLeave={canHover ? () => setOpenMenu(null) : undefined}
+        // Its menu is centered under the bag (see .site-nav-popover--cart).
+        data-menu="cart"
       >
         <button
           type="button"
@@ -224,7 +230,7 @@ export default function SiteNav() {
             </span>
           )}
         </button>
-        <div className="site-nav-popover site-nav-popover--end" id="site-nav-cart-menu" data-open={open ? "true" : "false"}>
+        <div className="site-nav-popover site-nav-popover--cart" id="site-nav-cart-menu" data-open={open ? "true" : "false"}>
           {firstName && <span className="site-nav-popover-note">Hi, {firstName}</span>}
           {count > 0 ? (
             <Link

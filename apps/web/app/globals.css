@@ -266,6 +266,24 @@ section { padding: var(--section-y) var(--gutter); }
   /* Wide enough to reach back under the bag, so the pointer can move straight down into it */
   min-width: 9rem;
 }
+/* Except the bag's menu, which sits centered right under the bag */
+.site-nav-end .site-nav-products[data-menu="cart"] { position: relative; }
+.site-nav-end .site-nav-popover--cart {
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  right: auto;
+  min-width: 0;
+  transform: translateX(-50%) translateY(-6px) scale(0.98);
+  transform-origin: top center;
+}
+.site-nav-end .site-nav-popover--cart[data-open="true"] { transform: translateX(-50%) translateY(0) scale(1); }
+.site-nav-popover--cart .site-nav-popover-item {
+  justify-content: center;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+.site-nav-popover--cart .site-nav-popover-note { padding: 0.4rem 0.9rem; text-align: center; font-size: 0.7rem; }
 /* Same height as the text tabs, so its column starts level with theirs */
 .site-nav-link.site-nav-icon-trigger { padding: 0.65rem 0.7rem; }
 .site-nav-icon-trigger .site-nav-toggle-bars span { background: currentColor; }
