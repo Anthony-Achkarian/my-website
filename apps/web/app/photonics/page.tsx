@@ -350,7 +350,7 @@ npm run bench:photonics   # regenerates results.json`}</code>
             </div>
 
             <p className="pg-contact">
-              Work in integrated photonics or optical computing? <Link href="/contact">Get in touch →</Link>
+              Work in integrated photonics or optical computing? <Link href="/contact">Contact us →</Link>
             </p>
           </div>
         </section>

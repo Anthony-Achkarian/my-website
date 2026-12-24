@@ -45,7 +45,7 @@ const MENUS: Menu[] = [
       { href: "/invest", label: "Invest" },
       { href: "/careers", label: "Careers" },
       { href: "/merch", label: "Merch" },
-      { href: "/contact", label: "Get in Touch" },
+      { href: "/contact", label: "Contact Us" },
     ],
   },
 ];

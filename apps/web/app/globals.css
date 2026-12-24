@@ -217,8 +217,11 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; }
 .site-nav-logo img { height: 32px; width: auto; display: block; }
 
-/* The tabs sit in the middle of the bar, between the logo and the bag. */
+/* The tabs sit in the middle of the bar, between the logo and the bag. The gap
+   leaves room for the longest link; on narrow windows it shrinks so the tabs
+   stay clear of the logo. */
 .site-nav-desktop {
+  --tab-gap: clamp(4rem, calc((100vw - 41rem) / 3), 7.25rem);
   position: absolute;
   top: 0;
   bottom: 0;
@@ -226,8 +229,11 @@ section { padding: var(--section-y) var(--gutter); }
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 3.25rem;
+  gap: var(--tab-gap);
 }
+/* A column is never wider than its own tab plus the gap, so its links can't
+   reach the next tab's column: a link that's too long wraps instead. */
+.site-nav-desktop .site-nav-popover { max-width: calc(100% + var(--tab-gap) - 0.75rem); }
 /* The tabs read as a continuation of the logo: capitals with a little letter
    spacing and no hover box. The arrow sits just past the word and only shows on
    hover or while its menu is open, so the words stay evenly spaced. */
@@ -352,12 +358,13 @@ section { padding: var(--section-y) var(--gutter); }
   align-items: center;
   justify-content: flex-start;
   gap: 1rem;
-  /* No left padding: the links start exactly where the tab's word starts */
-  padding: 0.45rem 1.25rem 0.45rem 0;
+  /* No side padding: the links start exactly where the tab's word starts */
+  padding: 0.45rem 0;
   border-radius: 0;
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
