@@ -114,7 +114,7 @@ export default function InvestPage() {
           <p>
             Ark Industries is building across the frontiers that will define the next century — AI, robotics, photonics, health, and housing. We&apos;re opening the door to a select group of partners who want to build it with us.
           </p>
-          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+          <div className="cta-row">
             <a href="#inquire" className="btn-primary">
               Request Investor Info
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -125,7 +125,7 @@ export default function InvestPage() {
       </section>
 
       {/* STATS */}
-      <section style={{ padding: "4rem 2rem 0" }}>
+      <section className="page-section page-section--sm" style={{ paddingBottom: 0 }}>
         <div className="container">
           <div className="invest-stats fade-up">
             {stats.map((s) => (
@@ -139,9 +139,9 @@ export default function InvestPage() {
       </section>
 
       {/* OPPORTUNITY */}
-      <section id="opportunity" style={{ padding: "6rem 2rem" }}>
+      <section id="opportunity" className="page-section page-section--md">
         <div className="container">
-          <div className="fade-up" style={{ textAlign: "center", marginBottom: "4rem" }}>
+          <div className="fade-up section-head">
             <div className="section-label">The Opportunity</div>
             <div className="section-title">Why Back ARK.</div>
             <p className="section-sub" style={{ margin: "0 auto" }}>
@@ -161,7 +161,7 @@ export default function InvestPage() {
       </section>
 
       {/* INQUIRY FORM */}
-      <section id="inquire" style={{ padding: "7rem 2rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section id="inquire" className="page-section" style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
           <div className="careers-apply-grid">
             <div className="careers-apply-info fade-up">
@@ -240,7 +240,7 @@ export default function InvestPage() {
                       <>Submit Inquiry <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></>
                     )}
                   </button>
-                  <p style={{ fontSize: "0.75rem", color: "var(--gray-600)", textAlign: "center", margin: 0 }}>
+                  <p style={{ fontSize: "0.75rem", color: "var(--gray-600)", textAlign: "center" }}>
                     Please don&apos;t send bank, card, or other sensitive financial details through this form.
                   </p>
                 </form>
@@ -307,13 +307,14 @@ export default function InvestPage() {
         .careers-form-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.75rem; letter-spacing: -0.01em; }
         .careers-form { display: flex; flex-direction: column; gap: 1.25rem; }
         .careers-select {
-          width: 100%; padding: 0.8rem 1rem; background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
-          color: white; font-size: 0.9rem; outline: none;
+          width: 100%; padding: 0.85rem 2.6rem 0.85rem 1rem;
+          background: var(--surface-inset) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23a3b1ca' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 1rem center;
+          border: 1px solid var(--border); border-radius: var(--r-md);
+          color: white; font-size: 0.95rem; font-family: inherit; line-height: normal; outline: none;
           transition: border-color 0.2s; cursor: pointer;
-          -webkit-appearance: none;
+          appearance: none; -webkit-appearance: none;
         }
-        .careers-select:focus { border-color: var(--accent); background: rgba(59,130,246,0.05); }
+        .careers-select:focus { border-color: var(--accent); background-color: rgba(59,130,246,0.05); }
         .careers-select option { background: #163166; color: white; }
         .careers-success {
           text-align: center; padding: 3rem 2rem;
@@ -329,9 +330,14 @@ export default function InvestPage() {
           .careers-apply-grid { grid-template-columns: 1fr; gap: 3rem; }
         }
         @media (max-width: 640px) {
-          .careers-hero { padding: calc(var(--nav-h) + 3rem) var(--gutter) 4rem; }
-          .careers-form-wrap { padding: 1.75rem; }
-          .invest-stats { grid-template-columns: 1fr 1fr; }
+          .careers-hero { min-height: auto; padding: calc(var(--nav-h) + 3.25rem) var(--gutter) 1rem; }
+          .careers-hero-content p { margin-bottom: 2rem; }
+          .careers-form-wrap { padding: 1.5rem 1.25rem; }
+          .careers-form { gap: 0; }
+          .careers-form > p { margin-top: 1rem; }
+          .invest-stats { grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; padding: 1.75rem 1rem; }
+          .invest-highlights { gap: 1rem; }
+          .invest-highlight-card { padding: 1.5rem 1.35rem; }
         }
       `}</style>
     </main>

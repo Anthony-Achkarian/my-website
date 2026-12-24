@@ -257,10 +257,22 @@ export const CSS = `
     .ps-toolbar { flex-direction: column; align-items: stretch; }
     .ps-actions .btn-primary, .ps-actions .btn-secondary { flex: 1 1 auto; justify-content: center; }
     .ps-panel { padding: 1.15rem 1rem 1.2rem; }
+    .ps-presets, .ps-seg { gap: 0.5rem; }
+    .ps-presets button, .ps-seg button { min-height: 38px; padding: 0 0.95rem; font-size: 0.82rem; }
+    .ps-link-btn { min-height: 44px; }
+    .ps-range input[type="range"] { height: 34px; }
+    /* The charts shrink to the screen, so their labels are drawn larger */
+    .ps-chart { overflow: visible; margin-bottom: 0.75rem; }
+    .ps-chart text { font-size: 17px; }
+    .ps-chart tspan { font-size: 12px; }
+    .ps-chart .ps-axis-title { transform: translateY(10px); }
     .ps-step { padding: 1.3rem 1.15rem; }
     .ps-card { padding: 1.3rem 1.15rem 1.4rem; }
   }
   @media (max-width: 540px) {
     .ps-hero-buttons { margin: 0; }
+  }
+  @media (max-width: 360px) {
+    .ps-matrices { grid-template-columns: 1fr; }
   }
 `;

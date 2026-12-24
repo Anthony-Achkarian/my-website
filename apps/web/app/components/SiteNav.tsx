@@ -313,7 +313,7 @@ export default function SiteNav() {
           {MENUS.map((menu) => {
             const open = mobileOpen[menu.id];
             return (
-              <div key={menu.id}>
+              <div key={menu.id} className="site-nav-sheet-group">
                 <button
                   type="button"
                   className={`site-nav-sheet-disclosure${open ? " is-open" : ""}`}

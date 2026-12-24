@@ -105,7 +105,7 @@ export default function CareersPage() {
           <p>
             We&apos;re building the most ambitious technology company of the next decade — across AI, robotics, photonic computing, health, and housing. We want people who don&apos;t just want a job, but want to shape what comes next.
           </p>
-          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+          <div className="cta-row">
             <a href="#openings" className="btn-primary">
               View Openings
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -116,9 +116,9 @@ export default function CareersPage() {
       </section>
 
       {/* VALUES */}
-      <section style={{ padding: "6rem 2rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section className="page-section page-section--md" style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
-          <div className="fade-up" style={{ textAlign: "center", marginBottom: "4rem" }}>
+          <div className="fade-up section-head">
             <div className="section-label">Why ARK</div>
             <div className="section-title">Work That Matters.</div>
             <p className="section-sub" style={{ margin: "0 auto" }}>
@@ -143,9 +143,9 @@ export default function CareersPage() {
       </section>
 
       {/* OPEN ROLES */}
-      <section id="openings" style={{ padding: "7rem 2rem" }}>
+      <section id="openings" className="page-section">
         <div className="container">
-          <div className="fade-up" style={{ textAlign: "center", marginBottom: "4rem" }}>
+          <div className="fade-up section-head">
             <div className="section-label">Open Positions</div>
             <div className="section-title">Current Openings.</div>
           </div>
@@ -179,7 +179,7 @@ export default function CareersPage() {
       </section>
 
       {/* APPLICATION FORM */}
-      <section id="apply" style={{ padding: "7rem 2rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section id="apply" className="page-section" style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
           <div className="careers-apply-grid">
             <div className="careers-apply-info fade-up">
@@ -329,13 +329,14 @@ export default function CareersPage() {
         .careers-form-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.75rem; letter-spacing: -0.01em; }
         .careers-form { display: flex; flex-direction: column; gap: 1.25rem; }
         .careers-select {
-          width: 100%; padding: 0.8rem 1rem; background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
-          color: white; font-size: 0.9rem; outline: none;
+          width: 100%; padding: 0.85rem 2.6rem 0.85rem 1rem;
+          background: var(--surface-inset) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23a3b1ca' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 1rem center;
+          border: 1px solid var(--border); border-radius: var(--r-md);
+          color: white; font-size: 0.95rem; font-family: inherit; line-height: normal; outline: none;
           transition: border-color 0.2s; cursor: pointer;
-          -webkit-appearance: none;
+          appearance: none; -webkit-appearance: none;
         }
-        .careers-select:focus { border-color: var(--accent); background: rgba(59,130,246,0.05); }
+        .careers-select:focus { border-color: var(--accent); background-color: rgba(59,130,246,0.05); }
         .careers-select option { background: #163166; color: white; }
         .careers-success {
           text-align: center; padding: 3rem 2rem;
@@ -353,9 +354,17 @@ export default function CareersPage() {
           .careers-role-apply { width: 100%; justify-content: center; }
         }
         @media (max-width: 640px) {
-          .careers-values-grid { grid-template-columns: 1fr; }
-          .careers-hero { padding: calc(var(--nav-h) + 3rem) var(--gutter) 4rem; }
-          .careers-form-wrap { padding: 1.75rem; }
+          .careers-values-grid { grid-template-columns: 1fr; gap: 1rem; }
+          .careers-value-card { padding: 1.5rem 1.35rem; }
+          .careers-value-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+          .careers-hero { min-height: auto; padding: calc(var(--nav-h) + 3.25rem) var(--gutter) 3.75rem; }
+          .careers-hero-content p { margin-bottom: 2rem; }
+          /* Icon above the job instead of beside it, so the text gets the full width */
+          .careers-role-card { padding: 1.5rem 1.35rem; gap: 1.5rem; }
+          .careers-role-left { flex-direction: column; gap: 1.1rem; }
+          .careers-role-meta { gap: 0.3rem 0.6rem; }
+          .careers-form-wrap { padding: 1.5rem 1.25rem; }
+          .careers-form { gap: 0; }
         }
       `}</style>
     </main>

@@ -61,9 +61,9 @@ export default function HealthPage() {
       </section>
 
       {/* VISION */}
-      <section style={{ padding: "7rem 2rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section className="page-section" style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
-          <div className="fade-up" style={{ textAlign: "center", marginBottom: "4rem" }}>
+          <div className="fade-up section-head">
             <div className="section-label">The Vision</div>
             <div className="section-title">Intelligence for Your Body.</div>
             <p className="section-sub" style={{ margin: "0 auto" }}>We believe preventive health will replace reactive medicine. ARK is building the infrastructure that makes continuous, proactive health intelligence available to everyone — not just the elite.</p>
@@ -95,7 +95,7 @@ export default function HealthPage() {
       </section>
 
       {/* CTA */}
-      <section style={{ padding: "7rem 2rem", textAlign: "center" }}>
+      <section className="page-section" style={{ textAlign: "center" }}>
         <div className="fade-up" style={{ maxWidth: 600, margin: "0 auto" }}>
           <div className="section-label">Early Access</div>
           <h2 className="section-title">Be First in Line.</h2>
@@ -169,7 +169,13 @@ export default function HealthPage() {
         .cs-pillar h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
         .cs-pillar p { font-size: 0.9rem; color: var(--gray-400); line-height: 1.65; }
         @media (max-width: 900px) { .cs-pillars { grid-template-columns: 1fr; } }
-        @media (max-width: 640px) { .cs-hero { padding: calc(var(--nav-h) + 3rem) var(--gutter) 4rem; } }
+        @media (max-width: 640px) {
+          .cs-hero { min-height: 100svh; padding: calc(var(--nav-h) + 3rem) var(--gutter) 4rem; }
+          .cs-notify-form { flex-direction: column; }
+          .cs-email-input { min-width: 0; width: 100%; min-height: 48px; }
+          .cs-pillars { gap: 1rem; }
+          .cs-pillar { padding: 1.5rem 1.35rem; }
+        }
         .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
         .fade-up.visible { opacity: 1; transform: none; }
 `}</style>

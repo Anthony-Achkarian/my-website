@@ -54,7 +54,8 @@ export function ConvergenceChart({
     previous = pt;
   }
 
-  const decades: number[] = top > 0 ? [top] : [];
+  // The top decade gets its own label unless it would sit on top of the 10^0 one.
+  const decades: number[] = top > 1 ? [top] : [];
   for (let d = 0; d >= bottom; d -= 3) decades.push(d);
   const xTicks = niceTicks(xMax);
 
@@ -78,7 +79,7 @@ export function ConvergenceChart({
           {t}
         </text>
       ))}
-      <text x={(L + VW - R) / 2} y={VH - 4} textAnchor="middle" fontSize="11" fill={TEXT}>
+      <text className="ps-axis-title" x={(L + VW - R) / 2} y={VH - 4} textAnchor="middle" fontSize="11" fill={TEXT}>
         iteration
       </text>
       <line x1={L} x2={L} y1={T} y2={VH - B} stroke={AXIS} />
@@ -177,7 +178,7 @@ export function FringePlot({
           {label}
         </text>
       ))}
-      <text x={(L + VW - R) / 2} y={VH - 4} textAnchor="middle" fontSize="11" fill={TEXT}>
+      <text className="ps-axis-title" x={(L + VW - R) / 2} y={VH - 4} textAnchor="middle" fontSize="11" fill={TEXT}>
         internal phase θ
       </text>
       <line x1={L} x2={L} y1={T} y2={VH - B} stroke={AXIS} />

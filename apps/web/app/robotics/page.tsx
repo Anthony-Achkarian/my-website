@@ -213,7 +213,7 @@ export default function RoboticsPage() {
       {/* ── ARK Humanoid Robot (Coming Soon) ── */}
       <section className="robotics-humanoid">
         <div className="container">
-          <div className="humanoid-header fade-up" style={{ textAlign: "center", marginBottom: "3.5rem" }}>
+          <div className="humanoid-header fade-up section-head section-head--md">
             <div className="section-label">Next Generation</div>
             <div className="section-title">The Future of<br /><span className="gradient-text">Physical AI.</span></div>
           </div>
@@ -271,7 +271,7 @@ export default function RoboticsPage() {
       {/* ── Use Cases ── */}
       <section className="robotics-usecases">
         <div className="container">
-          <div className="fade-up" style={{ textAlign: "center", marginBottom: "3.5rem" }}>
+          <div className="fade-up section-head section-head--md">
             <div className="section-label">Applications</div>
             <div className="section-title">Built for the Field.</div>
             <p className="section-sub" style={{ margin: "0 auto" }}>
@@ -327,7 +327,7 @@ export default function RoboticsPage() {
           <p>Order today and receive full onboarding support, technical documentation, and access to the ARK control platform.</p>
           <button className="btn-primary robotics-cta-btn" onClick={handleInquire} disabled={loading}>
             <>
-              Contact Sales About the ARK Tactical X1
+              <span>Contact Sales<span className="hide-on-phone"> About the ARK Tactical X1</span></span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -457,7 +457,7 @@ export default function RoboticsPage() {
 
         /* ── Feature strip ── */
         .robotics-features {
-          padding: 0;
+          padding: 0 2rem;
           background: var(--navy);
           border-top: 1px solid rgba(255,255,255,0.05);
           border-bottom: 1px solid rgba(255,255,255,0.05);
@@ -780,6 +780,23 @@ export default function RoboticsPage() {
         }
         @media (max-width: 1024px) {
           .humanoid-grid { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        /* ── Phones ── */
+        @media (max-width: 640px) {
+          .robotics-hero { padding: 3.25rem var(--gutter) 3rem; gap: 2.25rem; }
+          .robotics-hero-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+          .robotics-features { padding: 0 var(--gutter); }
+          .features-strip { flex-direction: column; align-items: stretch; gap: 1.1rem; padding: 1.75rem 0; }
+          .feature-item { flex: none; }
+          .robotics-detail, .robotics-usecases, .robotics-humanoid { padding: 4.25rem var(--gutter); }
+          .robotics-cta { padding: 4.5rem var(--gutter); }
+          .robotics-cta-btn { width: 100%; }
+          .detail-grid, .humanoid-grid { gap: 2rem; }
+          .detail-purchase { gap: 1.25rem; align-items: stretch; }
+          .usecases-grid { gap: 1rem; }
+          .usecase-card { padding: 1.5rem 1.35rem; }
+          .humanoid-cta { flex-direction: column; align-items: stretch; gap: 1rem; }
         }
 
       `}</style>

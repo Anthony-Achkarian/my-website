@@ -108,6 +108,14 @@ section { padding: var(--section-y) var(--gutter); }
   font-weight: 600;
   margin-bottom: 1rem;
 }
+/* The same label above a page's headline */
+.hero-badge {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent-light);
+  font-weight: 600;
+}
 .section-title {
   font-size: var(--fs-h2);
   font-weight: 650;
@@ -122,7 +130,19 @@ section { padding: var(--section-y) var(--gutter); }
   line-height: 1.6;
 }
 
+/* Sections, headings and button rows on the Careers, Invest, Software,
+   Robotics, Health and Housing pages (phone sizes are at the end of this file) */
+.page-section { padding: 7rem 2rem; }
+.page-section--sm { padding-top: 4rem; padding-bottom: 4rem; }
+.page-section--md { padding-top: 6rem; padding-bottom: 6rem; }
+.page-section--lg { padding-top: 8rem; padding-bottom: 8rem; }
+.section-head { text-align: center; margin-bottom: 4rem; }
+.section-head--md { margin-bottom: 3.5rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+
 /* ═══ Buttons ════════════════════════════════════════════════════ */
+
+.btn-primary svg, .btn-secondary svg { flex-shrink: 0; }
 
 .btn-primary {
   position: relative;
@@ -451,23 +471,27 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-sheet-inner {
   display: flex;
   flex-direction: column;
-  padding: 0.75rem var(--gutter) 1.75rem;
+  /* Fills the screen under the bar, so the page doesn't show below a short menu */
+  min-height: calc(100dvh - var(--nav-h));
+  padding: 0.75rem var(--gutter) 2rem;
 }
+.site-nav-sheet-group { border-bottom: 1px solid var(--border-subtle); }
 .site-nav-sheet-link,
 .site-nav-sheet-disclosure {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 50px;
+  min-height: 58px;
   padding: 0.5rem 0;
-  color: var(--gray-300);
+  color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   background: none;
   border: none;
-  border-bottom: 1px solid var(--border-subtle);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -490,12 +514,15 @@ section { padding: var(--section-y) var(--gutter); }
   gap: 1rem;
   min-height: 46px;
   padding: 0.5rem 0 0.5rem 1rem;
-  border-left: 2px solid var(--border-subtle);
-  color: var(--gray-400);
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
-  font-size: 0.975rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.site-nav-sheet-sublink.is-active { color: var(--accent-light); border-left-color: var(--accent); }
+.site-nav-sheet-sublink:last-child { margin-bottom: 0.75rem; }
+.site-nav-sheet-sublink.is-active { color: var(--accent-light); }
 .site-nav-sheet-cta {
   margin: 1.25rem 0 0;
   padding: 0.9rem 1.5rem;
@@ -507,6 +534,8 @@ section { padding: var(--section-y) var(--gutter); }
   .site-nav-desktop { display: none; }
   /* Phones keep the bag next to the menu button; the tabs move into the sheet */
   .site-nav-link.site-nav-cart { height: 44px; }
+  .site-nav-popover--cart .site-nav-popover-item { padding: 0.8rem 0; }
+  .site-nav-logo { min-height: 44px; }
   .site-nav-toggle { display: flex; }
   .site-nav-sheet { display: block; }
 }
@@ -542,10 +571,6 @@ section { padding: var(--section-y) var(--gutter); }
 .hero-buttons { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
 
 /* Stacked buttons match width so the pair reads as one deliberate block. */
-@media (max-width: 540px) {
-  .hero-buttons { flex-direction: column; align-items: stretch; max-width: 320px; margin: 0 auto; }
-  .hero-buttons > * { width: 100%; }
-}
 
 .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
@@ -877,7 +902,7 @@ section { padding: var(--section-y) var(--gutter); }
   font-size: 0.9rem;
   margin-bottom: 1rem;
 }
-@media (max-width: 520px) { .contact-form-row { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .contact-form-row { grid-template-columns: 1fr; gap: 0; } }
 
 /* ═══ Footer ═════════════════════════════════════════════════════ */
 
@@ -997,6 +1022,7 @@ section { padding: var(--section-y) var(--gutter); }
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
+.career-type { font-size: 0.8rem; font-weight: 500; color: var(--gray-400); }
 .career-card h3 { font-size: 1.1rem; font-weight: 650; letter-spacing: -0.01em; }
 .career-card p { font-size: var(--fs-sm); color: var(--gray-400); line-height: 1.65; flex: 1; }
 
@@ -1162,7 +1188,7 @@ button.site-nav-popover-item {
 .merch-view-cart:hover { color: var(--white); }
 
 /* Cart page */
-.cart-page { padding: calc(var(--nav-h) + 3rem) 0 5rem; min-height: 72vh; }
+.cart-page { padding: calc(var(--nav-h) + 3rem) var(--gutter) 5rem; min-height: 72vh; }
 .cart-inner { max-width: 880px; }
 .cart-page h1 { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.02em; }
 .cart-lines { list-style: none; margin: 2rem 0; padding: 0; display: grid; gap: 0.75rem; }
@@ -1285,7 +1311,7 @@ button.site-nav-popover-item {
 .signin-google:disabled { opacity: 0.7; cursor: default; }
 
 /* My Orders */
-.orders-page { padding: calc(var(--nav-h) + 3rem) 0 5rem; min-height: 72vh; }
+.orders-page { padding: calc(var(--nav-h) + 3rem) var(--gutter) 5rem; min-height: 72vh; }
 .orders-inner { max-width: 880px; }
 .orders-page h1 { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.02em; }
 .orders-sub { margin: 0.4rem 0 0; color: var(--gray-400); font-size: var(--fs-sm); }
@@ -1340,4 +1366,44 @@ button.site-nav-popover-item {
   line-height: 1.5;
   text-align: center;
   white-space: normal;
+}
+
+/* ═══ Phones ═════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+  :root { --section-y: 4.25rem; }
+
+  /* One side margin on every page, and less empty space between sections */
+  .page-section { padding: 4.25rem var(--gutter); }
+  .page-section--sm { padding-top: 3rem; padding-bottom: 3rem; }
+  .section-head { margin-bottom: 2.25rem; }
+
+  /* No single leftover word on the last line of a heading or short intro */
+  h1, h2, .section-title, .section-sub, .merch-hero p { text-wrap: balance; }
+
+  /* Buttons that sit side by side on a computer stack full width */
+  .cta-row, .hero-buttons { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .cta-row > *, .hero-buttons > * { width: 100%; }
+  .btn-primary, .btn-secondary { min-height: 48px; }
+  .hide-on-phone { display: none; }
+
+  /* Merch: sizes and Add to Cart big enough for a thumb */
+  .merch-hero { padding-top: 3rem; padding-bottom: 2.25rem; }
+  .merch-grid-section { padding-bottom: 4rem; }
+  .merch-sizes { gap: 0.5rem; }
+  .merch-size-btn { min-width: 46px; min-height: 42px; font-size: 0.85rem; }
+  .merch-buy-btn { padding: 0 1.5rem; font-size: 0.95rem; }
+  .merch-success-actions { flex-direction: column; }
+
+  /* Cart */
+  .cart-page { padding-top: calc(var(--nav-h) + 2rem); }
+  .cart-lines { margin: 1.5rem 0; }
+  .cart-qty button { width: 42px; height: 42px; }
+  .cart-remove { padding: 0.6rem 0; }
+}
+
+/* iPhones and iPads zoom the whole page in when a field's text is smaller than
+   16px, so every touch screen gets 16px fields, held upright or sideways. */
+@media (max-width: 640px), (pointer: coarse) {
+  input:not([type="range"]), textarea, select { font-size: 16px !important; }
 }

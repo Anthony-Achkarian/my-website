@@ -125,9 +125,9 @@ export default function SoftwarePage() {
       </section>
 
       {/* FORGE AI DOWNLOAD */}
-      <section style={{ padding: "4rem 2rem 3rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+      <section className="page-section page-section--sm" style={{ paddingBottom: "3rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="container" style={{ maxWidth: 780, margin: "0 auto" }}>
-          <div className="fade-up" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 20, padding: "2.5rem 3rem", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+          <div className="fade-up forge-card" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 20, display: "flex", flexDirection: "column", gap: "1.5rem" }}>
             {/* Badge */}
             <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
               <span style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", background: "rgba(59,130,246,0.15)", border: "1px solid rgba(59,130,246,0.3)", borderRadius: 6, padding: "0.25rem 0.65rem" }}>
@@ -142,11 +142,11 @@ export default function SoftwarePage() {
               </p>
             </div>
             {/* Buttons */}
-            <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", alignItems: "center" }}>
+            <div className="forge-actions">
               <button disabled style={{ display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.75rem 1.4rem", borderRadius: 10, border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.35)", fontSize: "0.95rem", fontWeight: 600, cursor: "not-allowed", position: "relative" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
                 Download for Mac
-                <span style={{ fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 4, padding: "0.15rem 0.45rem", color: "rgba(255,255,255,0.4)" }}>Coming Soon</span>
+                <span style={{ fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 4, padding: "0.15rem 0.45rem", color: "rgba(255,255,255,0.4)" }}><span className="hide-on-phone">Coming </span>Soon</span>
               </button>
               <a href="#early-access" style={{ display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.75rem 1.4rem", borderRadius: 10, background: "var(--accent)", color: "white", fontSize: "0.95rem", fontWeight: 600, textDecoration: "none", transition: "opacity 0.2s" }}
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
@@ -160,9 +160,9 @@ export default function SoftwarePage() {
       </section>
 
       {/* FEATURE TABS */}
-      <section style={{ padding: "7rem 2rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section className="page-section" style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
-          <div className="fade-up" style={{ textAlign: "center", marginBottom: "4rem" }}>
+          <div className="fade-up section-head">
             <div className="section-label">What It Does</div>
             <div className="section-title">One app. Every stage of engineering.</div>
             <p className="section-sub" style={{ margin: "0 auto" }}>
@@ -270,7 +270,7 @@ export default function SoftwarePage() {
       </section>
 
       {/* SPECS STRIP */}
-      <section style={{ padding: "4rem 2rem", borderTop: "1px solid rgba(255,255,255,0.05)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+      <section className="page-section page-section--sm" style={{ borderTop: "1px solid rgba(255,255,255,0.05)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
         <div className="container">
           <div className="studio-specs-grid fade-up">
             <div className="studio-spec">
@@ -314,7 +314,7 @@ export default function SoftwarePage() {
       </section>
 
       {/* BOTTOM CTA */}
-      <section id="early-access" style={{ padding: "8rem 2rem", textAlign: "center" }}>
+      <section id="early-access" className="page-section page-section--lg" style={{ textAlign: "center" }}>
         <div className="fade-up" style={{ maxWidth: 660, margin: "0 auto" }}>
           <div className="section-label">Early Access</div>
           <h2 className="section-title">The future of engineering<br />runs on your MacBook.</h2>
@@ -376,7 +376,7 @@ export default function SoftwarePage() {
         }
         .studio-positioning {
           font-size: 0.88rem; color: rgba(255,255,255,0.35); letter-spacing: 0.04em;
-          margin: 0 0 1.25rem; font-style: italic;
+          margin: 0 0 1.25rem; font-style: italic; text-wrap: balance;
         }
         .studio-hero-content h1 {
           font-size: clamp(3.2rem, 7.5vw, 6.5rem); font-weight: 800;
@@ -466,16 +466,30 @@ export default function SoftwarePage() {
         .cs-email-input:focus { border-color: var(--accent); background: rgba(59,130,246,0.08); }
         .cs-submitted { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.85rem 1.75rem; border-radius: 10px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: #4ade80; font-weight: 600; font-size: 0.95rem; }
         .mock-cad svg { display: block; }
+        .forge-card { padding: 2.5rem 3rem; }
+        .forge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; }
         @media (max-width: 900px) {
           .studio-features { grid-template-columns: 1fr; }
           .studio-feature-tabs { flex-direction: row; flex-wrap: wrap; }
           .studio-specs-grid { grid-template-columns: repeat(2,1fr); }
         }
         @media (max-width: 640px) {
-          .studio-hero { padding: calc(var(--nav-h) + 3rem) var(--gutter) 4rem; }
+          .studio-hero { min-height: auto; padding: calc(var(--nav-h) + 3rem) var(--gutter) 3.5rem; }
           .studio-specs-grid { grid-template-columns: 1fr; }
-          .studio-notify-inline { flex-direction: column; width: 100%; }
-          .studio-email-input { width: 100%; }
+          /* Fields and buttons stack at one shared width */
+          .studio-hero-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+          .btn-mac-disabled { justify-content: center; min-height: 48px; }
+          .studio-notify-inline { flex-direction: column; align-items: stretch; gap: 0.75rem; width: 100%; }
+          .studio-email-input { width: 100%; min-height: 48px; }
+          .forge-card { padding: 1.6rem 1.35rem; }
+          .forge-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+          .forge-actions > * { justify-content: center; min-height: 48px; padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+          .studio-features { gap: 1.25rem; }
+          .studio-feature-panel-content { padding: 1.5rem 1.35rem 0; }
+          .studio-feature-visual { padding: 1.35rem; }
+          .studio-mock-body { padding: 1.1rem; }
+          .cs-notify-form { flex-direction: column; }
+          .cs-email-input { min-width: 0; width: 100%; min-height: 48px; }
         }
         .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
         .fade-up.visible { opacity: 1; transform: none; }
