@@ -255,6 +255,7 @@ section { padding: var(--section-y) var(--gutter); }
 
 /* Company: a menu icon at the right edge, desktop only (phones use the full sheet) */
 .site-nav-end { display: flex; align-items: center; gap: 1.1rem; margin-right: -0.7rem; }
+.site-nav-end .site-nav-link { color: rgba(255, 255, 255, 0.88); }
 /* Same height as the text tabs, so its column starts level with theirs */
 .site-nav-link.site-nav-icon-trigger { padding: 0.65rem 0.7rem; }
 .site-nav-icon-trigger .site-nav-toggle-bars span { background: currentColor; }
@@ -335,7 +336,13 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-popover--end { left: auto; right: 0; transform: translateY(-6px) scale(0.98); transform-origin: top right; }
 .site-nav-popover--end[data-open="true"] { transform: translateY(0) scale(1); }
 /* Its longest link ends in line with the icon's right edge */
-.site-nav-popover--end .site-nav-popover-item { padding-right: 0.7rem; }
+/* Right-hand menus (bag, Company) line up on the icon's right edge, in smaller type */
+.site-nav-popover--end .site-nav-popover-item {
+  justify-content: flex-end;
+  padding: 0.4rem 0.7rem 0.4rem 1.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
 .site-nav-popover-item {
   display: flex;
   align-items: center;
@@ -394,22 +401,22 @@ section { padding: var(--section-y) var(--gutter); }
   border-radius: var(--r-sm);
   cursor: pointer;
 }
-.site-nav-toggle-bars { position: relative; width: 22px; height: 16px; display: block; }
+.site-nav-toggle-bars { position: relative; width: 20px; height: 12px; display: block; }
 .site-nav-toggle-bars span {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 2px;
-  border-radius: 2px;
+  height: 1.5px;
+  border-radius: 1px;
   background: var(--white);
   transition: transform 0.28s var(--ease), opacity 0.2s;
 }
 .site-nav-toggle-bars span:nth-child(1) { top: 0; }
-.site-nav-toggle-bars span:nth-child(2) { top: 7px; }
-.site-nav-toggle-bars span:nth-child(3) { top: 14px; }
-.site-nav-toggle[aria-expanded="true"] .site-nav-toggle-bars span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.site-nav-toggle-bars span:nth-child(2) { top: 5.25px; }
+.site-nav-toggle-bars span:nth-child(3) { top: 10.5px; }
+.site-nav-toggle[aria-expanded="true"] .site-nav-toggle-bars span:nth-child(1) { transform: translateY(5.25px) rotate(45deg); }
 .site-nav-toggle[aria-expanded="true"] .site-nav-toggle-bars span:nth-child(2) { opacity: 0; }
-.site-nav-toggle[aria-expanded="true"] .site-nav-toggle-bars span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.site-nav-toggle[aria-expanded="true"] .site-nav-toggle-bars span:nth-child(3) { transform: translateY(-5.25px) rotate(-45deg); }
 
 /* ── Mobile sheet ── */
 .site-nav-sheet {
@@ -486,7 +493,8 @@ section { padding: var(--section-y) var(--gutter); }
 
 @media (max-width: 880px) {
   .site-nav-desktop { display: none; }
-  /* Phones keep the cart icon; account and Company move into the sheet */
+  /* Phones keep the bag next to the menu button; Company moves into the sheet */
+  .site-nav-end { margin-left: auto; }
   .site-nav-end .nav-desktop-only { display: none; }
   .site-nav-toggle { display: flex; }
   .site-nav-sheet { display: block; }
@@ -1114,23 +1122,14 @@ section { padding: var(--section-y) var(--gutter); }
 
 /* ═══ Cart, account and orders ═══════════════════════════════════ */
 
-/* Nav: cart icon with a count */
-.site-nav-link.site-nav-cart { position: relative; padding: 0.55rem 0.7rem; }
+/* Nav: the bag, with the number of items beside it in the tabs' type */
+.site-nav-link.site-nav-cart { padding: 0.6rem 0.7rem; gap: 0.4rem; }
 .site-nav-cart svg { display: block; }
 .site-nav-cart-count {
-  position: absolute;
-  top: 1px;
-  right: 0;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: var(--white);
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 18px;
-  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
 }
 button.site-nav-popover-item {
   width: 100%;
@@ -1322,4 +1321,4 @@ button.site-nav-popover-item {
   text-transform: uppercase;
   white-space: nowrap;
 }
-.site-nav-popover--end .site-nav-popover-note { padding-right: 0.7rem; }
+.site-nav-popover--end .site-nav-popover-note { padding: 0.4rem 0.7rem 0.4rem 1.5rem; text-align: right; font-size: 0.7rem; }
