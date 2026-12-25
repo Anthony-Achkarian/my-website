@@ -15,28 +15,26 @@ type OpenId = MenuId | "cart";
 
 const STATUS_TEXT: Record<Status, string> = { live: "Live", soon: "Soon", research: "Research" };
 
+/**
+ * Software and Services stay on the bar with nothing under them for now.
+ * The pages that were taken down (Robotics, ARK Studio) and the two service
+ * links are kept in git under the tag "all-pages".
+ */
 const MENUS: Menu[] = [
   {
     id: "hardware",
     label: "Hardware",
-    items: [
-      { href: "/robotics", label: "Robotics" },
-      { href: "/photonics", label: "Photonic Chips" },
-    ],
+    items: [{ href: "/photonics", label: "Photonic Chips" }],
   },
   {
     id: "software",
     label: "Software",
-    items: [{ href: "/software", label: "ARK Studio" }],
+    items: [],
   },
   {
     id: "services",
     label: "Services",
-    // Each service opens the contact form with that service filled in.
-    items: [
-      { href: "/contact?service=circuit-board-design", label: "Circuit Board Design" },
-      { href: "/contact?service=cad-simulation", label: "CAD & Simulation" },
-    ],
+    items: [],
   },
   {
     id: "company",
@@ -141,6 +139,14 @@ export default function SiteNav() {
 
   /** One desktop dropdown: a text tab with a column of links under it. */
   const renderMenu = (menu: Menu) => {
+    // A category with no pages is just its name: nothing to open or click.
+    if (!menu.items.length) {
+      return (
+        <span key={menu.id} className="site-nav-link is-empty">
+          {menu.label}
+        </span>
+      );
+    }
     const open = openMenu === menu.id;
     const active = menu.items.some((item) => isActive(item.href));
     const hasBadges = menu.items.some((item) => item.status);
@@ -303,6 +309,13 @@ export default function SiteNav() {
       <div className="site-nav-sheet" id="site-nav-sheet" data-open={menuOpen ? "true" : "false"}>
         <nav className="site-nav-sheet-inner" aria-label="Mobile">
           {MENUS.map((menu) => {
+            if (!menu.items.length) {
+              return (
+                <div key={menu.id} className="site-nav-sheet-group">
+                  <span className="site-nav-sheet-disclosure is-empty">{menu.label}</span>
+                </div>
+              );
+            }
             const open = mobileOpen[menu.id];
             return (
               <div key={menu.id} className="site-nav-sheet-group">

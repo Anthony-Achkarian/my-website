@@ -282,6 +282,8 @@ section { padding: var(--section-y) var(--gutter); }
 .site-nav-desktop .site-nav-link:hover,
 .site-nav-desktop .site-nav-link[aria-expanded="true"],
 .site-nav-desktop .site-nav-link.is-active { background: none; color: var(--white); }
+/* A category with no pages yet */
+.site-nav-link.is-empty, .site-nav-sheet-disclosure.is-empty { cursor: default; }
 .site-nav-desktop .nav-caret {
   position: absolute;
   left: calc(100% + 0.35rem);

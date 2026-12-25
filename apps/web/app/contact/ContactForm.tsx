@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** Services in the nav link here as /contact?service=<key>; start the message with that topic. */
+/** A link to /contact?service=<key> starts the message with that topic. */
 const SERVICE_TOPICS: Record<string, string> = {
   "circuit-board-design": "circuit board design",
   "cad-simulation": "CAD and simulation",
