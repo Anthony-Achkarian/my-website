@@ -637,14 +637,7 @@ section { padding: var(--section-y) var(--gutter); }
 .home-hero {
   min-height: 100vh;
   min-height: 100svh;
-  /* The same space above and below, so the logo sits in the exact middle of the screen */
-  padding: var(--nav-h) var(--gutter);
 }
-.home-content { max-width: 1000px; animation: homeRise 0.9s var(--ease) both; }
-/* The logo, as large as fits comfortably on any screen */
-.home-hero .home-logo { margin: 0; line-height: 0; }
-.home-logo img { width: min(76vw, 62vh, 600px); width: min(76vw, 62svh, 600px); height: auto; }
-@keyframes homeRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* ═══ Products ═══════════════════════════════════════════════════ */
 

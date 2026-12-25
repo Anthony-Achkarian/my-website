@@ -1,8 +1,7 @@
-import Image from "next/image";
 import SiteNav from "./components/SiteNav";
 
 /**
- * Single-screen landing: just the logo.
+ * Single-screen landing: the header on an empty pigeon-blue page.
  * Products and company pages are reached from the nav menus.
  */
 export default function Home() {
@@ -10,12 +9,9 @@ export default function Home() {
     <>
       <SiteNav />
 
-      <main className="hero home-hero">
-        <div className="hero-content home-content">
-          <h1 className="home-logo">
-            <Image src="/axiom/logo.svg" alt="Axiom" width={687} height={661} priority />
-          </h1>
-        </div>
+      <main className="home-hero">
+        {/* For search engines and screen readers; nothing shows on the page */}
+        <h1 className="sr-only">Axiom</h1>
       </main>
     </>
   );
