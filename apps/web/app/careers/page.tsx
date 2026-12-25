@@ -92,13 +92,12 @@ export default function CareersPage() {
   };
 
   return (
-    <main style={{ background: "var(--navy)", minHeight: "100vh" }}>
+    <main style={{ background: "var(--surface-0)", minHeight: "100vh" }}>
       {/* NAV */}
       <SiteNav />
 
       {/* HERO */}
       <section className="careers-hero">
-        <div className="careers-hero-glow" />
         <div className="careers-hero-content fade-up">
           <div className="hero-badge">We&apos;re Hiring</div>
           <h1>Join Ark<br /><span className="gradient-text">Industries.</span></h1>
@@ -116,7 +115,7 @@ export default function CareersPage() {
       </section>
 
       {/* VALUES */}
-      <section className="page-section page-section--md" style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section className="page-section page-section--md" style={{ background: "var(--surface-0)", borderTop: "1px solid var(--border-subtle)" }}>
         <div className="container">
           <div className="fade-up section-head">
             <div className="section-label">Why ARK</div>
@@ -179,7 +178,7 @@ export default function CareersPage() {
       </section>
 
       {/* APPLICATION FORM */}
-      <section id="apply" className="page-section" style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section id="apply" className="page-section" style={{ background: "var(--surface-0)", borderTop: "1px solid var(--border-subtle)" }}>
         <div className="container">
           <div className="careers-apply-grid">
             <div className="careers-apply-info fade-up">
@@ -191,7 +190,7 @@ export default function CareersPage() {
               <div className="careers-perks">
                 {["Competitive salary + equity", "Fully remote options available", "Work on real-world AI & robotics", "Health & wellness benefits", "Annual offsite retreats"].map((p) => (
                   <div key={p} className="careers-perk">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d3f9df" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                     <span>{p}</span>
                   </div>
                 ))}
@@ -267,12 +266,6 @@ export default function CareersPage() {
           display: flex; align-items: center;
           padding: calc(var(--nav-h) + 4.5rem) 6vw 6rem; overflow: hidden;
         }
-        .careers-hero-glow {
-          position: absolute; top: 10%; left: -10%;
-          width: 60%; height: 80%;
-          background: radial-gradient(ellipse at 30% 50%, rgba(59,130,246,0.08) 0%, transparent 65%);
-          pointer-events: none;
-        }
         .careers-hero-content { position: relative; z-index: 2; max-width: 680px; }
         .careers-hero-content h1 {
           font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 800;
@@ -286,26 +279,26 @@ export default function CareersPage() {
           display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
         }
         .careers-value-card {
-          background: var(--navy-light); border: 1px solid rgba(255,255,255,0.06);
+          background: var(--surface-card); border: 1px solid var(--border-subtle);
           border-radius: 18px; padding: 2rem 1.75rem;
           transition: all 0.3s;
         }
-        .careers-value-card:hover { transform: translateY(-4px); border-color: rgba(59,130,246,0.2); box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+        .careers-value-card:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 20px 50px -10px rgba(17,27,52,0.45); }
         .careers-value-icon { font-size: 2rem; margin-bottom: 1rem; }
         .careers-value-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
         .careers-value-card p { font-size: 0.875rem; color: var(--gray-400); line-height: 1.65; }
         .careers-roles-list { display: flex; flex-direction: column; gap: 1.25rem; }
         .careers-role-card {
-          background: var(--navy-light); border: 1px solid rgba(255,255,255,0.07);
+          background: var(--surface-card); border: 1px solid var(--border-subtle);
           border-radius: 18px; padding: 2rem 2.25rem;
           display: flex; align-items: flex-start; justify-content: space-between;
           gap: 2rem; transition: all 0.3s;
         }
-        .careers-role-card:hover { border-color: rgba(59,130,246,0.2); box-shadow: 0 12px 40px rgba(0,0,0,0.2); }
+        .careers-role-card:hover { border-color: var(--border-accent); box-shadow: 0 12px 40px -10px rgba(17,27,52,0.45); }
         .careers-role-left { display: flex; gap: 1.5rem; align-items: flex-start; flex: 1; }
         .careers-role-icon {
           width: 48px; height: 48px; border-radius: 13px; flex-shrink: 0;
-          background: rgba(59,130,246,0.1); color: var(--accent-light);
+          background: var(--tint); color: var(--accent-light);
           display: flex; align-items: center; justify-content: center;
         }
         .careers-role-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
@@ -315,32 +308,32 @@ export default function CareersPage() {
         .skill-tag {
           font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
           padding: 0.3rem 0.75rem; border-radius: 100px;
-          background: rgba(59,130,246,0.1); color: var(--accent-light);
-          border: 1px solid rgba(59,130,246,0.18);
+          background: var(--tint); color: var(--accent-light);
+          border: 1px solid var(--border);
         }
         .careers-role-apply { flex-shrink: 0; white-space: nowrap; font-size: 0.9rem; padding: 0.75rem 1.75rem; }
         .careers-apply-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
         .careers-perks { display: flex; flex-direction: column; gap: 0.85rem; }
         .careers-perk { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--gray-300); font-weight: 500; }
         .careers-form-wrap {
-          background: var(--navy-light); border: 1px solid rgba(255,255,255,0.07);
+          background: var(--surface-card); border: 1px solid var(--border-subtle);
           border-radius: 20px; padding: 2.5rem;
         }
         .careers-form-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.75rem; letter-spacing: -0.01em; }
         .careers-form { display: flex; flex-direction: column; gap: 1.25rem; }
         .careers-select {
           width: 100%; padding: 0.85rem 2.6rem 0.85rem 1rem;
-          background: var(--surface-inset) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23a3b1ca' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 1rem center;
+          background: var(--surface-inset) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 1rem center;
           border: 1px solid var(--border); border-radius: var(--r-md);
           color: white; font-size: 0.95rem; font-family: inherit; line-height: normal; outline: none;
           transition: border-color 0.2s; cursor: pointer;
           appearance: none; -webkit-appearance: none;
         }
-        .careers-select:focus { border-color: var(--accent); background-color: rgba(59,130,246,0.05); }
-        .careers-select option { background: #163166; color: white; }
+        .careers-select:focus { border-color: var(--accent); background-color: var(--tint); }
+        .careers-select option { background: #4f6182; color: white; }
         .careers-success {
           text-align: center; padding: 3rem 2rem;
-          background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.2);
+          background: var(--tint); border: 1px solid var(--border);
           border-radius: 16px;
         }
         .careers-success h3 { font-size: 1.4rem; font-weight: 700; margin: 1rem 0 0.5rem; }

@@ -17,12 +17,12 @@ function emailBody(code: string) {
     subject: `${code} is your Ark Industries code`,
     text: `Your Ark Industries sign-in code is ${code}\n\nIt works for ${CODE_MINUTES} minutes. If you didn't ask for it, you can ignore this email.`,
     html: `
-      <div style="background:#0b2559;padding:40px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <div style="background:#5c6f92;padding:40px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
         <div style="max-width:440px;margin:0 auto;text-align:center;color:#ffffff;">
-          <img src="https://arkindustriestech.com/logo-mark.png" alt="Ark Industries" width="110" style="display:block;margin:0 auto 32px;border:0;" />
-          <p style="margin:0 0 14px;font-size:16px;color:#cbd5e1;">Your sign-in code</p>
+          <img src="https://arkindustriestech.com/axiom/logo-email.png" alt="Axiom" width="150" style="display:block;margin:0 auto 32px;border:0;" />
+          <p style="margin:0 0 14px;font-size:16px;color:#ffffff;">Your sign-in code</p>
           <p style="margin:0 0 26px;font-size:38px;font-weight:700;letter-spacing:8px;color:#ffffff;">${code}</p>
-          <p style="margin:0;font-size:14px;line-height:1.6;color:#a3b1ca;">It works for ${CODE_MINUTES} minutes.<br />If you didn&rsquo;t ask for it, you can ignore this email.</p>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#eef2f8;">It works for ${CODE_MINUTES} minutes.<br />If you didn&rsquo;t ask for it, you can ignore this email.</p>
         </div>
       </div>`,
   };

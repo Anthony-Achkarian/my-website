@@ -86,7 +86,7 @@ export default function ParticleField({ className = "hero-canvas" }: { className
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(96,165,250,0.7)";
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
         ctx.fill();
       }
 
@@ -104,7 +104,7 @@ export default function ParticleField({ className = "hero-canvas" }: { className
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(96,165,250,${0.16 * (1 - dist / LINK_DIST)})`;
+          ctx.strokeStyle = `rgba(255,255,255,${0.2 * (1 - dist / LINK_DIST)})`;
           ctx.stroke();
 
           if (!mouseActive) continue;
@@ -116,7 +116,7 @@ export default function ParticleField({ className = "hero-canvas" }: { className
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(167,139,250,${0.22 * (1 - Math.sqrt(mouseSq) / MOUSE_DIST)})`;
+          ctx.strokeStyle = `rgba(255,255,255,${0.25 * (1 - Math.sqrt(mouseSq) / MOUSE_DIST)})`;
           ctx.stroke();
         }
       }

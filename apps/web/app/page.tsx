@@ -1,16 +1,8 @@
-import { Syncopate } from "next/font/google";
+import Image from "next/image";
 import SiteNav from "./components/SiteNav";
 
-/** Wide, aerospace-style capitals for the name. */
-const wordmarkFont = Syncopate({
-  subsets: ["latin"],
-  weight: "700",
-  display: "swap",
-  variable: "--font-wordmark",
-});
-
 /**
- * Single-screen landing: just the name on the graph-paper background.
+ * Single-screen landing: just the logo.
  * Products and company pages are reached from the nav menus.
  */
 export default function Home() {
@@ -20,7 +12,9 @@ export default function Home() {
 
       <main className="hero home-hero">
         <div className="hero-content home-content">
-          <h1 className={`home-wordmark ${wordmarkFont.variable}`}>Ark Industries</h1>
+          <h1 className="home-logo">
+            <Image src="/axiom/logo.svg" alt="Axiom" width={687} height={661} priority />
+          </h1>
         </div>
       </main>
     </>

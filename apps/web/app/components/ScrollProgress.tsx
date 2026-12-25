@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** Thin gradient bar pinned to the top of the viewport that tracks scroll depth. */
+/** Thin bar pinned to the top of the viewport that tracks scroll depth. */
 export default function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
 

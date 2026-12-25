@@ -36,7 +36,6 @@ export default function RoboticsPage() {
 
       {/* ── Hero ── */}
       <section className="robotics-hero" ref={heroRef}>
-        <div className="robotics-hero-glow" />
         <ParticleField />
 
         <div className="robotics-hero-content fade-up">
@@ -69,7 +68,7 @@ export default function RoboticsPage() {
               src={drone.image}
               alt={drone.name}
               className="drone-img"
-              onError={(e) => { (e.target as HTMLImageElement).src = "/logo.png"; }}
+              onError={(e) => { (e.target as HTMLImageElement).src = "/axiom/logo.svg"; }}
             />
             <div className="drone-overlay" />
             {drone.badge && <span className="drone-badge">{drone.badge}</span>}
@@ -161,7 +160,7 @@ export default function RoboticsPage() {
                 <img
                   src={drone.image}
                   alt={drone.name}
-                  onError={(e) => { (e.target as HTMLImageElement).src = "/logo.png"; }}
+                  onError={(e) => { (e.target as HTMLImageElement).src = "/axiom/logo.svg"; }}
                 />
                 <div className="detail-image-overlay" />
               </div>
@@ -339,7 +338,7 @@ export default function RoboticsPage() {
       <style>{`
         /* ── Page Base ── */
         .robotics-page {
-          background: var(--navy);
+          background: var(--surface-0);
           padding-top: var(--nav-h);
           min-height: 100vh;
         }
@@ -365,13 +364,6 @@ export default function RoboticsPage() {
           gap: 3rem;
           padding: 6rem 6vw 4rem;
           overflow: hidden;
-        }
-        .robotics-hero-glow {
-          position: absolute;
-          top: 10%; right: 0;
-          width: 60%; height: 80%;
-          background: radial-gradient(ellipse at 60% 40%, rgba(59,130,246,0.1) 0%, transparent 65%);
-          pointer-events: none;
         }
         .robotics-hero-content {
           position: relative;
@@ -406,8 +398,8 @@ export default function RoboticsPage() {
           position: relative;
           border-radius: 20px;
           overflow: hidden;
-          border: 1px solid rgba(59,130,246,0.18);
-          box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+          border: 1px solid var(--border);
+          box-shadow: 0 30px 80px -10px rgba(17,27,52,0.45);
           aspect-ratio: 4/3;
         }
         .drone-img {
@@ -420,14 +412,14 @@ export default function RoboticsPage() {
           background: linear-gradient(
             to bottom,
             transparent 40%,
-            rgba(11,37,89,0.7) 100%
+            rgba(39,53,78,0.7) 100%
           );
         }
         .drone-badge {
           position: absolute;
           top: 1.25rem; right: 1.25rem;
           background: var(--accent);
-          color: white;
+          color: var(--on-accent);
           font-size: 0.7rem;
           font-weight: 700;
           letter-spacing: 0.1em;
@@ -442,9 +434,9 @@ export default function RoboticsPage() {
           display: flex;
           flex-direction: column;
           gap: 2px;
-          background: rgba(11,37,89,0.85);
+          background: rgba(39,53,78,0.85);
           backdrop-filter: blur(12px);
-          border: 1px solid rgba(59,130,246,0.25);
+          border: 1px solid var(--border);
           border-radius: 12px;
           padding: 0.55rem 0.9rem;
         }
@@ -458,9 +450,9 @@ export default function RoboticsPage() {
         /* ── Feature strip ── */
         .robotics-features {
           padding: 0 2rem;
-          background: var(--navy);
-          border-top: 1px solid rgba(255,255,255,0.05);
-          border-bottom: 1px solid rgba(255,255,255,0.05);
+          background: var(--surface-0);
+          border-top: 1px solid var(--border-subtle);
+          border-bottom: 1px solid var(--border-subtle);
         }
         .features-strip {
           display: flex;
@@ -480,7 +472,7 @@ export default function RoboticsPage() {
         .feature-icon {
           width: 44px; height: 44px;
           border-radius: 12px;
-          background: rgba(59,130,246,0.12);
+          background: var(--tint);
           color: var(--accent-light);
           display: flex; align-items: center; justify-content: center;
           flex-shrink: 0;
@@ -489,7 +481,7 @@ export default function RoboticsPage() {
         .feature-sub { font-size: 0.78rem; color: var(--gray-500); }
         .feature-divider {
           width: 1px; height: 48px;
-          background: rgba(255,255,255,0.07);
+          background: var(--border-subtle);
           flex-shrink: 0;
         }
 
@@ -507,9 +499,9 @@ export default function RoboticsPage() {
           position: relative;
           border-radius: 20px;
           overflow: hidden;
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid var(--border-subtle);
           aspect-ratio: 4/3;
-          box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+          box-shadow: 0 40px 100px -10px rgba(17,27,52,0.45);
         }
         .detail-image-frame img {
           width: 100%; height: 100%;
@@ -518,7 +510,7 @@ export default function RoboticsPage() {
         }
         .detail-image-overlay {
           position: absolute; inset: 0;
-          background: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, transparent 60%);
+          background: linear-gradient(135deg, rgba(92,111,146,0.14) 0%, transparent 60%);
         }
         .detail-title {
           font-size: clamp(2rem, 3.5vw, 3.25rem);
@@ -542,8 +534,8 @@ export default function RoboticsPage() {
           margin-bottom: 2.5rem;
         }
         .spec-item {
-          background: var(--navy-light);
-          border: 1px solid rgba(255,255,255,0.06);
+          background: var(--surface-card);
+          border: 1px solid var(--border-subtle);
           border-radius: 12px;
           padding: 0.9rem 1.1rem;
           display: flex;
@@ -551,7 +543,7 @@ export default function RoboticsPage() {
           gap: 4px;
           transition: border-color 0.2s;
         }
-        .spec-item:hover { border-color: rgba(59,130,246,0.25); }
+        .spec-item:hover { border-color: var(--border-accent); }
         .spec-label {
           font-size: 0.7rem;
           text-transform: uppercase;
@@ -598,7 +590,7 @@ export default function RoboticsPage() {
         /* ── Use Cases ── */
         .robotics-usecases {
           padding: 7rem 2rem;
-          background: var(--navy);
+          background: var(--surface-0);
         }
         .usecases-grid {
           display: grid;
@@ -606,8 +598,8 @@ export default function RoboticsPage() {
           gap: 1.5rem;
         }
         .usecase-card {
-          background: var(--navy-light);
-          border: 1px solid rgba(255,255,255,0.06);
+          background: var(--surface-card);
+          border: 1px solid var(--border-subtle);
           border-radius: 18px;
           padding: 2rem 1.75rem;
           transition: all 0.3s;
@@ -625,14 +617,14 @@ export default function RoboticsPage() {
         }
         .usecase-card:hover {
           transform: translateY(-5px);
-          border-color: rgba(59,130,246,0.2);
-          box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+          border-color: var(--border-accent);
+          box-shadow: 0 20px 50px -10px rgba(17,27,52,0.45);
         }
         .usecase-card:hover::before { opacity: 1; }
         .usecase-icon {
           width: 48px; height: 48px;
           border-radius: 12px;
-          background: rgba(59,130,246,0.1);
+          background: var(--tint);
           color: var(--accent-light);
           display: flex; align-items: center; justify-content: center;
           margin-bottom: 1.25rem;
@@ -652,17 +644,10 @@ export default function RoboticsPage() {
         /* ── CTA ── */
         .robotics-cta {
           padding: 8rem 2rem;
-          background: var(--navy);
+          background: var(--surface-0);
           text-align: center;
           position: relative;
           overflow: hidden;
-        }
-        .robotics-cta::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.07) 0%, transparent 65%);
-          pointer-events: none;
         }
         .robotics-cta-inner {
           position: relative;
@@ -697,7 +682,6 @@ export default function RoboticsPage() {
           }
           .robotics-hero-content p { margin: 0 auto 2rem; }
           .robotics-hero-actions { justify-content: center; }
-          .robotics-hero-glow { display: none; }
           .detail-grid { grid-template-columns: 1fr; gap: 3rem; }
           .usecases-grid { grid-template-columns: 1fr 1fr; }
           .feature-divider { display: none; }
@@ -714,8 +698,8 @@ export default function RoboticsPage() {
         /* ── Humanoid Robot Section ── */
         .robotics-humanoid {
           padding: 7rem 2rem;
-          background: var(--navy);
-          border-top: 1px solid rgba(255,255,255,0.05);
+          background: var(--surface-0);
+          border-top: 1px solid var(--border-subtle);
         }
         .humanoid-grid {
           display: grid;
@@ -727,9 +711,9 @@ export default function RoboticsPage() {
           position: relative;
           border-radius: 20px;
           overflow: hidden;
-          border: 1px solid rgba(255,255,255,0.07);
+          border: 1px solid var(--border-subtle);
           aspect-ratio: 4/3;
-          box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+          box-shadow: 0 40px 100px -10px rgba(17,27,52,0.45);
         }
         .humanoid-img {
           width: 100%; height: 100%;
@@ -739,7 +723,7 @@ export default function RoboticsPage() {
         }
         .humanoid-overlay {
           position: absolute; inset: 0;
-          background: linear-gradient(to bottom, rgba(11,37,89,0.1) 40%, rgba(11,37,89,0.6) 100%);
+          background: linear-gradient(to bottom, rgba(39,53,78,0.1) 40%, rgba(39,53,78,0.6) 100%);
         }
         .humanoid-coming-soon {
           position: absolute; inset: 0;
@@ -751,12 +735,12 @@ export default function RoboticsPage() {
           display: inline-flex; align-items: center; gap: 0.5rem;
           padding: 0.65rem 1.5rem; border-radius: 100px;
           border: 1px solid rgba(255,255,255,0.22);
-          background: rgba(11,37,89,0.82);
+          background: rgba(39,53,78,0.85);
           backdrop-filter: blur(10px);
           font-size: 0.85rem; font-weight: 700;
           color: var(--white); letter-spacing: 0.08em;
           text-transform: uppercase;
-          box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+          box-shadow: 0 8px 30px -10px rgba(17,27,52,0.45);
         }
         .humanoid-coming-soon p {
           font-size: 0.82rem; color: var(--gray-400); font-weight: 500;

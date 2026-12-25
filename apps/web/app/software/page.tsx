@@ -77,7 +77,7 @@ export default function SoftwarePage() {
   ];
 
   return (
-    <main style={{ background: "var(--navy)", minHeight: "100vh" }}>
+    <main style={{ background: "var(--surface-0)", minHeight: "100vh" }}>
       {/* NAV */}
       <SiteNav />
 
@@ -86,8 +86,6 @@ export default function SoftwarePage() {
         <div className="studio-hero-bg" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1920&q=80')" }} />
         <div className="studio-hero-overlay" />
         <ParticleField />
-        <div className="hero-orb orb-1" aria-hidden="true" />
-        <div className="hero-orb orb-2" aria-hidden="true" />
         <div className="studio-hero-content fade-up">
           <div className="studio-eyebrow">
             <span className="studio-badge-soon">Coming Soon</span>
@@ -125,12 +123,12 @@ export default function SoftwarePage() {
       </section>
 
       {/* FORGE AI DOWNLOAD */}
-      <section className="page-section page-section--sm" style={{ paddingBottom: "3rem", background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+      <section className="page-section page-section--sm" style={{ paddingBottom: "3rem", background: "var(--surface-0)", borderTop: "1px solid var(--border-subtle)", borderBottom: "1px solid var(--border-subtle)" }}>
         <div className="container" style={{ maxWidth: 780, margin: "0 auto" }}>
-          <div className="fade-up forge-card" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 20, display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+          <div className="fade-up forge-card" style={{ background: "var(--surface-card)", border: "1px solid var(--border-subtle)", borderRadius: 20, display: "flex", flexDirection: "column", gap: "1.5rem" }}>
             {/* Badge */}
             <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-              <span style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", background: "rgba(59,130,246,0.15)", border: "1px solid rgba(59,130,246,0.3)", borderRadius: 6, padding: "0.25rem 0.65rem" }}>
+              <span style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", background: "var(--tint)", border: "1px solid var(--border)", borderRadius: 6, padding: "0.25rem 0.65rem" }}>
                 Early Access — Alpha
               </span>
             </div>
@@ -143,12 +141,12 @@ export default function SoftwarePage() {
             </div>
             {/* Buttons */}
             <div className="forge-actions">
-              <button disabled style={{ display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.75rem 1.4rem", borderRadius: 10, border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.35)", fontSize: "0.95rem", fontWeight: 600, cursor: "not-allowed", position: "relative" }}>
+              <button disabled style={{ display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.75rem 1.4rem", borderRadius: 10, border: "1px solid var(--border)", background: "var(--surface-inset)", color: "rgba(255,255,255,0.78)", fontSize: "0.95rem", fontWeight: 600, cursor: "not-allowed", position: "relative" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
                 Download for Mac
-                <span style={{ fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 4, padding: "0.15rem 0.45rem", color: "rgba(255,255,255,0.4)" }}><span className="hide-on-phone">Coming </span>Soon</span>
+                <span style={{ fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "var(--tint)", border: "1px solid var(--border)", borderRadius: 4, padding: "0.15rem 0.45rem", color: "var(--white)" }}><span className="hide-on-phone">Coming </span>Soon</span>
               </button>
-              <a href="#early-access" style={{ display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.75rem 1.4rem", borderRadius: 10, background: "var(--accent)", color: "white", fontSize: "0.95rem", fontWeight: 600, textDecoration: "none", transition: "opacity 0.2s" }}
+              <a href="#early-access" style={{ display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.75rem 1.4rem", borderRadius: 10, background: "var(--accent)", color: "var(--on-accent)", fontSize: "0.95rem", fontWeight: 600, textDecoration: "none", transition: "opacity 0.2s" }}
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}>
                 Join Early Access
@@ -160,7 +158,7 @@ export default function SoftwarePage() {
       </section>
 
       {/* FEATURE TABS */}
-      <section className="page-section" style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section className="page-section" style={{ background: "var(--surface-0)", borderTop: "1px solid var(--border-subtle)" }}>
         <div className="container">
           <div className="fade-up section-head">
             <div className="section-label">What It Does</div>
@@ -270,7 +268,7 @@ export default function SoftwarePage() {
       </section>
 
       {/* SPECS STRIP */}
-      <section className="page-section page-section--sm" style={{ borderTop: "1px solid rgba(255,255,255,0.05)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+      <section className="page-section page-section--sm" style={{ borderTop: "1px solid var(--border-subtle)", borderBottom: "1px solid var(--border-subtle)" }}>
         <div className="container">
           <div className="studio-specs-grid fade-up">
             <div className="studio-spec">
@@ -344,38 +342,39 @@ export default function SoftwarePage() {
 
       <style>{`
         .studio-hero {
-          position: relative; min-height: 100vh; background: var(--navy);
+          position: relative; min-height: 100vh; background: var(--surface-0);
           display: flex; align-items: center; justify-content: center;
           padding: calc(var(--nav-h) + 4.5rem) var(--gutter) 6rem; text-align: center; overflow: hidden;
         }
         .studio-hero-bg {
           position: absolute; inset: 0; background-size: cover; background-position: center;
-          filter: grayscale(1) brightness(0.55); mix-blend-mode: screen; opacity: 0.28;
+          /* Only the photo's drawing shows, a little darker than the page: the empty
+             parts multiply to nothing, so the background stays one flat color. */
+          filter: grayscale(1) invert(1) brightness(1.2) contrast(1.3); mix-blend-mode: multiply; opacity: 0.3;
         }
         .studio-hero-overlay {
           position: absolute; inset: 0;
-          background: radial-gradient(ellipse at 50% 40%, rgba(59,130,246,0.14) 0%, transparent 60%),
-            linear-gradient(to bottom, transparent 40%, var(--navy) 100%);
+          background: linear-gradient(to bottom, transparent 40%, var(--surface-0) 100%);
         }
         .studio-hero-content { position: relative; z-index: 2; max-width: 840px; }
         .studio-eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
         .studio-badge-soon {
           padding: 0.3rem 0.85rem; border-radius: 100px;
-          background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3);
-          color: #93c5fd; font-size: 0.72rem; font-weight: 700;
+          background: var(--tint); border: 1px solid var(--border);
+          color: var(--white); font-size: 0.72rem; font-weight: 700;
           letter-spacing: 0.08em; text-transform: uppercase;
           animation: pulse-glow 2.5s ease-in-out infinite;
         }
         @keyframes pulse-glow {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.3); }
-          50% { box-shadow: 0 0 0 8px rgba(59,130,246,0); }
+          0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.28); }
+          50% { box-shadow: 0 0 0 8px rgba(255,255,255,0); }
         }
         .studio-product-name {
-          font-size: 0.85rem; font-weight: 700; color: rgba(255,255,255,0.45);
+          font-size: 0.85rem; font-weight: 700; color: var(--gray-400);
           letter-spacing: 0.12em; text-transform: uppercase;
         }
         .studio-positioning {
-          font-size: 0.88rem; color: rgba(255,255,255,0.35); letter-spacing: 0.04em;
+          font-size: 0.88rem; color: var(--gray-400); letter-spacing: 0.04em;
           margin: 0 0 1.25rem; font-style: italic; text-wrap: balance;
         }
         .studio-hero-content h1 {
@@ -393,22 +392,22 @@ export default function SoftwarePage() {
         .btn-mac-disabled {
           display: inline-flex; align-items: center; gap: 0.6rem;
           padding: 0.85rem 1.5rem; border-radius: 10px;
-          background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-          color: rgba(255,255,255,0.35); font-size: 0.95rem; font-weight: 600; cursor: not-allowed;
+          background: var(--surface-inset); border: 1px solid var(--border);
+          color: rgba(255,255,255,0.85); font-size: 0.95rem; font-weight: 600; cursor: not-allowed;
         }
         .btn-soon-pill {
           padding: 0.15rem 0.5rem; border-radius: 100px; font-size: 0.65rem;
-          font-weight: 700; background: rgba(59,130,246,0.2); color: #93c5fd;
+          font-weight: 700; background: var(--tint); color: var(--white);
           letter-spacing: 0.05em; text-transform: uppercase;
         }
         .studio-notify-inline { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
         .studio-email-input {
-          padding: 0.85rem 1.2rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
-          background: rgba(255,255,255,0.06); color: white; font-size: 0.9rem;
+          padding: 0.85rem 1.2rem; border-radius: 10px; border: 1px solid var(--border-strong);
+          background: var(--surface-inset); color: white; font-size: 0.9rem;
           width: 230px; outline: none; transition: border-color 0.2s;
         }
         .studio-email-input::placeholder { color: var(--gray-500); }
-        .studio-email-input:focus { border-color: var(--accent); background: rgba(59,130,246,0.08); }
+        .studio-email-input:focus { border-color: var(--accent); background: var(--tint); }
         .studio-hero-meta { font-size: 0.78rem; color: var(--gray-500); letter-spacing: 0.04em; }
         .studio-features { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; align-items: start; }
         .studio-feature-tabs { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -417,18 +416,19 @@ export default function SoftwarePage() {
           border-radius: 12px; border: 1px solid transparent; background: transparent;
           color: var(--gray-400); text-align: left; cursor: pointer; transition: all 0.2s; width: 100%;
         }
-        .studio-tab:hover { background: rgba(255,255,255,0.04); color: white; }
-        .studio-tab.active { background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.2); color: white; }
+        .studio-tab:hover { background: var(--surface-inset); color: white; }
+        .studio-tab.active { background: var(--surface-card); border-color: var(--border); color: white; }
         .studio-tab-icon { flex-shrink: 0; color: var(--accent-light); }
         .studio-tab-label { font-size: 0.9rem; font-weight: 600; }
         .studio-feature-panel {
-          background: var(--navy-light); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; overflow: hidden;
+          background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 20px; overflow: hidden;
         }
         .studio-feature-panel-content { padding: 2rem 2rem 0; }
         .studio-feature-panel-content h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
         .studio-feature-panel-content p { font-size: 0.95rem; color: var(--gray-400); line-height: 1.72; }
         .studio-feature-visual { padding: 1.5rem 2rem 2rem; display: flex; justify-content: center; }
-        .studio-mock-window { width: 100%; background: #0a0f1a; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
+        /* The pictured app keeps its own dark look, so its small print stays dimmer */
+        .studio-mock-window { --gray-500: #8c9dbd; width: 100%; background: #0a0f1a; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
         .studio-mock-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; background: #111827; border-bottom: 1px solid rgba(255,255,255,0.06); }
         .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
         .mock-dot.red { background: #ef4444; } .mock-dot.yellow { background: #f59e0b; } .mock-dot.green { background: #22c55e; }
@@ -457,14 +457,14 @@ export default function SoftwarePage() {
         .mock-chip-badge { margin-top: 0.5rem; display: inline-flex; padding: 0.3rem 0.75rem; border-radius: 100px; background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.25); color: #c4b5fd; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; align-self: flex-start; }
         .studio-specs-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
         .studio-spec { display: flex; align-items: center; gap: 1rem; }
-        .studio-spec-icon { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; background: rgba(59,130,246,0.1); color: var(--accent-light); display: flex; align-items: center; justify-content: center; }
+        .studio-spec-icon { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; background: var(--tint); color: var(--accent-light); display: flex; align-items: center; justify-content: center; }
         .studio-spec-val { font-size: 0.95rem; font-weight: 700; color: white; }
         .studio-spec-label { font-size: 0.78rem; color: var(--gray-500); margin-top: 0.15rem; }
         .cs-notify-form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
-        .cs-email-input { padding: 0.85rem 1.25rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color: white; font-size: 0.95rem; min-width: 280px; outline: none; transition: border-color 0.2s; }
+        .cs-email-input { padding: 0.85rem 1.25rem; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-inset); color: white; font-size: 0.95rem; min-width: 280px; outline: none; transition: border-color 0.2s; }
         .cs-email-input::placeholder { color: var(--gray-500); }
-        .cs-email-input:focus { border-color: var(--accent); background: rgba(59,130,246,0.08); }
-        .cs-submitted { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.85rem 1.75rem; border-radius: 10px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: #4ade80; font-weight: 600; font-size: 0.95rem; }
+        .cs-email-input:focus { border-color: var(--accent); background: var(--tint); }
+        .cs-submitted { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.85rem 1.75rem; border-radius: 10px; background: var(--tint); border: 1px solid var(--border); color: var(--good); font-weight: 600; font-size: 0.95rem; }
         .mock-cad svg { display: block; }
         .forge-card { padding: 2.5rem 3rem; }
         .forge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; }

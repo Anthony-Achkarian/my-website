@@ -273,8 +273,8 @@ export default function SiteNav() {
   return (
     <header className={`site-nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
       <div className="site-nav-bar">
-        <Link href="/" className="site-nav-logo" aria-label="Ark Industries — home">
-          <Image src="/logo-mark.png" alt="Ark Industries" width={652} height={261} priority />
+        <Link href="/" className="site-nav-logo" aria-label="Axiom — home">
+          <Image src="/axiom/logo-small.svg" alt="Axiom" width={687} height={661} priority />
         </Link>
 
         <nav className="site-nav-desktop" aria-label="Primary">

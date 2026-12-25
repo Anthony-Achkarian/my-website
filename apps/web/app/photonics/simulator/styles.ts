@@ -1,8 +1,17 @@
 /* Styles for the AI-Assisted Photonic Computing page and its simulator.
-   Built on the site's tokens in globals.css (navy surfaces, cyan light,
+   Built on the site's tokens in globals.css (dark blue panels, cyan light,
    amber heaters, violet compute), like the Photonic Chips page. */
 
 export const CSS = `
+  /* Light, heaters and chart lines need a dark background to show, so everything
+     that draws them sits on a dark panel with its own set of colors. */
+  .ps-chip-card, .ps-panel, .ps-status, .ps-eq, .ps-pre {
+    --surface-0: #1f2b41; --surface-card: var(--slate);
+    --gray-300: #d5ddeb; --gray-400: #b9c5da; --gray-500: #a9b7d0;
+    --accent-light: #a9c8ff; --accent-cyan: #22d3ee; --accent-violet: #b9a5fd;
+    --border-subtle: rgba(255, 255, 255, 0.1); --border: rgba(255, 255, 255, 0.16);
+  }
+
   /* ── Header ── */
   .ps-hero { padding: calc(var(--nav-h) + clamp(2.25rem, 6vw, 4.5rem)) var(--gutter) clamp(2.5rem, 5vw, 3.75rem); }
   .ps-hero-inner { max-width: var(--container); }
@@ -20,10 +29,10 @@ export const CSS = `
   .ps-facts li {
     padding: 0.36rem 0.8rem; border-radius: var(--r-pill);
     font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.04em;
-    color: var(--accent-cyan); background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.22);
+    color: var(--white); background: var(--tint); border: 1px solid var(--border);
   }
   .ps-disclaimer { font-size: var(--fs-sm); color: var(--gray-400); margin-bottom: 1.9rem; }
-  .ps-disclaimer strong { color: #fbbf24; font-weight: 600; }
+  .ps-disclaimer strong { color: var(--white); font-weight: 700; }
   .ps-hero-buttons { justify-content: flex-start; }
 
   /* ── Sections ── */
@@ -54,7 +63,7 @@ export const CSS = `
     background: none; border: none; cursor: pointer; padding: 0.5rem 0.6rem;
     font: inherit; font-size: var(--fs-sm); color: var(--gray-400); transition: color 0.2s;
   }
-  .ps-link-btn:hover { color: var(--white); }
+  .ps-link-btn:hover { color: var(--white); text-decoration: underline; }
 
   /* ── Simulator: chip ── */
   .ps-chip-card {
@@ -208,8 +217,8 @@ export const CSS = `
   .ps-list { list-style: none; display: grid; gap: 0.6rem; }
   .ps-list li { position: relative; padding-left: 1.6rem; font-size: var(--fs-sm); color: var(--gray-300); line-height: 1.55; }
   .ps-list li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
-  .ps-list--yes li::before { content: "✓"; color: #4ade80; }
-  .ps-list--no li::before { content: "×"; color: #f87171; font-size: 1.1em; line-height: 1.35; }
+  .ps-list--yes li::before { content: "✓"; color: var(--good); }
+  .ps-list--no li::before { content: "×"; color: var(--bad); font-size: 1.1em; line-height: 1.35; }
 
   /* ── Source code ── */
   .ps-code { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }

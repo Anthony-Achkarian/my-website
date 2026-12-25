@@ -27,7 +27,7 @@ export default function HealthPage() {
   };
 
   return (
-    <main style={{ background: "var(--navy)", minHeight: "100vh" }}>
+    <main style={{ background: "var(--surface-0)", minHeight: "100vh" }}>
       {/* NAV */}
       <SiteNav />
 
@@ -36,8 +36,6 @@ export default function HealthPage() {
         <div className="cs-hero-bg" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1920&q=80')" }} />
         <div className="cs-hero-overlay" />
         <ParticleField />
-        <div className="hero-orb orb-1" aria-hidden="true" />
-        <div className="hero-orb orb-2" aria-hidden="true" />
         <div className="cs-hero-content fade-up">
           <div className="hero-badge">Coming Soon — ARK Health</div>
           <h1>Human Health.<br /><span className="gradient-text">Optimized.</span></h1>
@@ -61,7 +59,7 @@ export default function HealthPage() {
       </section>
 
       {/* VISION */}
-      <section className="page-section" style={{ background: "var(--navy)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <section className="page-section" style={{ background: "var(--surface-0)", borderTop: "1px solid var(--border-subtle)" }}>
         <div className="container">
           <div className="fade-up section-head">
             <div className="section-label">The Vision</div>
@@ -121,12 +119,13 @@ export default function HealthPage() {
         .cs-hero-bg {
           position: absolute; inset: 0;
           background-size: cover; background-position: center;
-          filter: brightness(0.22) saturate(0.8);
+          /* Only the photo's drawing shows, a little darker than the page: the empty
+             parts multiply to nothing, so the background stays one flat color. */
+          filter: grayscale(1) brightness(2.4); mix-blend-mode: multiply; opacity: 0.24;
         }
         .cs-hero-overlay {
           position: absolute; inset: 0;
-          background: radial-gradient(ellipse at center, rgba(59,130,246,0.12) 0%, transparent 65%),
-            linear-gradient(to bottom, transparent 50%, var(--navy) 100%);
+          background: linear-gradient(to bottom, transparent 40%, var(--surface-0) 100%);
         }
         .cs-hero-content { position: relative; z-index: 2; max-width: 780px; }
         .cs-hero-content h1 {
@@ -141,28 +140,28 @@ export default function HealthPage() {
           display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
         }
         .cs-email-input {
-          padding: 0.85rem 1.25rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
-          background: rgba(255,255,255,0.06); color: white; font-size: 0.95rem;
+          padding: 0.85rem 1.25rem; border-radius: 10px; border: 1px solid var(--border-strong);
+          background: var(--surface-inset); color: white; font-size: 0.95rem;
           min-width: 280px; outline: none; transition: border-color 0.2s;
         }
         .cs-email-input::placeholder { color: var(--gray-500); }
-        .cs-email-input:focus { border-color: var(--accent); background: rgba(59,130,246,0.08); }
+        .cs-email-input:focus { border-color: var(--accent); background: var(--tint); }
         .cs-submitted {
           display: inline-flex; align-items: center; gap: 0.65rem;
           padding: 0.85rem 1.75rem; border-radius: 10px;
-          background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25);
-          color: #4ade80; font-weight: 600; font-size: 0.95rem;
+          background: var(--tint); border: 1px solid var(--border);
+          color: var(--good); font-weight: 600; font-size: 0.95rem;
         }
         .cs-pillars { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
         .cs-pillar {
-          background: var(--navy-light); border: 1px solid rgba(255,255,255,0.06);
+          background: var(--surface-card); border: 1px solid var(--border-subtle);
           border-radius: 18px; padding: 2rem 1.75rem;
           transition: all 0.3s;
         }
-        .cs-pillar:hover { transform: translateY(-4px); border-color: rgba(59,130,246,0.2); box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+        .cs-pillar:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 20px 50px -10px rgba(17,27,52,0.45); }
         .cs-pillar-icon {
           width: 50px; height: 50px; border-radius: 14px;
-          background: rgba(59,130,246,0.1); color: var(--accent-light);
+          background: var(--tint); color: var(--accent-light);
           display: flex; align-items: center; justify-content: center;
           margin-bottom: 1.25rem;
         }

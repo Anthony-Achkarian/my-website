@@ -195,8 +195,8 @@ export function FringePlot({
             destructive
           </text>
           <line x1={r2(X(current))} x2={r2(X(current))} y1={T} y2={VH - B} stroke="#fbbf24" strokeWidth="1.5" />
-          <circle cx={r2(X(current))} cy={r2(Y(now[0]))} r="4.5" fill={CYAN} stroke="#0b2559" strokeWidth="1.5" />
-          <circle cx={r2(X(current))} cy={r2(Y(now[1]))} r="4.5" fill={VIOLET} stroke="#0b2559" strokeWidth="1.5" />
+          <circle cx={r2(X(current))} cy={r2(Y(now[0]))} r="4.5" fill={CYAN} stroke="#27354e" strokeWidth="1.5" />
+          <circle cx={r2(X(current))} cy={r2(Y(now[1]))} r="4.5" fill={VIOLET} stroke="#27354e" strokeWidth="1.5" />
         </>
       ) : (
         <text x={(L + VW - R) / 2} y={(T + VH - B) / 2} textAnchor="middle" fontSize="13" fill={TEXT}>

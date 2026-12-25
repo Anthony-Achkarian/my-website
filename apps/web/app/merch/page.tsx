@@ -32,7 +32,7 @@ function ProductCard({ product }: { product: Product }) {
     <div className="merch-card">
       <div className="merch-card-image">
         <img src={product.image} alt={product.name} onError={(e) => {
-          (e.target as HTMLImageElement).src = "/logo.png";
+          (e.target as HTMLImageElement).src = "/axiom/logo.svg";
         }} />
         <span className="merch-category">{product.category}</span>
       </div>
