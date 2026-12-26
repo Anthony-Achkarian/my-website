@@ -640,23 +640,7 @@ section { padding: var(--section-y) var(--gutter); }
 .home-hero {
   min-height: 100vh;
   min-height: 100svh;
-  /* Extra bottom padding lifts the name a little above the middle of the screen,
-     where it reads as centered (the optical center sits slightly high). */
-  padding: var(--nav-h) var(--gutter) calc(var(--nav-h) + 4vh);
 }
-.home-content { max-width: 1000px; animation: homeRise 0.9s var(--ease) both; }
-/* "ARK INDUSTRIES" in wide aerospace capitals (Syncopate) */
-.home-hero .home-wordmark {
-  font-family: var(--font-wordmark), "Helvetica Neue", Arial, sans-serif;
-  /* Syncopate is wide: the name is ~11.2× the font size, so 7.6vw keeps it on one line on phones */
-  font-size: clamp(1.4rem, 7.6vw, 4.8rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  line-height: 1.15;
-  margin-bottom: 0;
-}
-@keyframes homeRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* ═══ Products ═══════════════════════════════════════════════════ */
 
