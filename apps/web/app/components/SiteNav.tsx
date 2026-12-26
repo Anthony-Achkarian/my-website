@@ -16,9 +16,9 @@ type OpenId = MenuId | "cart";
 const STATUS_TEXT: Record<Status, string> = { live: "Live", soon: "Soon", research: "Research" };
 
 /**
- * Software and Services stay on the bar with nothing under them for now.
- * The pages that were taken down (Robotics, ARK Studio) and the two service
- * links are kept in git under the tag "all-pages".
+ * Software stays on the bar with nothing under it for now. What was taken down
+ * (Robotics, ARK Studio and the "CAD & Simulation" service link) is kept in git
+ * under the tag "all-pages".
  */
 const MENUS: Menu[] = [
   {
@@ -34,7 +34,8 @@ const MENUS: Menu[] = [
   {
     id: "services",
     label: "Services",
-    items: [],
+    // Opens the contact form with this service filled in.
+    items: [{ href: "/contact?service=circuit-board-design", label: "Circuit Board Design" }],
   },
   {
     id: "company",
