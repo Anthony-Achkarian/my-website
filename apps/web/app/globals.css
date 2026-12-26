@@ -7,41 +7,39 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  /* ── Brand palette: white on pigeon blue ─────────────────────────
-     Pigeon blue is a mid-tone, so text on it has to be white or very close:
-     --gray-400 is the dimmest shade that stays easy to read (4.5:1). For the
-     same reason cards and fields are darker than the page, never lighter.
-     The navy Ark Industries look is kept in git under the tag "ark-navy". */
-  --pigeon: #5c6f92;
-  --slate: #27354e;          /* the same blue, dark: text on white, charts */
+  /* ── Brand palette: white on classic blue ────────────────────────
+     Two earlier looks are kept in git: the navy Ark Industries site under the
+     tag "ark-navy", and the pigeon-blue Axiom site under "axiom-pigeon". */
+  --classic: #074884;
+  --deep: #05305a;           /* the same blue, darker: text on white, charts */
   --accent: #ffffff;         /* main buttons, selected items, icons */
-  --accent-hover: #e2e8f3;
-  --on-accent: #27354e;      /* text on --accent */
-  --accent-light: #f4f6fb;   /* links and small labels */
-  --accent-violet: #ddd6fe;
-  --accent-cyan: #a5f3fc;
+  --accent-hover: #e1ecf7;
+  --on-accent: #05305a;      /* text on --accent */
+  --accent-light: #a9d4ff;   /* links and small labels */
+  --accent-violet: #cfc4ff;
+  --accent-cyan: #9be8fb;
   --white: #ffffff;
-  --gray-300: #f4f6fb;
-  --gray-400: #eef2f8;
-  --gray-500: #eef2f8;
-  --gray-600: #eef2f8;
-  --good: #d3f9df;
-  --bad: #ffe4e4;
+  --gray-300: #dbe8f5;
+  --gray-400: #c3d6ea;
+  --gray-500: #b9cfe6;
+  --gray-600: #b9cfe6;
+  --good: #a9f0c4;
+  --bad: #ffd9d9;
 
   /* ── Surfaces ────────────────────────────────────────────────── */
-  --surface-0: var(--pigeon);
-  --surface-1: var(--pigeon);
-  --surface-2: var(--pigeon);
-  --surface-card: #4f6182;
-  --surface-card-hover: #475878;
-  --surface-inset: rgba(17, 27, 52, 0.16);   /* fields and outlined buttons */
-  --tint: rgba(17, 27, 52, 0.22);            /* icon tiles, tags, notices */
+  --surface-0: var(--classic);
+  --surface-1: var(--classic);
+  --surface-2: var(--classic);
+  --surface-card: #14558f;
+  --surface-card-hover: #1c5f9b;
+  --surface-inset: rgba(2, 22, 45, 0.22);    /* fields and outlined buttons */
+  --tint: rgba(2, 22, 45, 0.28);             /* icon tiles, tags, notices */
 
   /* ── Borders ─────────────────────────────────────────────────── */
-  --border-subtle: rgba(255, 255, 255, 0.14);
-  --border: rgba(255, 255, 255, 0.24);
-  --border-strong: rgba(255, 255, 255, 0.42);
-  --border-accent: rgba(255, 255, 255, 0.55);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.2);
+  --border-strong: rgba(255, 255, 255, 0.36);
+  --border-accent: rgba(255, 255, 255, 0.5);
 
   /* ── Radii ───────────────────────────────────────────────────── */
   --r-sm: 8px;
@@ -51,7 +49,7 @@
   --r-pill: 999px;
 
   /* ── Rhythm ──────────────────────────────────────────────────── */
-  --nav-h: 76px;
+  --nav-h: 68px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --section-y: clamp(5rem, 9vw, 8rem);
   --container: 1120px;
@@ -66,9 +64,9 @@
   --fs-xs: 0.75rem;
 
   /* ── Elevation ───────────────────────────────────────────────── */
-  --shadow-card: 0 1px 2px rgba(17, 27, 52, 0.2), 0 14px 36px -14px rgba(17, 27, 52, 0.45);
-  --shadow-card-hover: 0 2px 4px rgba(17, 27, 52, 0.2), 0 28px 60px -20px rgba(17, 27, 52, 0.55);
-  --shadow-pop: 0 28px 70px -18px rgba(17, 27, 52, 0.55);
+  --shadow-card: 0 1px 2px rgba(2, 18, 38, 0.2), 0 14px 36px -14px rgba(2, 18, 38, 0.45);
+  --shadow-card-hover: 0 2px 4px rgba(2, 18, 38, 0.2), 0 28px 60px -20px rgba(2, 18, 38, 0.55);
+  --shadow-pop: 0 28px 70px -18px rgba(2, 18, 38, 0.55);
   --ring: 0 0 0 2px var(--surface-0), 0 0 0 4px var(--white);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -171,7 +169,7 @@ section { padding: var(--section-y) var(--gutter); }
   letter-spacing: 0.01em;
   border: none;
   cursor: pointer;
-  box-shadow: 0 8px 24px -12px rgba(17, 27, 52, 0.55);
+  box-shadow: 0 8px 24px -12px rgba(2, 18, 38, 0.55);
   transition: background 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
 }
 .btn-primary::after {
@@ -179,14 +177,14 @@ section { padding: var(--section-y) var(--gutter); }
   position: absolute;
   top: 0; left: -120%;
   width: 80%; height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(92, 111, 146, 0.28), transparent);
+  background: linear-gradient(100deg, transparent, rgba(7, 72, 132, 0.18), transparent);
   transform: skewX(-18deg);
   transition: left 0.6s var(--ease);
 }
 .btn-primary:hover {
   background: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 14px 34px -14px rgba(17, 27, 52, 0.6);
+  box-shadow: 0 14px 34px -14px rgba(2, 18, 38, 0.6);
 }
 .btn-primary:hover::after { left: 140%; }
 .btn-primary:active { transform: translateY(0); }
@@ -210,7 +208,7 @@ section { padding: var(--section-y) var(--gutter); }
 }
 .btn-secondary:hover {
   border-color: var(--border-accent);
-  background: rgba(17, 27, 52, 0.26);
+  background: rgba(2, 18, 38, 0.26);
   transform: translateY(-2px);
 }
 
@@ -220,14 +218,14 @@ section { padding: var(--section-y) var(--gutter); }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  background: rgba(92, 111, 146, 0.8);
+  background: rgba(7, 72, 132, 0.8);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid transparent;
   transition: background 0.3s, border-color 0.3s;
 }
 .site-nav.is-scrolled {
-  background: rgba(92, 111, 146, 0.95);
+  background: rgba(7, 72, 132, 0.95);
   border-bottom-color: var(--border-subtle);
 }
 .site-nav.is-open { background: var(--surface-1); }
@@ -245,7 +243,7 @@ section { padding: var(--section-y) var(--gutter); }
 }
 
 .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; }
-.site-nav-logo img { height: 60px; width: auto; display: block; }
+.site-nav-logo img { height: 32px; width: auto; display: block; }
 
 /* The tabs sit in the middle of the bar, between the logo and the bag. The gap
    leaves room for the longest link; on narrow windows it shrinks so the tabs
@@ -352,7 +350,7 @@ section { padding: var(--section-y) var(--gutter); }
   font-size: var(--fs-sm);
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 6px 18px -8px rgba(17, 27, 52, 0.55);
+  box-shadow: 0 6px 18px -8px rgba(2, 18, 38, 0.55);
   transition: background 0.2s, transform 0.2s var(--ease);
 }
 .site-nav-cta:hover { background: var(--accent-light); transform: translateY(-1px); }
@@ -411,6 +409,9 @@ section { padding: var(--section-y) var(--gutter); }
 }
 .site-nav-popover-item:hover { color: var(--white); }
 .site-nav-popover-item.is-active { color: var(--white); }
+
+/* Links to our other sites: a small arrow after the name */
+.nav-external { margin-left: 0.4rem; vertical-align: -0.02em; opacity: 0.8; }
 
 /* ── Status badges ── */
 .nav-badge {
@@ -624,7 +625,7 @@ section { padding: var(--section-y) var(--gutter); }
 }
 
 .gradient-text {
-  background: linear-gradient(110deg, #fff 20%, #cfdcf5 45%, #e9f0fd 60%, #cfdcf5 72%, #fff 90%);
+  background: linear-gradient(110deg, #fff 20%, var(--accent-light) 40%, var(--accent-violet) 55%, var(--accent-cyan) 70%, #fff 90%);
   background-size: 250% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -639,7 +640,23 @@ section { padding: var(--section-y) var(--gutter); }
 .home-hero {
   min-height: 100vh;
   min-height: 100svh;
+  /* Extra bottom padding lifts the name a little above the middle of the screen,
+     where it reads as centered (the optical center sits slightly high). */
+  padding: var(--nav-h) var(--gutter) calc(var(--nav-h) + 4vh);
 }
+.home-content { max-width: 1000px; animation: homeRise 0.9s var(--ease) both; }
+/* "ARK INDUSTRIES" in wide aerospace capitals (Syncopate) */
+.home-hero .home-wordmark {
+  font-family: var(--font-wordmark), "Helvetica Neue", Arial, sans-serif;
+  /* Syncopate is wide: the name is ~11.2× the font size, so 7.6vw keeps it on one line on phones */
+  font-size: clamp(1.4rem, 7.6vw, 4.8rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 1.15;
+  margin-bottom: 0;
+}
+@keyframes homeRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* ═══ Products ═══════════════════════════════════════════════════ */
 
@@ -888,7 +905,7 @@ section { padding: var(--section-y) var(--gutter); }
   gap: 3rem;
 }
 .site-footer-logo { display: inline-flex; }
-.site-footer-logo img { height: 84px; width: auto; display: block; }
+.site-footer-logo img { height: 32px; width: auto; display: block; }
 .site-footer-tagline {
   margin-top: 1.1rem;
   color: var(--gray-500);
@@ -1348,8 +1365,8 @@ button.site-nav-popover-item {
 .signin-email input::placeholder { color: var(--gray-500); }
 .signin-email input:focus-visible { border-color: var(--accent-light); box-shadow: none; }
 /* Dark, so it doesn't look like a fourth sign-in provider */
-.signin-email .btn-primary { width: 100%; min-height: 48px; font-size: 1rem; background: var(--slate); color: var(--white); }
-.signin-email .btn-primary:hover { background: #1f2b41; }
+.signin-email .btn-primary { width: 100%; min-height: 48px; font-size: 1rem; background: var(--deep); color: var(--white); }
+.signin-email .btn-primary:hover { background: #042746; }
 .signin-email input.signin-code {
   min-height: 60px;
   padding: 0 0 0 0.4em; /* evens out the space after the last digit */
@@ -1494,8 +1511,7 @@ button.site-nav-popover-item {
 /* ═══ Phones ═════════════════════════════════════════════════════ */
 
 @media (max-width: 640px) {
-  :root { --section-y: 4.25rem; --nav-h: 68px; }
-  .site-nav-logo img { height: 54px; }
+  :root { --section-y: 4.25rem; }
 
   /* One side margin on every page, and less empty space between sections */
   .page-section { padding: 4.25rem var(--gutter); }

@@ -158,7 +158,7 @@ export default function HealthPage() {
           border-radius: 18px; padding: 2rem 1.75rem;
           transition: all 0.3s;
         }
-        .cs-pillar:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 20px 50px -10px rgba(17,27,52,0.45); }
+        .cs-pillar:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 20px 50px -10px rgba(2,18,38,0.45); }
         .cs-pillar-icon {
           width: 50px; height: 50px; border-radius: 14px;
           background: var(--tint); color: var(--accent-light);

@@ -17,8 +17,8 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-brand">
-          <Link href="/" className="site-footer-logo" aria-label="Axiom — home">
-            <Image src="/axiom/logo-small.svg" alt="Axiom" width={687} height={661} />
+          <Link href="/" className="site-footer-logo" aria-label="Ark Industries — home">
+            <Image src="/ark/logo.svg" alt="Ark Industries" width={600} height={227} />
           </Link>
           <p className="site-footer-tagline">
             Artificial intelligence, advanced robotics, and real estate development — engineered

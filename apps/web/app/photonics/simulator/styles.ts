@@ -6,7 +6,7 @@ export const CSS = `
   /* Light, heaters and chart lines need a dark background to show, so everything
      that draws them sits on a dark panel with its own set of colors. */
   .ps-chip-card, .ps-panel, .ps-status, .ps-eq, .ps-pre {
-    --surface-0: #1f2b41; --surface-card: var(--slate);
+    --surface-0: #042746; --surface-card: var(--deep);
     --gray-300: #d5ddeb; --gray-400: #b9c5da; --gray-500: #a9b7d0;
     --accent-light: #a9c8ff; --accent-cyan: #22d3ee; --accent-violet: #b9a5fd;
     --border-subtle: rgba(255, 255, 255, 0.1); --border: rgba(255, 255, 255, 0.16);

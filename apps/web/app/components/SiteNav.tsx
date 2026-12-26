@@ -16,9 +16,8 @@ type OpenId = MenuId | "cart";
 const STATUS_TEXT: Record<Status, string> = { live: "Live", soon: "Soon", research: "Research" };
 
 /**
- * Software stays on the bar with nothing under it for now. What was taken down
- * (Robotics, ARK Studio and the "CAD & Simulation" service link) is kept in git
- * under the tag "all-pages".
+ * What was taken down (Robotics, ARK Studio and the "CAD & Simulation" service
+ * link) is kept in git under the tag "all-pages".
  */
 const MENUS: Menu[] = [
   {
@@ -29,7 +28,8 @@ const MENUS: Menu[] = [
   {
     id: "software",
     label: "Software",
-    items: [],
+    // Our software company, on its own site.
+    items: [{ href: "https://axiomlabs.com", label: "Axiom" }],
   },
   {
     id: "services",
@@ -63,6 +63,27 @@ function CartIcon() {
       <path d="M5.5 7.5h13l-1.1 12.5H6.6L5.5 7.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M9 7.5V6.5a3 3 0 0 1 6 0v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
+  );
+}
+
+const isExternal = (href: string) => href.startsWith("https://");
+/** Our other sites open in a new tab, so this one stays open. */
+const newTab = (href: string) => (isExternal(href) ? { target: "_blank", rel: "noopener" } : {});
+
+/** A menu link's name, with an arrow when it leads to another site. */
+function ItemLabel({ item }: { item: NavItem }) {
+  return (
+    <span>
+      {item.label}
+      {isExternal(item.href) && (
+        <>
+          <svg className="nav-external" width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <path d="M2 8 8 2M3 2h5v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </>
+      )}
+    </span>
   );
 }
 
@@ -184,8 +205,9 @@ export default function SiteNav() {
               href={item.href}
               className={`site-nav-popover-item${isActive(item.href) ? " is-active" : ""}`}
               onClick={() => setOpenMenu(null)}
+              {...newTab(item.href)}
             >
-              <span>{item.label}</span>
+              <ItemLabel item={item} />
               <StatusBadge status={item.status} />
             </Link>
           ))}
@@ -280,8 +302,8 @@ export default function SiteNav() {
   return (
     <header className={`site-nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
       <div className="site-nav-bar">
-        <Link href="/" className="site-nav-logo" aria-label="Axiom — home">
-          <Image src="/axiom/logo-small.svg" alt="Axiom" width={687} height={661} priority />
+        <Link href="/" className="site-nav-logo" aria-label="Ark Industries — home">
+          <Image src="/ark/logo.svg" alt="Ark Industries" width={600} height={227} priority />
         </Link>
 
         <nav className="site-nav-desktop" aria-label="Primary">
@@ -341,8 +363,9 @@ export default function SiteNav() {
                         className={`site-nav-sheet-sublink${isActive(item.href) ? " is-active" : ""}`}
                         tabIndex={open ? undefined : -1}
                         aria-hidden={open ? undefined : true}
+                        {...newTab(item.href)}
                       >
-                        <span>{item.label}</span>
+                        <ItemLabel item={item} />
                         <StatusBadge status={item.status} />
                       </Link>
                     ))}

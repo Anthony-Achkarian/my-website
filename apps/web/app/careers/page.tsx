@@ -283,7 +283,7 @@ export default function CareersPage() {
           border-radius: 18px; padding: 2rem 1.75rem;
           transition: all 0.3s;
         }
-        .careers-value-card:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 20px 50px -10px rgba(17,27,52,0.45); }
+        .careers-value-card:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 20px 50px -10px rgba(2,18,38,0.45); }
         .careers-value-icon { font-size: 2rem; margin-bottom: 1rem; }
         .careers-value-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
         .careers-value-card p { font-size: 0.875rem; color: var(--gray-400); line-height: 1.65; }
@@ -294,7 +294,7 @@ export default function CareersPage() {
           display: flex; align-items: flex-start; justify-content: space-between;
           gap: 2rem; transition: all 0.3s;
         }
-        .careers-role-card:hover { border-color: var(--border-accent); box-shadow: 0 12px 40px -10px rgba(17,27,52,0.45); }
+        .careers-role-card:hover { border-color: var(--border-accent); box-shadow: 0 12px 40px -10px rgba(2,18,38,0.45); }
         .careers-role-left { display: flex; gap: 1.5rem; align-items: flex-start; flex: 1; }
         .careers-role-icon {
           width: 48px; height: 48px; border-radius: 13px; flex-shrink: 0;
@@ -330,7 +330,7 @@ export default function CareersPage() {
           appearance: none; -webkit-appearance: none;
         }
         .careers-select:focus { border-color: var(--accent); background-color: var(--tint); }
-        .careers-select option { background: #4f6182; color: white; }
+        .careers-select option { background: #14558f; color: white; }
         .careers-success {
           text-align: center; padding: 3rem 2rem;
           background: var(--tint); border: 1px solid var(--border);

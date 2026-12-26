@@ -281,7 +281,7 @@ export default function InvestPage() {
           border-radius: 18px; padding: 2.25rem 2rem;
           transition: all 0.3s;
         }
-        .invest-highlight-card:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 20px 50px -10px rgba(17,27,52,0.45); }
+        .invest-highlight-card:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 20px 50px -10px rgba(2,18,38,0.45); }
         .invest-highlight-icon {
           width: 48px; height: 48px; border-radius: 13px;
           background: var(--tint); color: var(--accent-light);
@@ -308,7 +308,7 @@ export default function InvestPage() {
           appearance: none; -webkit-appearance: none;
         }
         .careers-select:focus { border-color: var(--accent); background-color: var(--tint); }
-        .careers-select option { background: #4f6182; color: white; }
+        .careers-select option { background: #14558f; color: white; }
         .careers-success {
           text-align: center; padding: 3rem 2rem;
           background: var(--tint); border: 1px solid var(--border);

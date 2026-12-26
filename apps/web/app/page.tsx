@@ -1,7 +1,16 @@
+import { Syncopate } from "next/font/google";
 import SiteNav from "./components/SiteNav";
 
+/** Wide, aerospace-style capitals for the name. */
+const wordmarkFont = Syncopate({
+  subsets: ["latin"],
+  weight: "700",
+  display: "swap",
+  variable: "--font-wordmark",
+});
+
 /**
- * Single-screen landing: the header on an empty pigeon-blue page.
+ * Single-screen landing: just the company name.
  * Products and company pages are reached from the nav menus.
  */
 export default function Home() {
@@ -9,9 +18,10 @@ export default function Home() {
     <>
       <SiteNav />
 
-      <main className="home-hero">
-        {/* For search engines and screen readers; nothing shows on the page */}
-        <h1 className="sr-only">Axiom</h1>
+      <main className="hero home-hero">
+        <div className="hero-content home-content">
+          <h1 className={`home-wordmark ${wordmarkFont.variable}`}>Ark Industries</h1>
+        </div>
       </main>
     </>
   );
