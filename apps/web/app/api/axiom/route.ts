@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
       to: "anthonyachkarian@gmail.com",
       replyTo: email,
       subject: `Axiom sign-up: ${email}`,
-      text: `${email} wants to hear when Axiom's first product is ready.\n\nSent from the Axiom page on arkindustriestech.com.`,
+      text: `${email} wants to hear when Axiom's medical billing software is ready.\n\nSent from the Axiom page on arkindustriestech.com.`,
     });
     // Resend answers with an error instead of throwing one.
     if (error) throw error;

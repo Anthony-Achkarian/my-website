@@ -8,7 +8,8 @@ import "./axiom.css";
 /** Wide and squared off, like the letters in the logo. */
 const michroma = Michroma({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-axiom" });
 
-const description = "Axiom makes software. It's part of Ark Industries, and the first product is on the way.";
+const description =
+  "Axiom is building AI medical billing software. It's part of Ark Industries, and the first version is on the way.";
 
 export const metadata: Metadata = {
   title: { absolute: "Axiom" },
@@ -34,11 +35,11 @@ export default function AxiomPage() {
       <main>
         {/* An axiom is a plain statement taken as true. The page is three of them. */}
         <h1 className="axiom-statements">
-          <span>Axiom makes software. </span>
+          <span>Axiom is building AI medical billing software. </span>
           <span>
             It&rsquo;s part of <Link href="/">Ark&nbsp;Industries</Link>.{" "}
           </span>
-          <span>The first product is on the way.</span>
+          <span>The first version is on the way.</span>
         </h1>
         <NotifyForm />
       </main>
