@@ -14,7 +14,7 @@ export default function NotifyForm() {
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/arkwright", {
+      const res = await fetch("/api/claimeon", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -29,23 +29,23 @@ export default function NotifyForm() {
   };
 
   return (
-    <div className="arkwright-notify" aria-live="polite">
+    <div className="claimeon-notify" aria-live="polite">
       {status === "done" ? (
-        <p className="arkwright-done">Thanks. We&rsquo;ll email you when it&rsquo;s ready.</p>
+        <p className="claimeon-done">Thanks. We&rsquo;ll email you when it&rsquo;s ready.</p>
       ) : (
         <>
-          <form className="arkwright-form" onSubmit={submit}>
-            <label htmlFor="arkwright-email" className="sr-only">
+          <form className="claimeon-form" onSubmit={submit}>
+            <label htmlFor="claimeon-email" className="sr-only">
               Your email
             </label>
             <input
-              id="arkwright-email"
+              id="claimeon-email"
               type="email"
               placeholder="Your email"
               autoComplete="email"
               maxLength={254}
               required
-              aria-describedby="arkwright-note"
+              aria-describedby="claimeon-note"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -54,10 +54,10 @@ export default function NotifyForm() {
             </button>
           </form>
           {/* A problem takes the note's place, so nothing on the page moves */}
-          <p className={error ? "arkwright-note is-error" : "arkwright-note"} id="arkwright-note">
+          <p className={error ? "claimeon-note is-error" : "claimeon-note"} id="claimeon-note">
             {error || (
               <>
-                We&rsquo;ll only email you about Arkwright. <Link href="/privacy">Privacy</Link>
+                We&rsquo;ll only email you about Claimeon. <Link href="/privacy">Privacy</Link>
               </>
             )}
           </p>

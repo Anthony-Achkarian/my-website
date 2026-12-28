@@ -1,7 +1,7 @@
-/* ═══ Arkwright ══════════════════════════════════════════════════════
+/* ═══ Claimeon ══════════════════════════════════════════════════════
    White on pigeon blue. The shared colors change for the whole browser page,
    so no Ark blue shows past the edges when it's pulled down or scrolled. */
-:root:has(.arkwright) {
+:root:has(.claimeon) {
   --classic: #5c6f92;
   --deep: #27354e;
   --on-accent: #27354e;
@@ -12,7 +12,7 @@
   --bad: #ffe4e4;
 }
 
-.arkwright {
+.claimeon {
   --edge: clamp(1.25rem, 4vw, 2.5rem);
   display: flex;
   flex-direction: column;
@@ -25,28 +25,28 @@
   color: #fff;
 }
 /* The name on one line; never wider than the screen */
-.arkwright-logo { display: block; width: clamp(15rem, 24vw, 26rem); height: auto; }
+.claimeon-logo { display: block; width: clamp(13rem, 20vw, 22rem); height: auto; }
 
-.arkwright-statements {
-  font-family: var(--font-arkwright), "Helvetica Neue", Arial, sans-serif;
+.claimeon-statements {
+  font-family: var(--font-claimeon), "Helvetica Neue", Arial, sans-serif;
   font-size: clamp(1.4rem, 5.7vw, max(2.25rem, min(3.3vw, 4rem)));
   font-weight: 400;
   line-height: 1.32;
   letter-spacing: -0.01em;
 }
-.arkwright-statements span { display: block; text-wrap: balance; }
-.arkwright-statements a {
+.claimeon-statements span { display: block; text-wrap: balance; }
+.claimeon-statements a {
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 0.05em;
   text-underline-offset: 0.2em;
 }
-.arkwright-statements a:hover { text-decoration-thickness: 0.1em; }
+.claimeon-statements a:hover { text-decoration-thickness: 0.1em; }
 
 /* Room for the form, so the statements don't jump when it turns into a thank-you */
-.arkwright-notify { min-height: 5.9rem; margin-top: clamp(1.75rem, 3.2vw, 3.25rem); }
-.arkwright-form { display: flex; gap: 0.75rem; max-width: 37rem; }
-.arkwright-form input {
+.claimeon-notify { min-height: 5.9rem; margin-top: clamp(1.75rem, 3.2vw, 3.25rem); }
+.claimeon-form { display: flex; gap: 0.75rem; max-width: 37rem; }
+.claimeon-form input {
   flex: 1;
   min-width: 0;
   height: 3.5rem;
@@ -59,8 +59,8 @@
   font-size: 1.0625rem;
   font-weight: 500;
 }
-.arkwright-form input::placeholder { color: #eef2f8; opacity: 1; }
-.arkwright-form button {
+.claimeon-form input::placeholder { color: #eef2f8; opacity: 1; }
+.claimeon-form button {
   height: 3.5rem;
   padding: 0 1.6rem;
   background: #fff;
@@ -74,18 +74,18 @@
   cursor: pointer;
   transition: background 0.2s;
 }
-.arkwright-form button:hover { background: #e2e8f3; }
-.arkwright-form button:disabled { opacity: 0.7; cursor: default; }
-.arkwright-form input:focus-visible { border-color: #fff; }
-.arkwright-note { margin-top: 0.9rem; font-size: 0.9375rem; line-height: 1.5; color: #f4f6fb; }
-.arkwright-note a { color: inherit; text-underline-offset: 0.2em; }
-.arkwright-note.is-error { font-weight: 600; color: #fff; }
-.arkwright-done { font-size: 1.25rem; font-weight: 500; line-height: 1.5; }
+.claimeon-form button:hover { background: #e2e8f3; }
+.claimeon-form button:disabled { opacity: 0.7; cursor: default; }
+.claimeon-form input:focus-visible { border-color: #fff; }
+.claimeon-note { margin-top: 0.9rem; font-size: 0.9375rem; line-height: 1.5; color: #f4f6fb; }
+.claimeon-note a { color: inherit; text-underline-offset: 0.2em; }
+.claimeon-note.is-error { font-weight: 600; color: #fff; }
+.claimeon-done { font-size: 1.25rem; font-weight: 500; line-height: 1.5; }
 
 @media (max-width: 560px) {
   /* The statements wrap here, so a little space keeps them apart */
-  .arkwright-statements span + span { margin-top: 0.45em; }
-  .arkwright-notify { min-height: 10.4rem; }
-  .arkwright-form { flex-direction: column; }
-  .arkwright-form input { flex: none; width: 100%; }
+  .claimeon-statements span + span { margin-top: 0.45em; }
+  .claimeon-notify { min-height: 10.4rem; }
+  .claimeon-form { flex-direction: column; }
+  .claimeon-form input { flex: none; width: 100%; }
 }

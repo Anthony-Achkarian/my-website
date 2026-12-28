@@ -43,7 +43,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Messages.</strong>{" "}
-              What you send through the contact, careers, investor and Arkwright sign-up forms
+              What you send through the contact, careers, investor and Claimeon sign-up forms
               comes to us by email.
             </li>
             <li>

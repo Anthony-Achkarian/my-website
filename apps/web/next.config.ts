@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
       { source: "/photonics/simulator", destination: "/photonics", permanent: true },
       // Axiom is the photonic chip now; for a day it was the software's name.
       { source: "/axiom", destination: "/photonics", permanent: false },
+      { source: "/arkwright", destination: "/claimeon", permanent: false },
     ];
   },
 };
