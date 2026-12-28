@@ -10,7 +10,7 @@
   /* ── Brand palette: white on classic blue ────────────────────────
      Two earlier looks are kept in git: the navy Ark Industries site under the
      tag "ark-navy", and the pigeon-blue Axiom site under "axiom-pigeon". The
-     Claimeon page changes these for itself (app/claimeon/claimeon.css). */
+     Axiosi page changes these for itself (app/axiosi/axiosi.css). */
   --classic: #074884;
   --deep: #05305a;           /* the same blue, darker: text on white, charts */
   --accent: #ffffff;         /* main buttons, selected items, icons */

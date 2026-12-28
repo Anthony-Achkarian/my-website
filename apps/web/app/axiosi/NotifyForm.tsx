@@ -14,7 +14,7 @@ export default function NotifyForm() {
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/claimeon", {
+      const res = await fetch("/api/axiosi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -29,23 +29,23 @@ export default function NotifyForm() {
   };
 
   return (
-    <div className="claimeon-notify" aria-live="polite">
+    <div className="axiosi-notify" aria-live="polite">
       {status === "done" ? (
-        <p className="claimeon-done">Thanks. We&rsquo;ll email you when it&rsquo;s ready.</p>
+        <p className="axiosi-done">Thanks. We&rsquo;ll email you when it&rsquo;s ready.</p>
       ) : (
         <>
-          <form className="claimeon-form" onSubmit={submit}>
-            <label htmlFor="claimeon-email" className="sr-only">
+          <form className="axiosi-form" onSubmit={submit}>
+            <label htmlFor="axiosi-email" className="sr-only">
               Your email
             </label>
             <input
-              id="claimeon-email"
+              id="axiosi-email"
               type="email"
               placeholder="Your email"
               autoComplete="email"
               maxLength={254}
               required
-              aria-describedby="claimeon-note"
+              aria-describedby="axiosi-note"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -54,10 +54,10 @@ export default function NotifyForm() {
             </button>
           </form>
           {/* A problem takes the note's place, so nothing on the page moves */}
-          <p className={error ? "claimeon-note is-error" : "claimeon-note"} id="claimeon-note">
+          <p className={error ? "axiosi-note is-error" : "axiosi-note"} id="axiosi-note">
             {error || (
               <>
-                We&rsquo;ll only email you about Claimeon. <Link href="/privacy">Privacy</Link>
+                We&rsquo;ll only email you about Axiosi. <Link href="/privacy">Privacy</Link>
               </>
             )}
           </p>
