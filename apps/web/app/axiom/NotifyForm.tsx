@@ -14,7 +14,7 @@ export default function NotifyForm() {
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/axiosi", {
+      const res = await fetch("/api/axiom", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -29,23 +29,23 @@ export default function NotifyForm() {
   };
 
   return (
-    <div className="axiosi-notify" aria-live="polite">
+    <div className="axiom-notify" aria-live="polite">
       {status === "done" ? (
-        <p className="axiosi-done">Thanks. We&rsquo;ll email you when it&rsquo;s ready.</p>
+        <p className="axiom-done">Thanks. We&rsquo;ll email you when it&rsquo;s ready.</p>
       ) : (
         <>
-          <form className="axiosi-form" onSubmit={submit}>
-            <label htmlFor="axiosi-email" className="sr-only">
+          <form className="axiom-form" onSubmit={submit}>
+            <label htmlFor="axiom-email" className="sr-only">
               Your email
             </label>
             <input
-              id="axiosi-email"
+              id="axiom-email"
               type="email"
               placeholder="Your email"
               autoComplete="email"
               maxLength={254}
               required
-              aria-describedby="axiosi-note"
+              aria-describedby="axiom-note"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -54,10 +54,10 @@ export default function NotifyForm() {
             </button>
           </form>
           {/* A problem takes the note's place, so nothing on the page moves */}
-          <p className={error ? "axiosi-note is-error" : "axiosi-note"} id="axiosi-note">
+          <p className={error ? "axiom-note is-error" : "axiom-note"} id="axiom-note">
             {error || (
               <>
-                We&rsquo;ll only email you about Axiosi. <Link href="/privacy">Privacy</Link>
+                We&rsquo;ll only email you about Axiom&nbsp;1. <Link href="/privacy">Privacy</Link>
               </>
             )}
           </p>

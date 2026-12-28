@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const PRODUCTS = [
-  { href: "/photonics", label: "Axiom 1" },
+  { href: "/photonics", label: "Aventon 1" },
   { href: "/merch", label: "Merch" },
 ];
 
