@@ -23,7 +23,8 @@ const MENUS: Menu[] = [
   {
     id: "hardware",
     label: "Hardware",
-    items: [{ href: "/photonics", label: "Photonic Chips" }],
+    // Our photonic chips are named Axiom, and each version gets the next number.
+    items: [{ href: "/photonics", label: "Axiom 1" }],
   },
   {
     id: "software",

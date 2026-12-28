@@ -11,22 +11,22 @@ import { ErrorValue } from "./simulator/format";
 import { CSS as SIMULATOR_CSS } from "./simulator/styles";
 
 const DESCRIPTION =
-  "ARK Photonics researches chips that compute with light. Try a working simulation: a 2×2 photonic processor that multiplies a vector by a matrix with interfering light, its heaters tuned by gradient-based optimization.";
+  "Axiom 1 is a photonic chip design from Ark Industries that computes with light. Try a working simulation: a 2×2 processor that multiplies a vector by a matrix with interfering light, its heaters tuned by gradient-based optimization.";
 
 export const metadata: Metadata = {
-  title: "Photonic Chips",
+  title: "Axiom 1",
   description: DESCRIPTION,
   alternates: { canonical: "/photonics" },
   openGraph: {
     type: "website",
     siteName: "Ark Industries",
-    title: "Photonic Chips — Ark Industries",
+    title: "Axiom 1 — Ark Industries",
     description: DESCRIPTION,
     url: "/photonics",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Photonic Chips — Ark Industries",
+    title: "Axiom 1 — Ark Industries",
     description: DESCRIPTION,
   },
 };
@@ -111,12 +111,12 @@ export default function PhotonicsPage() {
         {/* ── Intro ── */}
         <header className="hero pg-hero">
           <div className="hero-content pg-hero-content">
-            <div className="section-label">Photonic Chips · Research</div>
+            <div className="section-label">Axiom 1 · Photonic Chip · Research</div>
             <h1>Computing with light.</h1>
             <p>
               Chips that do math with light instead of electricity could make AI much faster and more energy-efficient. Below is a
-              working simulation of one: a photonic processor that multiplies a vector by a matrix, with its settings tuned by
-              AI-style optimization.
+              working simulation of Axiom 1, our first design: a photonic processor that multiplies a vector by a matrix, with
+              its settings tuned by AI-style optimization.
             </p>
             <p className="ps-disclaimer">
               <strong>Simulation only.</strong> No chip has been fabricated or measured.
