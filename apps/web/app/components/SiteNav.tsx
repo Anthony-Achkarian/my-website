@@ -29,9 +29,9 @@ const MENUS: Menu[] = [
   {
     id: "software",
     label: "Software",
-    // Our software company. Its page lives here until we own axiomlabs.com;
-    // an https:// address opens in a new tab, with an arrow after the name.
-    items: [{ href: "/axiom", label: "Axiom" }],
+    // Medical billing software. If it gets its own domain, put the https://
+    // address here: it then opens in a new tab, with an arrow after the name.
+    items: [{ href: "/arkwright", label: "Arkwright" }],
   },
   {
     id: "services",
