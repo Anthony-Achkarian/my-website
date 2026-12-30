@@ -9,8 +9,7 @@
 :root {
   /* ── Brand palette: white on classic blue ────────────────────────
      Two earlier looks are kept in git: the navy Ark Industries site under the
-     tag "ark-navy", and the pigeon-blue Axiom site under "axiom-pigeon". The
-     Atto page changes these for itself (app/atto/atto.css). */
+     tag "ark-navy", and the pigeon-blue Axiom site under "axiom-pigeon". */
   --classic: #074884;
   --deep: #05305a;           /* the same blue, darker: text on white, charts */
   --accent: #ffffff;         /* main buttons, selected items, icons */

@@ -29,8 +29,8 @@ const MENUS: Menu[] = [
   {
     id: "software",
     label: "Software",
-    // Medical billing software. If it gets its own domain, put the https://
-    // address here: it then opens in a new tab, with an arrow after the name.
+    // Our AI. A link to another site (https://) opens in a new tab, with an
+    // arrow after the name.
     items: [{ href: "/atto", label: "Atto" }],
   },
   {

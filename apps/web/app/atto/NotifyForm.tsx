@@ -49,7 +49,7 @@ export default function NotifyForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-            <button type="submit" disabled={status === "sending"}>
+            <button type="submit" className="btn-primary" disabled={status === "sending"}>
               {status === "sending" ? "Sending…" : "Tell me when it’s ready"}
             </button>
           </form>

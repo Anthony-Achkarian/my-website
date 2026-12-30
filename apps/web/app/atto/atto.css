@@ -1,91 +1,30 @@
-/* ═══ Atto ═════════════════════════════════════════════════════════
-   White on pigeon blue. The shared colors change for the whole browser page,
-   so no Ark blue shows past the edges when it's pulled down or scrolled. */
-:root:has(.atto) {
-  --classic: #5c6f92;
-  --deep: #27354e;
-  --on-accent: #27354e;
-  --accent-hover: #e2e8f3;
-  --accent-light: #ffffff;
-  --gray-300: #f4f6fb;
-  --gray-400: #eef2f8;
-  --bad: #ffe4e4;
-}
+/* The sign-up on the Atto page. Everything else there is the shared .hero. */
 
-.atto {
-  --edge: clamp(1.25rem, 4vw, 2.5rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 4rem;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: var(--edge);
-  background: #5c6f92;
-  color: #fff;
-}
-/* The name on one line; never wider than the screen */
-.atto-logo { display: block; width: clamp(7.76rem, 11.4vw, 12.6rem); height: auto; }
-
-.atto-statements {
-  font-family: var(--font-atto), "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(1.4rem, 5.7vw, max(2.25rem, min(3.3vw, 4rem)));
-  font-weight: 400;
-  line-height: 1.32;
-  letter-spacing: -0.01em;
-}
-.atto-statements span { display: block; text-wrap: balance; }
-.atto-statements a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 0.05em;
-  text-underline-offset: 0.2em;
-}
-.atto-statements a:hover { text-decoration-thickness: 0.1em; }
-
-/* Room for the form, so the statements don't jump when it turns into a thank-you */
-.atto-notify { min-height: 5.9rem; margin-top: clamp(1.75rem, 3.2vw, 3.25rem); }
-.atto-form { display: flex; gap: 0.75rem; max-width: 37rem; }
+/* Room for the form, so nothing moves when it turns into a thank-you */
+.atto-notify { min-height: 5.75rem; }
+.atto-form { display: flex; gap: 0.75rem; max-width: 30rem; margin: 0 auto; }
 .atto-form input {
   flex: 1;
   min-width: 0;
-  height: 3.5rem;
-  padding: 0 1.1rem;
-  background: rgba(17, 27, 52, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 0.85rem 1rem;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
-  color: #fff;
+  color: var(--white);
   font-family: inherit;
-  font-size: 1.0625rem;
-  font-weight: 500;
+  font-size: 1rem;
+  transition: border-color 0.2s, background 0.2s;
 }
-.atto-form input::placeholder { color: #eef2f8; opacity: 1; }
-.atto-form button {
-  height: 3.5rem;
-  padding: 0 1.6rem;
-  background: #fff;
-  border: 0;
-  border-radius: var(--r-sm);
-  color: #27354e;
-  font-family: inherit;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.atto-form button:hover { background: #e2e8f3; }
-.atto-form button:disabled { opacity: 0.7; cursor: default; }
-.atto-form input:focus-visible { border-color: #fff; }
-.atto-note { margin-top: 0.9rem; font-size: 0.9375rem; line-height: 1.5; color: #f4f6fb; }
-.atto-note a { color: inherit; text-underline-offset: 0.2em; }
-.atto-note.is-error { font-weight: 600; color: #fff; }
-.atto-done { font-size: 1.25rem; font-weight: 500; line-height: 1.5; }
+.atto-form input::placeholder { color: var(--gray-600); opacity: 1; }
+.atto-form input:focus-visible { border-color: var(--accent); background: var(--tint); box-shadow: none; }
+.atto-form button { font-family: inherit; white-space: nowrap; }
+.hero .atto-note { margin: 0.9rem auto 0; font-size: var(--fs-sm); }
+.atto-note a { color: var(--accent-light); text-underline-offset: 0.2em; }
+.hero .atto-note.is-error { color: var(--bad); font-weight: 600; }
+.hero .atto-done { margin: 0 auto; color: var(--white); font-weight: 500; }
 
 @media (max-width: 560px) {
-  /* The statements wrap here, so a little space keeps them apart */
-  .atto-statements span + span { margin-top: 0.45em; }
-  .atto-notify { min-height: 10.4rem; }
+  .atto-notify { min-height: 9.25rem; }
   .atto-form { flex-direction: column; }
   .atto-form input { flex: none; width: 100%; }
 }
