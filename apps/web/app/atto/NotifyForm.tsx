@@ -14,7 +14,7 @@ export default function NotifyForm() {
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/axiom", {
+      const res = await fetch("/api/atto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -29,23 +29,23 @@ export default function NotifyForm() {
   };
 
   return (
-    <div className="axiom-notify" aria-live="polite">
+    <div className="atto-notify" aria-live="polite">
       {status === "done" ? (
-        <p className="axiom-done">Thanks. We&rsquo;ll email you when it&rsquo;s ready.</p>
+        <p className="atto-done">Thanks. We&rsquo;ll email you when it&rsquo;s ready.</p>
       ) : (
         <>
-          <form className="axiom-form" onSubmit={submit}>
-            <label htmlFor="axiom-email" className="sr-only">
+          <form className="atto-form" onSubmit={submit}>
+            <label htmlFor="atto-email" className="sr-only">
               Your email
             </label>
             <input
-              id="axiom-email"
+              id="atto-email"
               type="email"
               placeholder="Your email"
               autoComplete="email"
               maxLength={254}
               required
-              aria-describedby="axiom-note"
+              aria-describedby="atto-note"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -54,10 +54,10 @@ export default function NotifyForm() {
             </button>
           </form>
           {/* A problem takes the note's place, so nothing on the page moves */}
-          <p className={error ? "axiom-note is-error" : "axiom-note"} id="axiom-note">
+          <p className={error ? "atto-note is-error" : "atto-note"} id="atto-note">
             {error || (
               <>
-                We&rsquo;ll only email you about Axiom&nbsp;1. <Link href="/privacy">Privacy</Link>
+                We&rsquo;ll only email you about Atto. <Link href="/privacy">Privacy</Link>
               </>
             )}
           </p>

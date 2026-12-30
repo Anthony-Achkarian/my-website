@@ -23,15 +23,15 @@ const MENUS: Menu[] = [
   {
     id: "hardware",
     label: "Hardware",
-    // Our photonic chips are named Aventon, and each version gets the next number.
-    items: [{ href: "/photonics", label: "Aventon 1" }],
+    // Our photonic chips are named Axiom, and each version gets the next number.
+    items: [{ href: "/photonics", label: "Axiom 1" }],
   },
   {
     id: "software",
     label: "Software",
     // Medical billing software. If it gets its own domain, put the https://
     // address here: it then opens in a new tab, with an arrow after the name.
-    items: [{ href: "/axiom", label: "Axiom 1" }],
+    items: [{ href: "/atto", label: "Atto" }],
   },
   {
     id: "services",

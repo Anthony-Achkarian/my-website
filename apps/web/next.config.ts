@@ -20,10 +20,12 @@ const nextConfig: NextConfig = {
       { source: "/data-centers", destination: "/photonics", permanent: true },
       // The simulator now lives on the Photonic Chips page.
       { source: "/photonics/simulator", destination: "/photonics", permanent: true },
-      // Names the billing software had for a day, before it was Axiom 1.
-      { source: "/arkwright", destination: "/axiom", permanent: false },
-      { source: "/claimeon", destination: "/axiom", permanent: false },
-      { source: "/axiosi", destination: "/axiom", permanent: false },
+      // Axiom is the photonic chip now; for a few days it was the software's name.
+      { source: "/axiom", destination: "/photonics", permanent: false },
+      // Names the billing software had for a day, before it was Atto.
+      { source: "/arkwright", destination: "/atto", permanent: false },
+      { source: "/claimeon", destination: "/atto", permanent: false },
+      { source: "/axiosi", destination: "/atto", permanent: false },
     ];
   },
 };

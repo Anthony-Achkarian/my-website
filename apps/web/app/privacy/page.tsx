@@ -43,7 +43,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Messages.</strong>{" "}
-              What you send through the contact, careers, investor and Axiom 1 sign-up forms
+              What you send through the contact, careers, investor and Atto sign-up forms
               comes to us by email.
             </li>
             <li>

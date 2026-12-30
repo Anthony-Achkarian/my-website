@@ -10,7 +10,7 @@
   /* ── Brand palette: white on classic blue ────────────────────────
      Two earlier looks are kept in git: the navy Ark Industries site under the
      tag "ark-navy", and the pigeon-blue Axiom site under "axiom-pigeon". The
-     Axiom 1 page changes these for itself (app/axiom/axiom.css). */
+     Atto page changes these for itself (app/atto/atto.css). */
   --classic: #074884;
   --deep: #05305a;           /* the same blue, darker: text on white, charts */
   --accent: #ffffff;         /* main buttons, selected items, icons */

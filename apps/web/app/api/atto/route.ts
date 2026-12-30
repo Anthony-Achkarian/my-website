@@ -3,7 +3,7 @@ import { Resend } from "resend";
 
 const EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
 
-/** "Tell me when it's ready" on the Axiom 1 page. Each address comes to us by email. */
+/** "Tell me when it's ready" on the Atto page. Each address comes to us by email. */
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
   const email = typeof body?.email === "string" ? body.email.trim() : "";
@@ -15,17 +15,17 @@ export async function POST(request: NextRequest) {
     // Throws when the key is missing, so it has to be inside the try.
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
-      from: "Axiom 1 <contact@arkindustriestech.com>",
+      from: "Atto <contact@arkindustriestech.com>",
       to: "anthonyachkarian@gmail.com",
       replyTo: email,
-      subject: `Axiom 1 sign-up: ${email}`,
-      text: `${email} wants to hear when Axiom 1 is ready.\n\nSent from the Axiom 1 page on arkindustriestech.com.`,
+      subject: `Atto sign-up: ${email}`,
+      text: `${email} wants to hear when Atto is ready.\n\nSent from the Atto page on arkindustriestech.com.`,
     });
     // Resend answers with an error instead of throwing one.
     if (error) throw error;
     return NextResponse.json({ success: true });
   } catch (err) {
-    console.error("Axiom 1 sign-up didn't send:", err);
+    console.error("Atto sign-up didn't send:", err);
     return NextResponse.json({ error: "That didn't go through. Try again in a minute." }, { status: 500 });
   }
 }
